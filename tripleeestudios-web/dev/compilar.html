@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compilar CSS · TRIPLEEÉ Studios</title>
+  <!--
+    Genera assets/css/site.css sin instalar nada: carga Tailwind en el navegador, recorre todas las paginas
+    del sitio (y los componentes) para que salgan todas las clases, y le manda el CSS final a dev/servidor.py.
+    Uso: python3 Web/dev/servidor.py  y abrir  http://localhost:8099/dev/compilar.html
+  -->
+  <script src="../src/tailwind.config.js"></script>
+  <style>
+    body { font: 16px system-ui, sans-serif; margin: 40px; color: #1e1b2e; }
+    #estado { font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>Compilando el CSS de la web…</h1>
+  <p id="estado">Preparando…</p>
+  <div id="paginas" hidden></div>
+  <!-- Clases que solo aparecen cuando algo se abre (aviso flotante) -->
+  <div hidden>
+    <div class="pointer-events-none fixed inset-x-0 bottom-6 z-[60] flex justify-center px-4 transition-all duration-300 data-[state=closed]:translate-y-4 data-[state=closed]:opacity-0"></div>
+    <div class="flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-foreground shadow-lift ring-1 ring-black/10"><svg class="h-4 w-4 text-primary"></svg></div>
+  </div>
+  <script>
+    var PAGES = ["../index.html", "../nueva-palermo/index.html", "../nueva-palermo/privacidad.html",
+                 "../nueva-palermo/soporte.html", "../nueva-palermo/terminos.html", "../404.html"];
+    var estado = document.getElementById("estado");
+    function say(t) { estado.textContent = t; }
+    function load(src) {
+      return new Promise(function (ok, fail) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s); });
+    }
+    (async function () {
+      try {
+        // 1) Estilos fuente (con @apply y @layer) como text/tailwindcss
+        var css = await (await fetch("../src/site.tw.css", { cache: "no-store" })).text();
+        var st = document.createElement("style"); st.type = "text/tailwindcss"; st.textContent = css; document.head.appendChild(st);
+        // 2) Tailwind en el navegador (version fija) con la configuracion del sitio
+        await load("https://cdn.tailwindcss.com/3.4.17");
+        tailwind.config = window.TP_TAILWIND_CONFIG;
+        // 3) Componentes y todas las paginas
+        await load("../assets/js/components.js");
+        var box = document.getElementById("paginas");
+        for (var i = 0; i < PAGES.length; i++) {
+          say("Leyendo " + PAGES[i]);
+          var htmlText = await (await fetch(PAGES[i], { cache: "no-store" })).text();
+          var doc = new DOMParser().parseFromString(htmlText, "text/html");
+          var holder = document.createElement("div");
+          holder.className = doc.body.className;
+          holder.innerHTML = doc.body.innerHTML;
+          box.appendChild(holder);
+        }
+        say("Generando clases…");
+        await new Promise(function (r) { setTimeout(r, 2500); });
+        // 4) El CSS que genero Tailwind
+        var out = null;
+        document.querySelectorAll("style").forEach(function (s) { if (s.textContent.indexOf("tailwindcss v3") >= 0) out = s.textContent; });
+        if (!out) throw new Error("Tailwind no genero CSS");
+        out = out.replace(/@tailwind\s+\w+;/g, "").replace(/\/\* Fuente de estilos[^*]*\*\//, "");
+        out = "/* TRIPLEEÉ Studios · generado con Tailwind CSS 3.4 desde src/site.tw.css (no editar a mano: usar dev/compilar.html) */\n" + out;
+        say("Guardando…");
+        var res = await fetch("/__guardar-css", { method: "POST", body: out });
+        say(res.ok ? "Listo: " + (await res.text()) + " en assets/css/site.css" : "No se pudo guardar (¿esta corriendo dev/servidor.py?)");
+        window.__compilado = res.ok;
+      } catch (e) {
+        say("Error: " + e.message);
+        window.__compilado = false;
+      }
+    })();
+  </script>
+</body>
+</html>
