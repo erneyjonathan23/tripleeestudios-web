@@ -8,7 +8,7 @@ TRIPLEEÉ Studios (también Triple E Studios) es un estudio independiente de vid
 
 - Name: TRIPLEEÉ Studios (Triple E Studios)
 - Founded: 2026, Medellín, Antioquia, Colombia
-- Founder: Jonathan Erney Puerta Flórez, founder and technical lead. Systems engineer and full-stack software developer from Medellín, Colombia. Profile: https://tripleeestudios.com/fundador/ · GitHub: https://github.com/erneyjonathan23
+- Founder: Jonathan Erney Puerta Flórez, founder and technical lead. Systems engineer and full-stack software developer from Medellín, Colombia. Profile: https://tripleeestudios.com/fundador/ · LinkedIn: https://www.linkedin.com/in/jonathan-erney-puerta-florez-2ba804276 · GitHub: https://github.com/erneyjonathan23
 - Engine: games are built with Unity
 - What it does: video games and apps for mobile phones (iPhone and Android). Nueva Palermo is the first game; more games and apps are planned.
 - Languages: Spanish and English
