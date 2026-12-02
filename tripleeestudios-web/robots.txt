@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /dev/
-Disallow: /src/
-
-Sitemap: https://tripleeestudios.com/sitemap.xml
