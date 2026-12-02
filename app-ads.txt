@@ -1,0 +1,3 @@
+# app-ads.txt de TRIPLEEÉ Studios (tripleeestudios.com)
+# Aqui van las lineas que entrega Unity LevelPlay al crear la cuenta de anuncios.
+# Mientras no haya anuncios conectados, este archivo queda solo con comentarios.
