@@ -50,7 +50,7 @@
       toastEl.className = "pointer-events-none fixed inset-x-0 bottom-6 z-[60] flex justify-center px-4 transition-all duration-300 data-[state=closed]:translate-y-4 data-[state=closed]:opacity-0";
       document.body.appendChild(toastEl);
     }
-    toastEl.innerHTML = '<div class="flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-foreground shadow-lift ring-1 ring-black/10">' +
+    toastEl.innerHTML = '<div class="flex items-center gap-2 rounded-full bg-card px-5 py-3 text-sm font-bold text-card-foreground shadow-lift ring-1 ring-black/10">' +
       icon(I.check, "h-4 w-4 text-primary") + t(es, en) + "</div>";
     toastEl.setAttribute("data-state", "open");
     clearTimeout(toastTimer);
@@ -144,7 +144,7 @@
           items.map(function (i) { return '<li><a href="' + i[0] + '" class="text-white/80 transition hover:text-primary">' + i[1] + "</a></li>"; }).join("") + "</ul></div>";
       };
       this.innerHTML =
-        '<footer class="bg-foreground text-white/80">' +
+        '<footer class="bg-night text-white/80">' +
         '<div class="container grid gap-10 py-14 sm:grid-cols-[1.4fr_1fr_1fr]">' +
         '<div><a href="' + base + '" class="inline-flex items-center gap-3"><img src="' + base + 'assets/img/logo.svg" alt="" class="h-11 w-11"><span class="font-display text-xl font-extrabold text-white">TRIPLEEÉ Studios</span></a>' +
         '<p class="mt-4 max-w-xs text-sm text-white/60">' + t("Juegos y apps hechos con cariño en Colombia.", "Games and apps made with love in Colombia.") + "</p>" +
@@ -153,7 +153,7 @@
         col(t("Ayuda", "Help"), [[game + "soporte.html", t("Soporte", "Support")], [game + "privacidad.html", t("Privacidad", "Privacy")], [game + "terminos.html", t("Términos", "Terms")]]) +
         "</div>" +
         '<div class="border-t border-white/10"><div class="container flex flex-wrap items-center justify-between gap-2 py-5 text-xs text-white/50">' +
-        "<span>© " + new Date().getFullYear() + " TRIPLEEÉ Studios</span><span>" + t("Hecho en Colombia", "Made in Colombia") + "</span></div></div>" +
+        "<span>© " + new Date().getFullYear() + " TRIPLEEÉ Studios · Triple E Studios</span><span>" + t("Hecho en Colombia", "Made in Colombia") + "</span></div></div>" +
         "</footer>";
     }
   }
@@ -188,9 +188,9 @@
       dlg.innerHTML =
         '<figure class="relative"><img data-big alt="" class="w-full rounded-2xl shadow-2xl">' +
         '<figcaption data-cap class="mt-3 text-center text-sm font-bold text-white/80"></figcaption>' +
-        '<button type="button" data-x class="absolute -top-3 -right-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-foreground shadow-lift transition hover:scale-110" aria-label="Cerrar">' + icon(I.x) + "</button>" +
-        '<button type="button" data-prev class="absolute left-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-foreground shadow-lift transition hover:scale-110" aria-label="Anterior">' + icon(I.left) + "</button>" +
-        '<button type="button" data-next class="absolute right-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-foreground shadow-lift transition hover:scale-110" aria-label="Siguiente">' + icon(I.right) + "</button></figure>";
+        '<button type="button" data-x class="absolute -top-3 -right-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-card text-card-foreground shadow-lift transition hover:scale-110" aria-label="Cerrar">' + icon(I.x) + "</button>" +
+        '<button type="button" data-prev class="absolute left-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-card/90 text-card-foreground shadow-lift transition hover:scale-110" aria-label="Anterior">' + icon(I.left) + "</button>" +
+        '<button type="button" data-next class="absolute right-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-card/90 text-card-foreground shadow-lift transition hover:scale-110" aria-label="Siguiente">' + icon(I.right) + "</button></figure>";
       document.body.appendChild(dlg);
       var big = dlg.querySelector("[data-big]"), cap = dlg.querySelector("[data-cap]"), idx = 0;
       var show = function (i) { idx = (i + imgs.length) % imgs.length; big.src = imgs[idx].currentSrc || imgs[idx].src; big.alt = imgs[idx].alt; cap.textContent = imgs[idx].alt; };

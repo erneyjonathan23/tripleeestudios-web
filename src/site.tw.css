@@ -30,6 +30,32 @@
     --radius: 1.1rem;
   }
 
+  /* Marca del estudio (portada): violeta y lima sobre fondo casi blanco. Cada juego o app conserva su propia
+     paleta en su pagina */
+  .theme-estudio {
+    --background: 252 23% 97%;
+    --foreground: 254 39% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 254 39% 14%;
+    --muted: 256 40% 94%;
+    --muted-foreground: 253 11% 39%;
+    --border: 256 30% 89%;
+    --input: 256 25% 84%;
+    --ring: 258 79% 57%;
+    --primary: 258 79% 57%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 76 90% 58%;
+    --secondary-foreground: 254 39% 14%;
+    --accent: 258 100% 95%;
+    --accent-foreground: 258 60% 40%;
+    --night: 254 39% 12%;
+    --night-2: 254 32% 20%;
+    --night-foreground: 252 40% 96%;
+    --neon-pink: 258 79% 57%;
+    --neon-cyan: 76 90% 58%;
+    --neon-gold: 76 90% 58%;
+  }
+
   * { @apply border-border; }
   html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
   body { @apply bg-background text-foreground font-sans antialiased; }
@@ -70,6 +96,7 @@
   .btn:hover { transform: translateY(-2px); }
   .btn:active { transform: translateY(1px) scale(.98); }
   .btn-primary { @apply bg-primary text-primary-foreground shadow-press hover:brightness-105; }
+  .theme-estudio .bg-night .btn-primary { @apply bg-secondary text-secondary-foreground; }
   .btn-secondary { @apply bg-card text-foreground border border-border shadow-sm hover:bg-accent hover:text-accent-foreground; }
   .btn-ghost-light { @apply bg-white/10 text-white ring-1 ring-inset ring-white/40 hover:bg-white/20 backdrop-blur; }
   .btn-sm { @apply px-3.5 py-2 text-sm rounded-lg; }
