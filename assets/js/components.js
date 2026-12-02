@@ -145,10 +145,11 @@
       };
       this.innerHTML =
         '<footer class="bg-night text-white/80">' +
-        '<div class="container grid gap-10 py-14 sm:grid-cols-[1.4fr_1fr_1fr]">' +
+        '<div class="container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">' +
         '<div><a href="' + base + '" class="inline-flex items-center gap-3"><img src="' + base + 'assets/img/logo.svg" alt="" class="h-11 w-11"><span class="font-display text-xl font-extrabold text-white">TRIPLEEÉ Studios</span></a>' +
         '<p class="mt-4 max-w-xs text-sm text-white/60">' + t("Juegos y apps hechos con cariño en Colombia.", "Games and apps made with love in Colombia.") + "</p>" +
         '<a href="mailto:' + MAIL + '" class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-white transition hover:text-primary">' + icon(I.mail, "h-4 w-4") + MAIL + "</a></div>" +
+        col(t("Estudio", "Studio"), [[base + "#estudio", t("Sobre el estudio", "About")], [base + "fundador/", t("Fundador", "Founder")]]) +
         col(t("Juegos", "Games"), [[game, "Nueva Palermo"]]) +
         col(t("Ayuda", "Help"), [[game + "soporte.html", t("Soporte", "Support")], [game + "privacidad.html", t("Privacidad", "Privacy")], [game + "terminos.html", t("Términos", "Terms")]]) +
         "</div>" +

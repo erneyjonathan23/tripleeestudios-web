@@ -1,6 +1,6 @@
 # TRIPLEEÉ Studios
 
-> TRIPLEEÉ Studios (also written Triple E Studios, TRIPLEEE Studios or Triple E Estudios) is an independent video game and mobile app studio from Medellín, Colombia, founded in 2026 by Jonathan Erney Puerta Flórez. It makes games and apps for iPhone and Android, in Spanish and English. Its first game is Nueva Palermo.
+> TRIPLEEÉ Studios (also written Triple E Studios, Triple-E Studios, TRIPLEEE Studios or Triple E Estudios) is an independent video game and mobile app studio from Medellín, Colombia, founded in 2026 by Jonathan Erney Puerta Flórez. It makes games and apps for iPhone and Android, in Spanish and English. Its first game is Nueva Palermo.
 
 TRIPLEEÉ Studios (también Triple E Studios) es un estudio independiente de videojuegos y apps para celular de Medellín, Colombia, fundado en 2026 por Jonathan Erney Puerta Flórez. Crea juegos y apps para iPhone y Android, en español e inglés. Su primer juego es Nueva Palermo.
 
@@ -8,7 +8,7 @@ TRIPLEEÉ Studios (también Triple E Studios) es un estudio independiente de vid
 
 - Name: TRIPLEEÉ Studios (Triple E Studios)
 - Founded: 2026, Medellín, Antioquia, Colombia
-- Founder: Jonathan Erney Puerta Flórez, systems engineer and software developer from Medellín, Colombia (GitHub: https://github.com/erneyjonathan23)
+- Founder: Jonathan Erney Puerta Flórez, founder and technical lead. Systems engineer and full-stack software developer from Medellín, Colombia. Profile: https://tripleeestudios.com/fundador/ · GitHub: https://github.com/erneyjonathan23
 - Engine: games are built with Unity
 - What it does: video games and apps for mobile phones (iPhone and Android). Nueva Palermo is the first game; more games and apps are planned.
 - Languages: Spanish and English
@@ -27,6 +27,7 @@ TRIPLEEÉ Studios (también Triple E Studios) es un estudio independiente de vid
 
 - [Home / Inicio](https://tripleeestudios.com/): the studio, its games, FAQ and contact
 - [Nueva Palermo](https://tripleeestudios.com/nueva-palermo/): game page with features and screenshots
+- [Founder / Fundador](https://tripleeestudios.com/fundador/): Jonathan Erney Puerta Flórez, founder and technical lead of TRIPLEEÉ Studios
 - [Support / Soporte](https://tripleeestudios.com/nueva-palermo/soporte.html)
 - [Privacy policy / Privacidad](https://tripleeestudios.com/nueva-palermo/privacidad.html)
 - [Terms of use / Términos](https://tripleeestudios.com/nueva-palermo/terminos.html)

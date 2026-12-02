@@ -146,6 +146,8 @@ dialog::backdrop { background: hsl(262 52% 6% / .82); -webkit-backdrop-filter: b
 .lead{font-size:1.125rem;line-height:1.75rem;line-height:1.625;color:hsl(var(--muted-foreground))}
 .link{font-weight:700;color:hsl(var(--secondary));-webkit-text-decoration-line:underline;text-decoration-line:underline;-webkit-text-decoration-color:hsl(var(--secondary) / 0.3);text-decoration-color:hsl(var(--secondary) / 0.3);text-decoration-thickness:2px;text-underline-offset:4px;transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}
 .link:hover{-webkit-text-decoration-color:hsl(var(--secondary));text-decoration-color:hsl(var(--secondary))}
+.theme-estudio .link{color:hsl(var(--primary));-webkit-text-decoration-color:hsl(var(--primary) / 0.3);text-decoration-color:hsl(var(--primary) / 0.3)}
+.theme-estudio .link:hover{-webkit-text-decoration-color:hsl(var(--primary));text-decoration-color:hsl(var(--primary))}
 /* Textos largos (privacidad, terminos) */
 .prose-doc h2{margin-top:2.5rem;margin-bottom:0.75rem;font-size:1.25rem;line-height:1.75rem;font-weight:800}
 @media (min-width: 640px){
@@ -156,6 +158,8 @@ dialog::backdrop { background: hsl(262 52% 6% / .82); -webkit-backdrop-filter: b
 .prose-doc ul{color:hsl(var(--foreground) / 0.85)}
 .prose-doc a{font-weight:700;color:hsl(var(--secondary));-webkit-text-decoration-line:underline;text-decoration-line:underline;-webkit-text-decoration-color:hsl(var(--secondary) / 0.3);text-decoration-color:hsl(var(--secondary) / 0.3);text-decoration-thickness:2px;text-underline-offset:4px;transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}
 .prose-doc a:hover{-webkit-text-decoration-color:hsl(var(--secondary));text-decoration-color:hsl(var(--secondary))}
+.theme-estudio .prose-doc a{color:hsl(var(--primary));-webkit-text-decoration-color:hsl(var(--primary) / 0.3);text-decoration-color:hsl(var(--primary) / 0.3)}
+.theme-estudio .prose-doc a:hover{-webkit-text-decoration-color:hsl(var(--primary));text-decoration-color:hsl(var(--primary))}
 .prose-doc b{font-weight:800;color:hsl(var(--foreground))}
 .neon-text {
     background: linear-gradient(90deg, hsl(var(--neon-pink)), hsl(var(--neon-gold)) 35%, hsl(var(--neon-cyan)) 70%, hsl(var(--neon-pink)));
@@ -240,6 +244,7 @@ dialog::backdrop { background: hsl(262 52% 6% / .82); -webkit-backdrop-filter: b
 .h-14{height:3.5rem}
 .h-2{height:0.5rem}
 .h-20{height:5rem}
+.h-24{height:6rem}
 .h-5{height:1.25rem}
 .h-72{height:18rem}
 .h-8{height:2rem}
@@ -253,6 +258,7 @@ dialog::backdrop { background: hsl(262 52% 6% / .82); -webkit-backdrop-filter: b
 .h-60{height:15rem}
 .h-28{height:7rem}
 .h-80{height:20rem}
+.h-\[22rem\]{height:22rem}
 .min-h-\[18rem\]{min-height:18rem}
 .min-h-\[34rem\]{min-height:34rem}
 .min-h-\[70vh\]{min-height:70vh}
@@ -262,6 +268,7 @@ dialog::backdrop { background: hsl(262 52% 6% / .82); -webkit-backdrop-filter: b
 .w-14{width:3.5rem}
 .w-2{width:0.5rem}
 .w-20{width:5rem}
+.w-24{width:6rem}
 .w-5{width:1.25rem}
 .w-72{width:18rem}
 .w-8{width:2rem}
@@ -277,6 +284,7 @@ dialog::backdrop { background: hsl(262 52% 6% / .82); -webkit-backdrop-filter: b
 .w-60{width:15rem}
 .w-28{width:7rem}
 .w-80{width:20rem}
+.w-\[22rem\]{width:22rem}
 .max-w-2xl{max-width:42rem}
 .max-w-md{max-width:28rem}
 .max-w-xl{max-width:36rem}
@@ -284,6 +292,7 @@ dialog::backdrop { background: hsl(262 52% 6% / .82); -webkit-backdrop-filter: b
 .max-w-none{max-width:none}
 .max-w-4xl{max-width:56rem}
 .max-w-5xl{max-width:64rem}
+.flex-1{flex:1 1 0%}
 .shrink-0{flex-shrink:0}
 .translate-x-4{--tw-translate-x:1rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}
 .-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}
@@ -329,8 +338,11 @@ to{background-position:200% 50%}}
 .gap-6{gap:1.5rem}
 .gap-8{gap:2rem}
 .gap-5{gap:1.25rem}
+.gap-7{gap:1.75rem}
 .space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}
 .space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}
+.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}
+.self-start{align-self:flex-start}
 .overflow-hidden{overflow:hidden}
 .overflow-visible{overflow:visible}
 .overflow-x-hidden{overflow-x:hidden}
@@ -380,6 +392,7 @@ to{background-position:200% 50%}}
 .bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}
 .from-neon-cyan\/30{--tw-gradient-from:hsl(var(--neon-cyan) / 0.3) var(--tw-gradient-from-position);--tw-gradient-to:hsl(var(--neon-cyan) / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}
 .from-night\/60{--tw-gradient-from:hsl(var(--night) / 0.6) var(--tw-gradient-from-position);--tw-gradient-to:hsl(var(--night) / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}
+.from-primary{--tw-gradient-from:hsl(var(--primary)) var(--tw-gradient-from-position);--tw-gradient-to:hsl(var(--primary) / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}
 .from-primary\/25{--tw-gradient-from:hsl(var(--primary) / 0.25) var(--tw-gradient-from-position);--tw-gradient-to:hsl(var(--primary) / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}
 .from-secondary\/25{--tw-gradient-from:hsl(var(--secondary) / 0.25) var(--tw-gradient-from-position);--tw-gradient-to:hsl(var(--secondary) / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}
 .from-night{--tw-gradient-from:hsl(var(--night)) var(--tw-gradient-from-position);--tw-gradient-to:hsl(var(--night) / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}
@@ -388,6 +401,7 @@ to{background-position:200% 50%}}
 .via-night\/20{--tw-gradient-to:hsl(var(--night) / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), hsl(var(--night) / 0.2) var(--tw-gradient-via-position), var(--tw-gradient-to)}
 .to-neon-cyan\/5{--tw-gradient-to:hsl(var(--neon-cyan) / 0.05) var(--tw-gradient-to-position)}
 .to-primary\/5{--tw-gradient-to:hsl(var(--primary) / 0.05) var(--tw-gradient-to-position)}
+.to-primary\/70{--tw-gradient-to:hsl(var(--primary) / 0.7) var(--tw-gradient-to-position)}
 .to-secondary\/5{--tw-gradient-to:hsl(var(--secondary) / 0.05) var(--tw-gradient-to-position)}
 .to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}
 .to-night-2{--tw-gradient-to:hsl(var(--night-2)) var(--tw-gradient-to-position)}
@@ -438,6 +452,7 @@ to{background-position:200% 50%}}
 .text-6xl{font-size:3.75rem;line-height:1}
 .text-\[0\.68rem\]{font-size:0.68rem}
 .text-7xl{font-size:4.5rem;line-height:1}
+.text-5xl{font-size:3rem;line-height:1}
 .font-bold{font-weight:700}
 .font-extrabold{font-weight:800}
 .font-semibold{font-weight:600}
@@ -457,6 +472,7 @@ to{background-position:200% 50%}}
 .text-muted-foreground{color:hsl(var(--muted-foreground))}
 .text-neon-gold{color:hsl(var(--neon-gold))}
 .text-night-foreground{color:hsl(var(--night-foreground))}
+.text-primary-foreground{color:hsl(var(--primary-foreground))}
 .text-secondary-foreground{color:hsl(var(--secondary-foreground))}
 .text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}
 .text-white\/50{color:rgb(255 255 255 / 0.5)}
@@ -504,6 +520,10 @@ to{background-position:200% 50%}}
 .\[\&_a\]\:link a{font-weight:700;color:hsl(var(--secondary));-webkit-text-decoration-line:underline;text-decoration-line:underline;-webkit-text-decoration-color:hsl(var(--secondary) / 0.3);text-decoration-color:hsl(var(--secondary) / 0.3);text-decoration-thickness:2px;text-underline-offset:4px;transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}
 
 .\[\&_a\]\:link a:hover{-webkit-text-decoration-color:hsl(var(--secondary));text-decoration-color:hsl(var(--secondary))}
+
+.theme-estudio .\[\&_a\]\:link a{color:hsl(var(--primary));-webkit-text-decoration-color:hsl(var(--primary) / 0.3);text-decoration-color:hsl(var(--primary) / 0.3)}
+
+.theme-estudio .\[\&_a\]\:link a:hover{-webkit-text-decoration-color:hsl(var(--primary));text-decoration-color:hsl(var(--primary))}
 
 @keyframes pop{
 0%{transform:scale(.96);opacity:0}
@@ -588,11 +608,14 @@ to{background-position:200% 50%}}
 .sm\:min-h-\[40rem\]{min-height:40rem}
 .sm\:w-28{width:7rem}
 .sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}
-.sm\:grid-cols-\[1\.4fr_1fr_1fr\]{grid-template-columns:1.4fr 1fr 1fr}
 .sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}
+.sm\:flex-row{flex-direction:row}
+.sm\:items-center{align-items:center}
+.sm\:self-center{align-self:center}
 .sm\:p-10{padding:2.5rem}
 .sm\:p-14{padding:3.5rem}
 .sm\:p-6{padding:1.5rem}
+.sm\:p-9{padding:2.25rem}
 .sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}
 .sm\:py-16{padding-top:4rem;padding-bottom:4rem}
 .sm\:pb-6{padding-bottom:1.5rem}
@@ -600,6 +623,8 @@ to{background-position:200% 50%}}
 .sm\:pt-20{padding-top:5rem}
 .sm\:pb-20{padding-bottom:5rem}
 .sm\:pb-24{padding-bottom:6rem}
+.sm\:pt-16{padding-top:4rem}
+.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}
 .sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}
 .sm\:text-6xl{font-size:3.75rem;line-height:1}
 .sm\:text-8xl{font-size:6rem;line-height:1}
@@ -619,10 +644,12 @@ to{background-position:200% 50%}}
 .lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}
 .lg\:grid-cols-\[1\.08fr_\.92fr\]{grid-template-columns:1.08fr .92fr}
 .lg\:grid-cols-\[1\.15fr_1fr\]{grid-template-columns:1.15fr 1fr}
+.lg\:grid-cols-\[1\.4fr_1fr_1fr_1fr\]{grid-template-columns:1.4fr 1fr 1fr 1fr}
 .lg\:grid-cols-\[1fr_auto\]{grid-template-columns:1fr auto}
 .lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}
 .lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}
 .lg\:grid-cols-\[1fr_20rem\]{grid-template-columns:1fr 20rem}
+.lg\:grid-cols-\[1fr_17rem\]{grid-template-columns:1fr 17rem}
 .lg\:items-start{align-items:flex-start}
 .lg\:self-start{align-self:flex-start}
 .lg\:bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}
