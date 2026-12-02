@@ -57,3 +57,6 @@ Después de publicar con el dominio:
 3. Revisar en *Inspección de URLs* la portada y la página del juego, y pedir que las indexe.
 4. Si el dominio final es otro, cambiar `tripleeestudios.com` en: `CNAME`, `robots.txt`, `sitemap.xml` y en las
    etiquetas `canonical`, `og:` y los datos estructurados de cada página.
+
+## Versión de CSS y JS (caché)
+Las páginas cargan `site.css?v=...` y `components.js?v=...`. Cada vez que cambie uno de esos archivos, actualizar el `?v=` en todas las páginas (los primeros 8 caracteres de `shasum` del archivo) para que los navegadores no muestren la versión vieja guardada.
