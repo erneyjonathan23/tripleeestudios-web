@@ -9,7 +9,9 @@
   // ---------- Idioma ----------
   var LANG_KEY = "tripleee_lang";
   function storedLang() { try { return localStorage.getItem(LANG_KEY); } catch (e) { return null; } }
-  var lang = storedLang() || ((navigator.language || "es").toLowerCase().indexOf("es") === 0 ? "es" : "en");
+  // Los robots de buscadores (Google, Bing...) leen siempre la version en espanol, el idioma principal del sitio
+  var isBot = /bot|crawl|spider|slurp|mediapartners|lighthouse/i.test(navigator.userAgent);
+  var lang = isBot ? "es" : (storedLang() || ((navigator.language || "es").toLowerCase().indexOf("es") === 0 ? "es" : "en"));
   function setLang(next) {
     lang = next;
     html.setAttribute("data-lang", next);
