@@ -4,57 +4,74 @@
 @tailwind utilities;
 
 @layer base {
-  /* Paleta del estudio: crema, tinta, naranja del punto del logo, morado; el juego trae neones de los 70 */
+  /* ===================== PALETA (el unico lugar donde viven los colores) =====================
+     Cambiando un color aqui cambia en todas las paginas: portada, fundador, Nueva Palermo, soporte, privacidad,
+     terminos y 404. Formato "tono saturacion% luz%" (el que usa Tailwind con hsl(var(--x))).
+     Hay dos versiones: la clara (normal) y la oscura, que se pone sola si el celular o el computador estan en modo
+     oscuro. Los componentes solo usan los nombres de "para que sirve", asi que ninguno se toca al cambiar de modo.
+     Fuera del CSS solo quedan copias que el navegador no puede leer de aqui: las etiquetas theme-color de cada
+     pagina (#f4fbf8 clara, #0b201e oscura; #0a2b28 arriba en la del juego) y site.webmanifest. */
   :root {
-    --background: 36 100% 97%;
-    --foreground: 252 26% 14%;
+    color-scheme: light dark;
+    /* Los colores de la marca: el azul Tiffany, el menta de la esfera del Tissot PRX y su verde azulado profundo */
+    --tiffany: 174 53% 68%;          /* #81D8D0 el protagonista: botones, resaltes */
+    --menta-reloj: 151 57% 83%;      /* #B9ECD3 etiquetas, fondos de seccion, brillos */
+    --profundo: 175 67% 18%;         /* #0F4C47 titulos, enlaces, texto sobre Tiffany y menta */
+    --noche: 175 62% 10%;            /* #0A2B28 pie de pagina y secciones oscuras */
+    --plata: 202 8% 80%;            /* #C9CED1 detalles (la caja del reloj) */
+
+    /* ---- Modo claro (normal) ---- */
+    --background: 154 47% 97%;      /* #F4FBF8 */
+    --foreground: 173 52% 13%;      /* #10332F texto */
     --card: 0 0% 100%;
-    --card-foreground: 252 26% 14%;
-    --muted: 36 50% 92%;
-    --muted-foreground: 250 10% 38%;
-    --border: 34 38% 86%;
-    --input: 34 38% 82%;
-    --ring: 28 100% 55%;
-    --primary: 28 100% 55%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 256 86% 60%;
-    --secondary-foreground: 0 0% 100%;
-    --accent: 30 100% 90%;
-    --accent-foreground: 26 90% 34%;
-    --night: 262 52% 12%;
-    --night-2: 262 46% 22%;
-    --night-foreground: 262 60% 95%;
-    --neon-pink: 330 100% 70%;
-    --neon-cyan: 191 90% 64%;
-    --neon-gold: 42 100% 70%;
+    --card-foreground: 173 52% 13%;
+    --muted: 159 39% 93%;           /* #E6F4EF */
+    --muted-foreground: 170 14% 35%; /* #4E6763 texto secundario */
+    --border: 165 36% 87%;          /* #D2EAE4 */
+    --input: 166 31% 82%;           /* #C2DFD8 */
+    --ring: var(--profundo);
+    --primary: var(--profundo);         /* enlaces, titulos pequenos, textos destacados */
+    --primary-foreground: 154 47% 97%;
+    --secondary: var(--tiffany);        /* el boton principal y lo que mas llama la atencion */
+    --secondary-foreground: var(--profundo);
+    --accent: var(--menta-reloj);       /* etiquetas y fondos al pasar el mouse */
+    --accent-foreground: var(--profundo);
+    --night: var(--noche);
+    --night-2: 174 59% 14%;         /* #0F3A36 */
+    --night-foreground: 154 47% 97%;
+    --shadow: 168 60% 12%;              /* color de las sombras */
+    /* Brillos de las secciones oscuras (el letrero de Nueva Palermo) */
+    --neon-pink: var(--tiffany);
+    --neon-cyan: var(--menta-reloj);
+    --neon-gold: var(--plata);
     --radius: 1.1rem;
   }
 
-  /* Marca del estudio (portada): violeta y lima sobre fondo casi blanco. Cada juego o app conserva su propia
-     paleta en su pagina */
-  .theme-estudio {
-    --background: 252 23% 97%;
-    --foreground: 254 39% 14%;
-    --card: 0 0% 100%;
-    --card-foreground: 254 39% 14%;
-    --muted: 256 40% 94%;
-    --muted-foreground: 253 11% 39%;
-    --border: 256 30% 89%;
-    --input: 256 25% 84%;
-    --ring: 258 79% 57%;
-    --primary: 258 79% 57%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 76 90% 58%;
-    --secondary-foreground: 254 39% 14%;
-    --accent: 258 100% 95%;
-    --accent-foreground: 258 60% 40%;
-    --night: 254 39% 12%;
-    --night-2: 254 32% 20%;
-    --night-foreground: 252 40% 96%;
-    --neon-pink: 258 79% 57%;
-    --neon-cyan: 76 90% 58%;
-    --neon-gold: 76 90% 58%;
+  /* ---- Modo oscuro: el Tiffany pasa a ser el color de enlaces y textos destacados, las etiquetas se invierten ---- */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: 174 49% 8%;      /* #0B201E */
+      --foreground: 164 43% 93%;      /* #E6F5F1 */
+      --card: 172 45% 13%;          /* #12302C */
+      --card-foreground: 164 43% 93%;
+      --muted: 172 42% 14%;           /* #15332F */
+      --muted-foreground: 167 16% 67%; /* #9DB8B2 */
+      --border: 170 29% 20%;          /* #24423D */
+      --input: 169 27% 24%;           /* #2C4C46 */
+      --ring: var(--tiffany);
+      --primary: var(--tiffany);
+      --primary-foreground: var(--noche);
+      --secondary: var(--tiffany);
+      --secondary-foreground: var(--noche);
+      --accent: var(--profundo);
+      --accent-foreground: var(--menta-reloj);
+      --night: 172 57% 5%;           /* #061614 un poco mas hondo que el fondo */
+      --night-2: var(--noche);
+      --night-foreground: 164 43% 93%;
+      --shadow: 0 0% 0%;
+    }
   }
+  /* ========================================================================================== */
 
   * { @apply border-border; }
   html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
@@ -82,7 +99,7 @@
 
   details > summary { list-style: none; }
   details > summary::-webkit-details-marker { display: none; }
-  dialog::backdrop { background: hsl(262 52% 6% / .82); backdrop-filter: blur(4px); }
+  dialog::backdrop { background: hsl(var(--night) / .82); backdrop-filter: blur(4px); }
 }
 
 @layer components {
@@ -95,8 +112,7 @@
   }
   .btn:hover { transform: translateY(-2px); }
   .btn:active { transform: translateY(1px) scale(.98); }
-  .btn-primary { @apply bg-primary text-primary-foreground shadow-press hover:brightness-105; }
-  .theme-estudio .bg-night .btn-primary { @apply bg-secondary text-secondary-foreground; }
+  .btn-primary { @apply bg-secondary text-secondary-foreground shadow-press hover:brightness-105; }   /* Tiffany con texto profundo */
   .btn-secondary { @apply bg-card text-foreground border border-border shadow-sm hover:bg-accent hover:text-accent-foreground; }
   .btn-ghost-light { @apply bg-white/10 text-white ring-1 ring-inset ring-white/40 hover:bg-white/20 backdrop-blur; }
   .btn-sm { @apply px-3.5 py-2 text-sm rounded-lg; }
@@ -113,8 +129,7 @@
   .h-section { @apply text-3xl sm:text-4xl font-extrabold leading-tight; }
   .lead { @apply text-lg text-muted-foreground leading-relaxed; }
 
-  .link { @apply font-bold text-secondary underline decoration-2 underline-offset-4 decoration-secondary/30 transition hover:decoration-secondary; }
-  .theme-estudio .link { @apply text-primary decoration-primary/30 hover:decoration-primary; }
+  .link { @apply font-bold text-primary underline decoration-2 underline-offset-4 decoration-primary/30 transition hover:decoration-primary; }
 
   /* Textos largos (privacidad, terminos) */
   .prose-doc h2 { @apply mt-10 mb-3 text-xl sm:text-2xl font-extrabold; }

@@ -143,14 +143,14 @@
       var game = base + "nueva-palermo/";
       var col = function (title, items) {
         return '<div><h4 class="mb-3 text-xs font-extrabold uppercase tracking-[0.2em] text-white/50">' + title + "</h4><ul class=\"space-y-2\">" +
-          items.map(function (i) { return '<li><a href="' + i[0] + '" class="text-white/80 transition hover:text-primary">' + i[1] + "</a></li>"; }).join("") + "</ul></div>";
+          items.map(function (i) { return '<li><a href="' + i[0] + '" class="text-white/80 transition hover:text-secondary">' + i[1] + "</a></li>"; }).join("") + "</ul></div>";
       };
       this.innerHTML =
         '<footer class="bg-night text-white/80">' +
         '<div class="container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">' +
         '<div><a href="' + base + '" class="inline-flex items-center gap-3"><img src="' + base + 'assets/img/logo.svg" alt="" class="h-11 w-11"><span class="font-display text-xl font-extrabold text-white">TRIPLEEÉ Studios</span></a>' +
         '<p class="mt-4 max-w-xs text-sm text-white/60">' + t("Juegos y apps hechos con cariño en Colombia.", "Games and apps made with love in Colombia.") + "</p>" +
-        '<a href="mailto:' + MAIL + '" class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-white transition hover:text-primary">' + icon(I.mail, "h-4 w-4") + MAIL + "</a></div>" +
+        '<a href="mailto:' + MAIL + '" class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-white transition hover:text-secondary">' + icon(I.mail, "h-4 w-4") + MAIL + "</a></div>" +
         col(t("Estudio", "Studio"), [[base + "#estudio", t("Sobre el estudio", "About")], [base + "fundador/", t("Fundador", "Founder")]]) +
         col(t("Juegos", "Games"), [[game, "Nueva Palermo"]]) +
         col(t("Ayuda", "Help"), [[game + "soporte.html", t("Soporte", "Support")], [game + "privacidad.html", t("Privacidad", "Privacy")], [game + "terminos.html", t("Términos", "Terms")]]) +

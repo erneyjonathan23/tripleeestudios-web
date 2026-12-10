@@ -41,56 +41,73 @@ input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}
 audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}
 img,video{max-width:100%;height:auto}
 [hidden]:where(:not([hidden=until-found])){display:none}
-/* Paleta del estudio: crema, tinta, naranja del punto del logo, morado; el juego trae neones de los 70 */
+/* ===================== PALETA (el unico lugar donde viven los colores) =====================
+     Cambiando un color aqui cambia en todas las paginas: portada, fundador, Nueva Palermo, soporte, privacidad,
+     terminos y 404. Formato "tono saturacion% luz%" (el que usa Tailwind con hsl(var(--x))).
+     Hay dos versiones: la clara (normal) y la oscura, que se pone sola si el celular o el computador estan en modo
+     oscuro. Los componentes solo usan los nombres de "para que sirve", asi que ninguno se toca al cambiar de modo.
+     Fuera del CSS solo quedan copias que el navegador no puede leer de aqui: las etiquetas theme-color de cada
+     pagina (#f4fbf8 clara, #0b201e oscura; #0a2b28 arriba en la del juego) y site.webmanifest. */
 :root {
-    --background: 36 100% 97%;
-    --foreground: 252 26% 14%;
+    color-scheme: light dark;
+    /* Los colores de la marca: el azul Tiffany, el menta de la esfera del Tissot PRX y su verde azulado profundo */
+    --tiffany: 174 53% 68%;          /* #81D8D0 el protagonista: botones, resaltes */
+    --menta-reloj: 151 57% 83%;      /* #B9ECD3 etiquetas, fondos de seccion, brillos */
+    --profundo: 175 67% 18%;         /* #0F4C47 titulos, enlaces, texto sobre Tiffany y menta */
+    --noche: 175 62% 10%;            /* #0A2B28 pie de pagina y secciones oscuras */
+    --plata: 202 8% 80%;            /* #C9CED1 detalles (la caja del reloj) */
+
+    /* ---- Modo claro (normal) ---- */
+    --background: 154 47% 97%;      /* #F4FBF8 */
+    --foreground: 173 52% 13%;      /* #10332F texto */
     --card: 0 0% 100%;
-    --card-foreground: 252 26% 14%;
-    --muted: 36 50% 92%;
-    --muted-foreground: 250 10% 38%;
-    --border: 34 38% 86%;
-    --input: 34 38% 82%;
-    --ring: 28 100% 55%;
-    --primary: 28 100% 55%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 256 86% 60%;
-    --secondary-foreground: 0 0% 100%;
-    --accent: 30 100% 90%;
-    --accent-foreground: 26 90% 34%;
-    --night: 262 52% 12%;
-    --night-2: 262 46% 22%;
-    --night-foreground: 262 60% 95%;
-    --neon-pink: 330 100% 70%;
-    --neon-cyan: 191 90% 64%;
-    --neon-gold: 42 100% 70%;
+    --card-foreground: 173 52% 13%;
+    --muted: 159 39% 93%;           /* #E6F4EF */
+    --muted-foreground: 170 14% 35%; /* #4E6763 texto secundario */
+    --border: 165 36% 87%;          /* #D2EAE4 */
+    --input: 166 31% 82%;           /* #C2DFD8 */
+    --ring: var(--profundo);
+    --primary: var(--profundo);         /* enlaces, titulos pequenos, textos destacados */
+    --primary-foreground: 154 47% 97%;
+    --secondary: var(--tiffany);        /* el boton principal y lo que mas llama la atencion */
+    --secondary-foreground: var(--profundo);
+    --accent: var(--menta-reloj);       /* etiquetas y fondos al pasar el mouse */
+    --accent-foreground: var(--profundo);
+    --night: var(--noche);
+    --night-2: 174 59% 14%;         /* #0F3A36 */
+    --night-foreground: 154 47% 97%;
+    --shadow: 168 60% 12%;              /* color de las sombras */
+    /* Brillos de las secciones oscuras (el letrero de Nueva Palermo) */
+    --neon-pink: var(--tiffany);
+    --neon-cyan: var(--menta-reloj);
+    --neon-gold: var(--plata);
     --radius: 1.1rem;
   }
-/* Marca del estudio (portada): violeta y lima sobre fondo casi blanco. Cada juego o app conserva su propia
-     paleta en su pagina */
-.theme-estudio {
-    --background: 252 23% 97%;
-    --foreground: 254 39% 14%;
-    --card: 0 0% 100%;
-    --card-foreground: 254 39% 14%;
-    --muted: 256 40% 94%;
-    --muted-foreground: 253 11% 39%;
-    --border: 256 30% 89%;
-    --input: 256 25% 84%;
-    --ring: 258 79% 57%;
-    --primary: 258 79% 57%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 76 90% 58%;
-    --secondary-foreground: 254 39% 14%;
-    --accent: 258 100% 95%;
-    --accent-foreground: 258 60% 40%;
-    --night: 254 39% 12%;
-    --night-2: 254 32% 20%;
-    --night-foreground: 252 40% 96%;
-    --neon-pink: 258 79% 57%;
-    --neon-cyan: 76 90% 58%;
-    --neon-gold: 76 90% 58%;
+/* ---- Modo oscuro: el Tiffany pasa a ser el color de enlaces y textos destacados, las etiquetas se invierten ---- */
+@media (prefers-color-scheme: dark) {
+    :root {
+      --background: 174 49% 8%;      /* #0B201E */
+      --foreground: 164 43% 93%;      /* #E6F5F1 */
+      --card: 172 45% 13%;          /* #12302C */
+      --card-foreground: 164 43% 93%;
+      --muted: 172 42% 14%;           /* #15332F */
+      --muted-foreground: 167 16% 67%; /* #9DB8B2 */
+      --border: 170 29% 20%;          /* #24423D */
+      --input: 169 27% 24%;           /* #2C4C46 */
+      --ring: var(--tiffany);
+      --primary: var(--tiffany);
+      --primary-foreground: var(--noche);
+      --secondary: var(--tiffany);
+      --secondary-foreground: var(--noche);
+      --accent: var(--profundo);
+      --accent-foreground: var(--menta-reloj);
+      --night: 172 57% 5%;           /* #061614 un poco mas hondo que el fondo */
+      --night-2: var(--noche);
+      --night-foreground: 164 43% 93%;
+      --shadow: 0 0% 0%;
+    }
   }
+/* ========================================================================================== */
 *{border-color:hsl(var(--border))}
 html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
 body{background-color:hsl(var(--background));font-family:Nunito, system-ui, -apple-system, Segoe UI, sans-serif;color:hsl(var(--foreground));-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
@@ -113,7 +130,7 @@ tp-header:not(:defined) { display: block; height: 4.25rem; }
 tp-footer:not(:defined) { display: block; min-height: 8rem; }
 details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
-dialog::backdrop { background: hsl(262 52% 6% / .82); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+dialog::backdrop { background: hsl(var(--night) / .82); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .container{width:100%;margin-right:auto;margin-left:auto;padding-right:1rem;padding-left:1rem}
 @media (min-width: 1120px){
 .container{max-width:1120px}}
@@ -123,9 +140,9 @@ dialog::backdrop { background: hsl(262 52% 6% / .82); -webkit-backdrop-filter: b
 .btn:disabled{pointer-events:none;opacity:0.5}
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: translateY(1px) scale(.98); }
-.btn-primary{background-color:hsl(var(--primary));color:hsl(var(--primary-foreground));--tw-shadow:0 4px 0 0 hsl(var(--foreground) / 0.18);--tw-shadow-colored:0 4px 0 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}
+.btn-primary{background-color:hsl(var(--secondary));color:hsl(var(--secondary-foreground));--tw-shadow:0 4px 0 0 hsl(var(--shadow) / 0.18);--tw-shadow-colored:0 4px 0 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}
 .btn-primary:hover{--tw-brightness:brightness(1.05);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}
-.theme-estudio .bg-night .btn-primary{background-color:hsl(var(--secondary));color:hsl(var(--secondary-foreground))}
+/* Tiffany con texto profundo */
 .btn-secondary{border-width:1px;border-color:hsl(var(--border));background-color:hsl(var(--card));color:hsl(var(--foreground));--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}
 .btn-secondary:hover{background-color:hsl(var(--accent));color:hsl(var(--accent-foreground))}
 .btn-ghost-light{background-color:rgb(255 255 255 / 0.1);--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1));--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);--tw-ring-inset:inset;--tw-ring-color:rgb(255 255 255 / 0.4);--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}
@@ -133,9 +150,9 @@ dialog::backdrop { background: hsl(262 52% 6% / .82); -webkit-backdrop-filter: b
 .badge{display:inline-flex;align-items:center;gap:0.375rem;border-radius:9999px;padding-left:0.75rem;padding-right:0.75rem;padding-top:0.25rem;padding-bottom:0.25rem;font-size:0.75rem;line-height:1rem;font-weight:800;text-transform:uppercase;letter-spacing:0.14em}
 .badge-orange{background-color:hsl(var(--accent));color:hsl(var(--accent-foreground))}
 .badge-night{background-color:rgb(255 255 255 / 0.1);--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1));--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);--tw-ring-inset:inset;--tw-ring-color:rgb(255 255 255 / 0.25);--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}
-.card{border-radius:calc(var(--radius) + 10px);border-width:1px;border-color:hsl(var(--border));background-color:hsl(var(--card));color:hsl(var(--card-foreground));--tw-shadow:0 10px 30px -12px hsl(var(--foreground) / 0.18);--tw-shadow-colored:0 10px 30px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}
+.card{border-radius:calc(var(--radius) + 10px);border-width:1px;border-color:hsl(var(--border));background-color:hsl(var(--card));color:hsl(var(--card-foreground));--tw-shadow:0 10px 30px -12px hsl(var(--shadow) / 0.18);--tw-shadow-colored:0 10px 30px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}
 .card-hover{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:300ms;transition-timing-function:cubic-bezier(0, 0, 0.2, 1)}
-.card-hover:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));border-color:hsl(var(--primary) / 0.4);--tw-shadow:0 22px 45px -18px hsl(var(--foreground) / 0.28);--tw-shadow-colored:0 22px 45px -18px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}
+.card-hover:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));border-color:hsl(var(--primary) / 0.4);--tw-shadow:0 22px 45px -18px hsl(var(--shadow) / 0.28);--tw-shadow-colored:0 22px 45px -18px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}
 .section{padding-top:4rem;padding-bottom:4rem}
 @media (min-width: 640px){
 .section{padding-top:6rem;padding-bottom:6rem}}
@@ -144,10 +161,8 @@ dialog::backdrop { background: hsl(262 52% 6% / .82); -webkit-backdrop-filter: b
 @media (min-width: 640px){
 .h-section{font-size:2.25rem;line-height:2.5rem}}
 .lead{font-size:1.125rem;line-height:1.75rem;line-height:1.625;color:hsl(var(--muted-foreground))}
-.link{font-weight:700;color:hsl(var(--secondary));-webkit-text-decoration-line:underline;text-decoration-line:underline;-webkit-text-decoration-color:hsl(var(--secondary) / 0.3);text-decoration-color:hsl(var(--secondary) / 0.3);text-decoration-thickness:2px;text-underline-offset:4px;transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}
-.link:hover{-webkit-text-decoration-color:hsl(var(--secondary));text-decoration-color:hsl(var(--secondary))}
-.theme-estudio .link{color:hsl(var(--primary));-webkit-text-decoration-color:hsl(var(--primary) / 0.3);text-decoration-color:hsl(var(--primary) / 0.3)}
-.theme-estudio .link:hover{-webkit-text-decoration-color:hsl(var(--primary));text-decoration-color:hsl(var(--primary))}
+.link{font-weight:700;color:hsl(var(--primary));-webkit-text-decoration-line:underline;text-decoration-line:underline;-webkit-text-decoration-color:hsl(var(--primary) / 0.3);text-decoration-color:hsl(var(--primary) / 0.3);text-decoration-thickness:2px;text-underline-offset:4px;transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}
+.link:hover{-webkit-text-decoration-color:hsl(var(--primary));text-decoration-color:hsl(var(--primary))}
 /* Textos largos (privacidad, terminos) */
 .prose-doc h2{margin-top:2.5rem;margin-bottom:0.75rem;font-size:1.25rem;line-height:1.75rem;font-weight:800}
 @media (min-width: 640px){
@@ -156,10 +171,8 @@ dialog::backdrop { background: hsl(262 52% 6% / .82); -webkit-backdrop-filter: b
 .prose-doc ul{margin-bottom:1rem;margin-left:1.25rem;list-style-type:disc}
 .prose-doc ul > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}
 .prose-doc ul{color:hsl(var(--foreground) / 0.85)}
-.prose-doc a{font-weight:700;color:hsl(var(--secondary));-webkit-text-decoration-line:underline;text-decoration-line:underline;-webkit-text-decoration-color:hsl(var(--secondary) / 0.3);text-decoration-color:hsl(var(--secondary) / 0.3);text-decoration-thickness:2px;text-underline-offset:4px;transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}
-.prose-doc a:hover{-webkit-text-decoration-color:hsl(var(--secondary));text-decoration-color:hsl(var(--secondary))}
-.theme-estudio .prose-doc a{color:hsl(var(--primary));-webkit-text-decoration-color:hsl(var(--primary) / 0.3);text-decoration-color:hsl(var(--primary) / 0.3)}
-.theme-estudio .prose-doc a:hover{-webkit-text-decoration-color:hsl(var(--primary));text-decoration-color:hsl(var(--primary))}
+.prose-doc a{font-weight:700;color:hsl(var(--primary));-webkit-text-decoration-line:underline;text-decoration-line:underline;-webkit-text-decoration-color:hsl(var(--primary) / 0.3);text-decoration-color:hsl(var(--primary) / 0.3);text-decoration-thickness:2px;text-underline-offset:4px;transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}
+.prose-doc a:hover{-webkit-text-decoration-color:hsl(var(--primary));text-decoration-color:hsl(var(--primary))}
 .prose-doc b{font-weight:800;color:hsl(var(--foreground))}
 .neon-text {
     background: linear-gradient(90deg, hsl(var(--neon-pink)), hsl(var(--neon-gold)) 35%, hsl(var(--neon-cyan)) 70%, hsl(var(--neon-pink)));
@@ -377,10 +390,10 @@ to{background-position:200% 50%}}
 .bg-secondary\/15{background-color:hsl(var(--secondary) / 0.15)}
 .bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}
 .bg-card\/90{background-color:hsl(var(--card) / 0.9)}
-.bg-emerald-400\/20{background-color:rgb(52 211 153 / 0.2)}
 .bg-neon-gold\/20{background-color:hsl(var(--neon-gold) / 0.2)}
 .bg-neon-pink{background-color:hsl(var(--neon-pink))}
 .bg-neon-pink\/20{background-color:hsl(var(--neon-pink) / 0.2)}
+.bg-secondary\/20{background-color:hsl(var(--secondary) / 0.2)}
 .bg-secondary\/30{background-color:hsl(var(--secondary) / 0.3)}
 .bg-transparent{background-color:transparent}
 .bg-white\/\[0\.04\]{background-color:rgb(255 255 255 / 0.04)}
@@ -490,10 +503,10 @@ to{background-position:200% 50%}}
 .decoration-\[0\.14em\]{text-decoration-thickness:0.14em}
 .underline-offset-\[0\.16em\]{text-underline-offset:0.16em}
 .opacity-0{opacity:0}
-.shadow-lift{--tw-shadow:0 22px 45px -18px hsl(var(--foreground) / 0.28);--tw-shadow-colored:0 22px 45px -18px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}
+.shadow-lift{--tw-shadow:0 22px 45px -18px hsl(var(--shadow) / 0.28);--tw-shadow-colored:0 22px 45px -18px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}
 .shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}
 .shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}
-.shadow-soft{--tw-shadow:0 10px 30px -12px hsl(var(--foreground) / 0.18);--tw-shadow-colored:0 10px 30px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}
+.shadow-soft{--tw-shadow:0 10px 30px -12px hsl(var(--shadow) / 0.18);--tw-shadow-colored:0 10px 30px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}
 .ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}
 .ring-black\/10{--tw-ring-color:rgb(0 0 0 / 0.1)}
 .ring-white\/25{--tw-ring-color:rgb(255 255 255 / 0.25)}
@@ -521,13 +534,9 @@ to{background-position:200% 50%}}
 .\[animation-delay\:60ms\]{animation-delay:60ms}
 .\[animation-delay\:80ms\]{animation-delay:80ms}
 
-.\[\&_a\]\:link a{font-weight:700;color:hsl(var(--secondary));-webkit-text-decoration-line:underline;text-decoration-line:underline;-webkit-text-decoration-color:hsl(var(--secondary) / 0.3);text-decoration-color:hsl(var(--secondary) / 0.3);text-decoration-thickness:2px;text-underline-offset:4px;transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}
+.\[\&_a\]\:link a{font-weight:700;color:hsl(var(--primary));-webkit-text-decoration-line:underline;text-decoration-line:underline;-webkit-text-decoration-color:hsl(var(--primary) / 0.3);text-decoration-color:hsl(var(--primary) / 0.3);text-decoration-thickness:2px;text-underline-offset:4px;transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}
 
-.\[\&_a\]\:link a:hover{-webkit-text-decoration-color:hsl(var(--secondary));text-decoration-color:hsl(var(--secondary))}
-
-.theme-estudio .\[\&_a\]\:link a{color:hsl(var(--primary));-webkit-text-decoration-color:hsl(var(--primary) / 0.3);text-decoration-color:hsl(var(--primary) / 0.3)}
-
-.theme-estudio .\[\&_a\]\:link a:hover{-webkit-text-decoration-color:hsl(var(--primary));text-decoration-color:hsl(var(--primary))}
+.\[\&_a\]\:link a:hover{-webkit-text-decoration-color:hsl(var(--primary));text-decoration-color:hsl(var(--primary))}
 
 @keyframes pop{
 0%{transform:scale(.96);opacity:0}
@@ -535,7 +544,7 @@ to{background-position:200% 50%}}
 
 .open\:animate-pop[open]{animation:pop .22s cubic-bezier(.2,.8,.2,1) both}
 
-.open\:shadow-lift[open]{--tw-shadow:0 22px 45px -18px hsl(var(--foreground) / 0.28);--tw-shadow-colored:0 22px 45px -18px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}
+.open\:shadow-lift[open]{--tw-shadow:0 22px 45px -18px hsl(var(--shadow) / 0.28);--tw-shadow-colored:0 22px 45px -18px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}
 
 .hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}
 
@@ -560,6 +569,8 @@ to{background-position:200% 50%}}
 .hover\:bg-white\/\[0\.07\]:hover{background-color:rgb(255 255 255 / 0.07)}
 
 .hover\:text-accent-foreground:hover{color:hsl(var(--accent-foreground))}
+
+.hover\:text-secondary:hover{color:hsl(var(--secondary))}
 
 .hover\:text-primary:hover{color:hsl(var(--primary))}
 

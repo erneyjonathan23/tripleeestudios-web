@@ -25,9 +25,9 @@ window.TP_TAILWIND_CONFIG = {
       },
       borderRadius: { lg: "var(--radius)", md: "calc(var(--radius) - 4px)", sm: "calc(var(--radius) - 8px)", xl: "calc(var(--radius) + 4px)", "2xl": "calc(var(--radius) + 10px)" },
       boxShadow: {
-        soft: "0 10px 30px -12px hsl(var(--foreground) / 0.18)",
-        lift: "0 22px 45px -18px hsl(var(--foreground) / 0.28)",
-        press: "0 4px 0 0 hsl(var(--foreground) / 0.18)",
+        soft: "0 10px 30px -12px hsl(var(--shadow) / 0.18)",
+        lift: "0 22px 45px -18px hsl(var(--shadow) / 0.28)",
+        press: "0 4px 0 0 hsl(var(--shadow) / 0.18)",
         neon: "0 0 0 1px hsl(var(--neon-pink) / .35), 0 18px 50px -18px hsl(var(--neon-pink) / .55)",
       },
       keyframes: {
