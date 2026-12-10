@@ -7,12 +7,13 @@
   /* ===================== PALETA (el unico lugar donde viven los colores) =====================
      Cambiando un color aqui cambia en todas las paginas: portada, fundador, Nueva Palermo, soporte, privacidad,
      terminos y 404. Formato "tono saturacion% luz%" (el que usa Tailwind con hsl(var(--x))).
-     Hay dos versiones: la clara (normal) y la oscura, que se pone sola si el celular o el computador estan en modo
-     oscuro. Los componentes solo usan los nombres de "para que sirve", asi que ninguno se toca al cambiar de modo.
+     Hay dos versiones: la clara (la que se usa) y la oscura, APAGADA por ahora. Para prenderla: cambiar la linea
+     "html.modo-oscuro-apagado {" por "@media (prefers-color-scheme: dark) { :root {" (y cerrar con otra llave),
+     poner "color-scheme: light dark;" y la etiqueta theme-color oscura en cada pagina. Los componentes solo usan los nombres de "para que sirve", asi que ninguno se toca al cambiar de modo.
      Fuera del CSS solo quedan copias que el navegador no puede leer de aqui: las etiquetas theme-color de cada
-     pagina (#f4fbf8 clara, #0b201e oscura; #0a2b28 arriba en la del juego) y site.webmanifest. */
+     pagina (#f4fbf8; #0a2b28 arriba en la del juego; #0b201e seria la oscura) y site.webmanifest. */
   :root {
-    color-scheme: light dark;
+    color-scheme: light;
     /* Los colores de la marca: el azul Tiffany, el menta de la esfera del Tissot PRX y su verde azulado profundo */
     --tiffany: 174 53% 68%;          /* #81D8D0 el protagonista: botones, resaltes */
     --menta-reloj: 151 57% 83%;      /* #B9ECD3 etiquetas, fondos de seccion, brillos */
@@ -48,8 +49,7 @@
   }
 
   /* ---- Modo oscuro: el Tiffany pasa a ser el color de enlaces y textos destacados, las etiquetas se invierten ---- */
-  @media (prefers-color-scheme: dark) {
-    :root {
+  html.modo-oscuro-apagado {   /* ninguna pagina usa esta clase: el modo oscuro esta apagado */
       --background: 174 49% 8%;      /* #0B201E */
       --foreground: 164 43% 93%;      /* #E6F5F1 */
       --card: 172 45% 13%;          /* #12302C */
@@ -69,7 +69,6 @@
       --night-2: var(--noche);
       --night-foreground: 164 43% 93%;
       --shadow: 0 0% 0%;
-    }
   }
   /* ========================================================================================== */
 
