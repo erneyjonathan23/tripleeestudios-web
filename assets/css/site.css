@@ -658,7 +658,9 @@ to{background-position:200% 50%}}
 .lg\:self-start{align-self:flex-start}
 .lg\:bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}
 .lg\:from-transparent{--tw-gradient-from:transparent var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 0 0 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}
-.lg\:to-night\/10{--tw-gradient-to:hsl(var(--night) / 0.1) var(--tw-gradient-to-position)}}
+.lg\:to-night\/10{--tw-gradient-to:hsl(var(--night) / 0.1) var(--tw-gradient-to-position)}
+.lg\:pb-14{padding-bottom:3.5rem}
+.lg\:pt-16{padding-top:4rem}}
 
 .\[\&\:\:-webkit-details-marker\]\:hidden::-webkit-details-marker{display:none}
 
