@@ -5,8 +5,8 @@
 
 @layer base {
   /* ===================== PALETA (el unico lugar donde viven los colores) =====================
-     Cambiando un color aqui cambia en todas las paginas: portada, fundador, Nueva Palermo, soporte, privacidad,
-     terminos y 404. Formato "tono saturacion% luz%" (el que usa Tailwind con hsl(var(--x))).
+     Cambiando un color aqui cambia en todas las paginas: portada, fundador, Nueva Palermo, Bocado, soporte,
+     privacidad, terminos y 404. Formato "tono saturacion% luz%" (el que usa Tailwind con hsl(var(--x))).
      Hay dos versiones: la clara (la que se usa) y la oscura, APAGADA por ahora. Para prenderla: cambiar la linea
      "html.modo-oscuro-apagado {" por "@media (prefers-color-scheme: dark) { :root {" (y cerrar con otra llave),
      poner "color-scheme: light dark;" y la etiqueta theme-color oscura en cada pagina. Los componentes solo usan los nombres de "para que sirve", asi que ninguno se toca al cambiar de modo.
@@ -46,6 +46,13 @@
     --neon-cyan: var(--menta-reloj);
     --neon-gold: var(--plata);
     --radius: 1.1rem;
+
+    /* Bocado (la app): sus propios colores, solo en sus paginas. Son los de su icono, de la paleta "Caribe"
+       en design/paletas.json del proyecto de Bocado. Si alla cambia la paleta, cambiarlos tambien aqui. */
+    --bocado: 189 83% 25%;           /* #0B6473 fondo del icono y cabecera de la app */
+    --bocado-hondo: 189 80% 12%;     /* #063037 marco de los celulares y sombras */
+    --bocado-miga: 41 100% 93%;      /* #FFF4DD la B y los textos sobre el azul */
+    --bocado-masa: 36 100% 74%;      /* #FFC978 las migas y el boton de la camara */
   }
 
   /* ---- Modo oscuro: el Tiffany pasa a ser el color de enlaces y textos destacados, las etiquetas se invierten ---- */
@@ -146,6 +153,10 @@
   .prose-doc ul { @apply mb-4 ml-5 list-disc space-y-1.5 text-foreground/85; }
   .prose-doc a { @apply link; }
   .prose-doc b { @apply font-extrabold text-foreground; }
+
+  /* Capturas de celular de Bocado: la pantalla ya trae las esquinas redondas; esto le pone el marco del telefono */
+  .phone { @apply rounded-[19%/8.8%] bg-bocado-hondo p-[5px] shadow-lift ring-1 ring-black/5 sm:p-1.5; }
+  .phone > img { @apply block h-auto w-full; }
 
   .neon-text {
     background: linear-gradient(90deg, hsl(var(--neon-pink)), hsl(var(--neon-gold)) 35%, hsl(var(--neon-cyan)) 70%, hsl(var(--neon-pink)));

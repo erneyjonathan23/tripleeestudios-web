@@ -1,5 +1,7 @@
 /* TRIPLEEÉ Studios — componentes de la web (Web Components sin Shadow DOM, para que usen las clases de Tailwind).
    <tp-header>, <tp-footer>, <tp-lang-toggle>, <tp-store-badges>, <tp-gallery>, <tp-copy-email>
+   El encabezado y el pie aceptan product="nueva-palermo|bocado" (por defecto, Nueva Palermo): sus enlaces de ayuda
+   llevan al soporte, la privacidad y los términos de ese producto.
    Ademas: idioma (es/en) recordado, aparicion suave al bajar ([data-reveal]) y aviso flotante (toast). */
 (function () {
   "use strict";
@@ -23,6 +25,13 @@
   html.setAttribute("lang", lang);
 
   var MAIL = "erneyjonathan@gmail.com";
+
+  // Juegos y apps del estudio: carpeta y nombre. Cada uno tiene soporte.html, privacidad.html y terminos.html
+  var PRODUCTS = {
+    "nueva-palermo": { path: "nueva-palermo/", name: "Nueva Palermo" },
+    "bocado": { path: "bocado/", name: "Bocado" },
+  };
+  function product(el) { return PRODUCTS[el.getAttribute("product")] || PRODUCTS["nueva-palermo"]; }
 
   // ---------- Iconos (trazos al estilo lucide) ----------
   function icon(paths, cls) {
@@ -82,17 +91,17 @@
     }
   }
 
-  // ---------- <tp-header base="./" nav="home|game"> ----------
+  // ---------- <tp-header base="./" nav="home|game|app|doc" product="nueva-palermo|bocado"> ----------
   class TPHeader extends HTMLElement {
     connectedCallback() {
       if (this._ready) return;
       this._ready = true;
       var base = this.getAttribute("base") || "./";
-      var game = base + "nueva-palermo/";
-      var links = (this.getAttribute("nav") === "game")
-        ? [["#juego", "El juego", "The game"], ["#fotos", "Fotos", "Screenshots"], [game + "soporte.html", "Soporte", "Support"]]
-        : [[base + "#juegos", "Juegos", "Games"], [base + "#estudio", "Estudio", "Studio"], [base + "#contacto", "Contacto", "Contact"]];
-      if (this.getAttribute("nav") === "doc") links = [[game, "Nueva Palermo", "Nueva Palermo"], [game + "soporte.html", "Soporte", "Support"], [game + "privacidad.html", "Privacidad", "Privacy"]];
+      var prod = product(this), home = base + prod.path, nav = this.getAttribute("nav");
+      var links = [[base + "#juegos", "Juegos", "Games"], [base + "#estudio", "Estudio", "Studio"], [base + "#contacto", "Contacto", "Contact"]];
+      if (nav === "game") links = [["#juego", "El juego", "The game"], ["#fotos", "Fotos", "Screenshots"], [home + "soporte.html", "Soporte", "Support"]];
+      if (nav === "app") links = [["#app", "La app", "The app"], ["#fotos", "Fotos", "Screenshots"], [home + "soporte.html", "Soporte", "Support"]];
+      if (nav === "doc") links = [[home, prod.name, prod.name], [home + "soporte.html", "Soporte", "Support"], [home + "privacidad.html", "Privacidad", "Privacy"]];
       var desk = links.map(function (l) {
         return '<a href="' + l[0] + '" class="relative rounded-full px-3.5 py-2 text-[0.95rem] font-bold text-foreground/80 transition hover:bg-accent hover:text-accent-foreground">' + t(l[1], l[2]) + "</a>";
       }).join("");
@@ -134,13 +143,13 @@
     }
   }
 
-  // ---------- <tp-footer base="./"> ----------
+  // ---------- <tp-footer base="./" product="nueva-palermo|bocado"> ----------
   class TPFooter extends HTMLElement {
     connectedCallback() {
       if (this._ready) return;
       this._ready = true;
       var base = this.getAttribute("base") || "./";
-      var game = base + "nueva-palermo/";
+      var prod = product(this), help = base + prod.path;
       var col = function (title, items) {
         return '<div><h4 class="mb-3 text-xs font-extrabold uppercase tracking-[0.2em] text-white/50">' + title + "</h4><ul class=\"space-y-2\">" +
           items.map(function (i) { return '<li><a href="' + i[0] + '" class="text-white/80 transition hover:text-secondary">' + i[1] + "</a></li>"; }).join("") + "</ul></div>";
@@ -152,8 +161,8 @@
         '<p class="mt-4 max-w-xs text-sm text-white/60">' + t("Juegos y apps hechos con cariño en Colombia.", "Games and apps made with love in Colombia.") + "</p>" +
         '<a href="mailto:' + MAIL + '" class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-white transition hover:text-secondary">' + icon(I.mail, "h-4 w-4") + MAIL + "</a></div>" +
         col(t("Estudio", "Studio"), [[base + "#estudio", t("Sobre el estudio", "About")], [base + "fundador/", t("Fundador", "Founder")]]) +
-        col(t("Juegos", "Games"), [[game, "Nueva Palermo"]]) +
-        col(t("Ayuda", "Help"), [[game + "soporte.html", t("Soporte", "Support")], [game + "privacidad.html", t("Privacidad", "Privacy")], [game + "terminos.html", t("Términos", "Terms")]]) +
+        col(t("Juegos y apps", "Games & apps"), [[base + PRODUCTS["nueva-palermo"].path, "Nueva Palermo"], [base + PRODUCTS.bocado.path, "Bocado"]]) +
+        col(t("Ayuda", "Help") + (prod.name === "Nueva Palermo" ? "" : " · " + prod.name), [[help + "soporte.html", t("Soporte", "Support")], [help + "privacidad.html", t("Privacidad", "Privacy")], [help + "terminos.html", t("Términos", "Terms")]]) +
         "</div>" +
         '<div class="border-t border-white/10"><div class="container flex flex-wrap items-center justify-between gap-2 py-5 text-xs text-white/50">' +
         "<span>© " + new Date().getFullYear() + " TRIPLEEÉ Studios · Triple E Studios</span><span>" + t("Hecho en Colombia", "Made in Colombia") + "</span></div></div>" +
@@ -180,17 +189,20 @@
     }
   }
 
-  // ---------- <tp-gallery>: las fotos se abren en grande ----------
+  // ---------- <tp-gallery [tall]>: las fotos se abren en grande. Con "tall", fotos verticales (capturas de celular) ----------
   class TPGallery extends HTMLElement {
     connectedCallback() {
       if (this._ready) return;
       this._ready = true;
       var imgs = Array.prototype.slice.call(this.querySelectorAll("img"));
+      var tall = this.hasAttribute("tall");
       var dlg = document.createElement("dialog");
-      dlg.className = "m-auto w-[min(1100px,94vw)] max-w-none overflow-visible bg-transparent p-0 open:animate-pop";
+      dlg.className = "m-auto max-w-none overflow-visible bg-transparent p-0 open:animate-pop " + (tall ? "w-auto" : "w-[min(1100px,94vw)]");
       dlg.innerHTML =
-        '<figure class="relative"><img data-big alt="" class="w-full rounded-2xl shadow-2xl">' +
-        '<figcaption data-cap class="mt-3 text-center text-sm font-bold text-white/80"></figcaption>' +
+        '<figure class="relative">' + (tall
+          ? '<img data-big alt="" class="mx-auto block h-[min(80vh,46rem)] w-auto max-w-[86vw] object-contain drop-shadow-2xl">'
+          : '<img data-big alt="" class="w-full rounded-2xl shadow-2xl">') +
+        '<figcaption data-cap class="mx-auto mt-3 max-w-md text-center text-sm font-bold text-white/80"></figcaption>' +
         '<button type="button" data-x class="absolute -top-3 -right-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-card text-card-foreground shadow-lift transition hover:scale-110" aria-label="Cerrar">' + icon(I.x) + "</button>" +
         '<button type="button" data-prev class="absolute left-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-card/90 text-card-foreground shadow-lift transition hover:scale-110" aria-label="Anterior">' + icon(I.left) + "</button>" +
         '<button type="button" data-next class="absolute right-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-card/90 text-card-foreground shadow-lift transition hover:scale-110" aria-label="Siguiente">' + icon(I.right) + "</button></figure>";

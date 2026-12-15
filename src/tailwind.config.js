@@ -8,6 +8,7 @@ window.TP_TAILWIND_CONFIG = {
       fontFamily: {
         display: ['"Baloo 2"', "Nunito", "system-ui", "sans-serif"],
         sans: ["Nunito", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        bocado: ["Gabarito", '"Baloo 2"', "system-ui", "sans-serif"],  // la letra de la app Bocado (solo su nombre)
       },
       colors: {
         border: "hsl(var(--border))",
@@ -22,6 +23,7 @@ window.TP_TAILWIND_CONFIG = {
         card: { DEFAULT: "hsl(var(--card))", foreground: "hsl(var(--card-foreground))" },
         night: { DEFAULT: "hsl(var(--night))", 2: "hsl(var(--night-2))", foreground: "hsl(var(--night-foreground))" },
         neon: { pink: "hsl(var(--neon-pink))", cyan: "hsl(var(--neon-cyan))", gold: "hsl(var(--neon-gold))" },
+        bocado: { DEFAULT: "hsl(var(--bocado))", hondo: "hsl(var(--bocado-hondo))", miga: "hsl(var(--bocado-miga))", masa: "hsl(var(--bocado-masa))" },
       },
       borderRadius: { lg: "var(--radius)", md: "calc(var(--radius) - 4px)", sm: "calc(var(--radius) - 8px)", xl: "calc(var(--radius) + 4px)", "2xl": "calc(var(--radius) + 10px)" },
       boxShadow: {
