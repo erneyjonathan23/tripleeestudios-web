@@ -98,7 +98,7 @@
       this._ready = true;
       var base = this.getAttribute("base") || "./";
       var prod = product(this), home = base + prod.path, nav = this.getAttribute("nav");
-      var links = [[base + "#juegos", "Juegos", "Games"], [base + "#estudio", "Estudio", "Studio"], [base + "#contacto", "Contacto", "Contact"]];
+      var links = [[base + "#juegos", "Juegos y apps", "Games & apps"], [base + "#estudio", "Estudio", "Studio"], [base + "#contacto", "Contacto", "Contact"]];
       if (nav === "game") links = [["#juego", "El juego", "The game"], ["#fotos", "Fotos", "Screenshots"], [home + "soporte.html", "Soporte", "Support"]];
       if (nav === "app") links = [["#app", "La app", "The app"], ["#fotos", "Fotos", "Screenshots"], [home + "soporte.html", "Soporte", "Support"]];
       if (nav === "doc") links = [[home, prod.name, prod.name], [home + "soporte.html", "Soporte", "Support"], [home + "privacidad.html", "Privacidad", "Privacy"]];
