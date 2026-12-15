@@ -109,16 +109,28 @@
 }
 
 @layer components {
-  /* Verde de fondo de la portada, solo en computador (en el celular ya se siente el verde): Tiffany a la izquierda
-     detras del titulo, verde profundo arriba a la derecha; se desvanece hacia abajo para que no quede un corte */
-  .hero-glow {
-    @apply pointer-events-none absolute inset-0 hidden lg:block;
+  /* Cabecera de color de la portada, el fundador, la 404 y las paginas de ayuda y legales: Tiffany arriba a la
+     izquierda que pasa a menta y se aclara hacia abajo, con un brillo blanco detras de la imagen. Encima, los textos
+     secundarios van mas oscuros, la etiqueta en blanco y el boton principal en verde profundo; las tarjetas no cambian. */
+  .hero-color {
     background:
-      radial-gradient(55% 80% at 90% 15%, hsl(var(--primary) / .22), transparent 70%),
-      radial-gradient(42% 70% at 0% 55%, hsl(var(--secondary) / .42), transparent 70%);
-    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 98%);
-    mask-image: linear-gradient(to bottom, #000 55%, transparent 98%);
+      radial-gradient(50% 70% at 90% 8%, hsl(0 0% 100% / .35), transparent 70%),
+      linear-gradient(135deg, hsl(var(--tiffany)) 0%, hsl(var(--menta-reloj)) 65%, hsl(var(--background)) 100%);
   }
+  .hero-color :is(.lead, .text-muted-foreground):not(.card *) { color: hsl(var(--foreground) / .82); }
+  .hero-color .badge-orange:not(.card *) { background: hsl(0 0% 100% / .65); }
+  .hero-color .btn-primary { @apply bg-primary text-primary-foreground; }
+
+  /* Franja oscura en medio de una pagina clara ("Sobre el estudio" en la portada); las tarjetas siguen blancas */
+  .franja-oscura {
+    @apply text-night-foreground;
+    background:
+      radial-gradient(50% 80% at 100% 0%, hsl(var(--tiffany) / .25), transparent 70%),
+      linear-gradient(160deg, hsl(var(--profundo)), hsl(var(--noche)) 85%);
+  }
+  .franja-oscura :is(.eyebrow, .link):not(.card *) { color: hsl(var(--tiffany)); text-decoration-color: hsl(var(--tiffany) / .4); }
+  .franja-oscura .link:not(.card *):hover { text-decoration-color: hsl(var(--tiffany)); }
+  .franja-oscura :is(.lead, .text-muted-foreground):not(.card *) { color: hsl(var(--night-foreground) / .75); }
   /* Botones al estilo shadcn, con un poco de "juego": sombra de presion y un salto al pasar */
   .btn {
     @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 py-3 text-[0.98rem] font-extrabold
