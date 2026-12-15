@@ -121,12 +121,16 @@ dialog::backdrop { background: hsl(var(--night) / .82); -webkit-backdrop-filter:
 .container{max-width:1120px}}
 /* Cabecera de color de la portada, el fundador, la 404 y las paginas de ayuda y legales: Tiffany arriba a la
      izquierda que pasa a menta y se aclara hacia abajo, con un brillo blanco detras de la imagen. Encima, los textos
-     secundarios van mas oscuros, la etiqueta en blanco y el boton principal en verde profundo; las tarjetas no cambian. */
+     secundarios van mas oscuros, la etiqueta en blanco y el boton principal en verde profundo; las tarjetas no cambian.
+     La primera capa funde el borde de abajo con el fondo de la pagina, para que no quede un corte. */
 .hero-color {
     background:
+      linear-gradient(to top, hsl(var(--background)), hsl(var(--background) / .8) 22%, hsl(var(--background) / .45) 50%,
+                      hsl(var(--background) / .15) 78%, hsl(var(--background) / 0)) bottom / 100% var(--hero-fade, 5rem) no-repeat,
       radial-gradient(50% 70% at 90% 8%, hsl(0 0% 100% / .35), transparent 70%),
       linear-gradient(135deg, hsl(var(--tiffany)) 0%, hsl(var(--menta-reloj)) 65%, hsl(var(--background)) 100%);
   }
+@media (min-width: 640px) { .hero-color { --hero-fade: 8rem; } }
 .hero-color :is(.lead, .text-muted-foreground):not(.card *) { color: hsl(var(--foreground) / .82); }
 .hero-color .badge-orange:not(.card *) { background: hsl(0 0% 100% / .65); }
 .hero-color .btn-primary{background-color:hsl(var(--primary));color:hsl(var(--primary-foreground))}
