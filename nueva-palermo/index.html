@@ -36,10 +36,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Shrikhand&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site.css?v=81e721e4">
+  <link rel="stylesheet" href="../assets/css/site.css?v=e04734b3">
   <script>try{var l=/bot|crawl|spider|slurp|mediapartners|lighthouse/i.test(navigator.userAgent)?"es":(localStorage.getItem("tripleee_lang")||((navigator.language||"es").toLowerCase().indexOf("es")===0?"es":"en"));document.documentElement.setAttribute("data-lang",l);document.documentElement.lang=l}catch(e){}</script>
   <script src="../assets/js/components.js?v=793bd061" defer></script>
-  <script src="../assets/js/escenas.js?v=b12438d8" defer></script>
+  <script src="../assets/js/escenas.js?v=80639c74" defer></script>
 </head>
 <body class="bg-night">
   <tp-header class="sticky top-0 z-40 block" base="../" nav="game"></tp-header>
@@ -66,6 +66,20 @@
           <h2 class="titulo-l"><span lang="es">Tu ciudad, tus reglas</span><span lang="en">Your city, your rules</span></h2>
           <p class="entrada"><span lang="es">Empiezas sin nada. Con cada negocio que cobras, cada cuadra que ganas y cada misión que terminas, la ciudad empieza a ser tuya.</span><span lang="en">You start with nothing. With every business you collect from, every block you win and every mission you finish, the city starts to become yours.</span></p>
         </div>
+        <!-- Video del juego: sin sonido, anda solo cuando se ve en pantalla -->
+        <div class="video-juego mt-10 sm:mt-14">
+          <video muted loop playsinline controls preload="none" poster="../assets/img/video-nueva-palermo.jpg" width="1280" height="720" aria-labelledby="video-texto"><source src="../assets/video/nueva-palermo.mp4" type="video/mp4"></video>
+          <p id="video-texto" class="sr-only"><span lang="es">Video del juego, con música y sonido: un descapotable rojo llega de noche a Nueva Palermo, la ciudad de día con su tren elevado, la policía persigue un carro bajo la lluvia, una carrera en el autódromo, motos que saltan en la pista, un caza que vuela al atardecer, un camión monstruo que salta y aplasta carros y un submarino amarillo que pasa por el arrecife.</span><span lang="en">Game video with music and sound: a red convertible reaches Nueva Palermo at night, the city by day with its elevated train, police chase a car in the rain, a race at the circuit, dirt bikes jump on the track, a fighter jet flies at sunset, a monster truck jumps and crushes cars, and a yellow submarine passes over the reef.</span></p>
+          <button type="button" class="video-sonido" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.2v5.6h3.8l5.2 4.4V4.8L7.3 9.2z"/><path class="onda" d="M15.6 8.6a4.8 4.8 0 0 1 0 6.8M18.2 6a8.5 8.5 0 0 1 0 12"/><path class="tacha" d="m16 9.6 4.8 4.8M20.8 9.6 16 14.4"/></svg>
+            <span class="video-oir"><span lang="es">Ponerle sonido</span><span lang="en">Turn sound on</span></span><span class="video-callar"><span lang="es">Quitar el sonido</span><span lang="en">Turn sound off</span></span>
+          </button>
+          <button type="button" class="video-boton" hidden>
+            <span class="video-pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span class="sr-only"><span lang="es">Pausar el video</span><span lang="en">Pause the video</span></span></span>
+            <span class="video-sigue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.8v14.4L19.5 12z"/></svg><span class="sr-only"><span lang="es">Ver el video</span><span lang="en">Play the video</span></span></span>
+          </button>
+        </div>
+        <p class="video-credito"><span lang="es">Música: <a href="https://www.silvermansound.com/free-music/sports-fm" target="_blank" rel="noopener">«Sports FM»</a>, de Shane Ivers, fragmento mezclado con los sonidos del juego. Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener" class="junto">CC BY 4.0</a>.</span><span lang="en">Music: <a href="https://www.silvermansound.com/free-music/sports-fm" target="_blank" rel="noopener">“Sports FM”</a> by Shane Ivers, excerpt mixed with the game’s sounds. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" class="junto">CC BY 4.0</a>.</span></p>
         <tp-gallery class="mt-12 grid gap-x-6 gap-y-12 sm:mt-16 sm:grid-cols-2 lg:gap-x-8 lg:gap-y-16">
           <figure>
             <img decoding="async" loading="lazy" src="../assets/img/futbol-barrio.webp" srcset="../assets/img/futbol-barrio-800.webp 800w, ../assets/img/futbol-barrio.webp 1600w" sizes="(min-width: 640px) 50vw, 100vw" width="1600" height="900" alt="Partido de fútbol en la cancha del barrio, con carros y gente en la calle / Neighborhood football match with cars and people on the street" class="aspect-video w-full cursor-zoom-in rounded-lg object-cover">

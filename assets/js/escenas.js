@@ -234,6 +234,33 @@
   var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function todos(q, f) { document.querySelectorAll(q).forEach(f); }
 
+  // El video del juego: anda solo cuando se ve en pantalla. Con "reducir movimiento" o ahorro de datos espera a que lo toquen
+  todos(".video-juego", function (e) {
+    var v = e.querySelector("video"), b = e.querySelector(".video-boton"), s = e.querySelector(".video-sonido");
+    var ahorro = navigator.connection && navigator.connection.saveData, quiere = !quieto && !ahorro, ve = false;
+    function seguir() {
+      if (!ve || !quiere || document.hidden) { v.pause(); return; }
+      var p = v.play();
+      if (p) p.catch(function (x) {   // el teléfono puede no dejarlo empezar solo: sigue callado, o queda la foto con su botón
+        if (x.name === "NotAllowedError" && !v.muted) { v.muted = true; seguir(); }
+      });
+    }
+    function marcar() { e.classList.toggle("andando", !v.paused); e.classList.toggle("suena", !v.muted); }
+    // Empieza callado. Al ponerle sonido vuelve al comienzo, para oír la canción desde que arranca
+    function sonar() {
+      var poner = v.muted || v.paused;
+      v.muted = !poner;
+      if (poner) { v.volume = 1; if (v.readyState) v.currentTime = 0; quiere = ve = true; }
+      seguir();
+    }
+    v.controls = false; v.muted = true; b.hidden = s.hidden = false;
+    ["play", "pause", "volumechange"].forEach(function (n) { v.addEventListener(n, marcar); });
+    b.addEventListener("click", function () { quiere = v.paused; ve = true; seguir(); });
+    s.addEventListener("click", sonar); v.addEventListener("click", sonar);
+    document.addEventListener("visibilitychange", seguir);
+    new IntersectionObserver(function (r) { ve = r[0].isIntersecting; seguir(); }, { threshold: .3 }).observe(e);
+  });
+
   // El letrero es un interruptor: prende y apaga la ciudad
   todos("button.letrero", function (b) {
     var s = b.closest("[data-luz]");

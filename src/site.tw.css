@@ -356,3 +356,30 @@ tp-ciudad canvas { position: absolute; inset: 0; width: 100%; height: 100%; disp
 .portada-404 { min-height: max(86svh, 38rem); }
 .portada-404 .letrero { width: min(27rem, 100% - 3rem); cursor: default; }
 @media (min-width: 700px) { .portada-404 .fachada { width: 40rem; margin-inline: auto; } }
+
+/* ---------- El video del juego ---------- */
+.video-juego { position: relative; overflow: hidden; margin-inline: -1rem; background: hsl(var(--noche)); }   /* en el celular, de borde a borde */
+@media (min-width: 640px) { .video-juego { margin-inline: 0; border-radius: .7rem; } }
+.video-juego video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.video-boton { position: absolute; right: .75rem; bottom: .75rem; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: hsl(var(--noche) / .72); color: hsl(var(--crema)); transition: background-color .2s; }
+.video-boton:hover { background: hsl(var(--noche)); }
+.video-boton:focus-visible { border-radius: 999px; }
+.video-boton svg { width: 1.35rem; height: 1.35rem; margin: auto; fill: currentColor; }
+.video-boton .video-pausa, .andando .video-boton .video-sigue { display: none; }
+.andando .video-boton .video-pausa { display: block; }
+.video-juego:not(.andando) .video-boton { width: 3.75rem; height: 3.75rem; }
+.video-juego:not(.andando) .video-boton svg { width: 1.9rem; height: 1.9rem; }
+.video-juego video { cursor: pointer; }
+.video-sonido { position: absolute; left: .75rem; bottom: .75rem; display: inline-flex; align-items: center; gap: .5rem; height: 2.75rem; padding: 0 1.05rem 0 .8rem; border-radius: 999px; background: hsl(var(--crema)); color: hsl(var(--noche)); font-size: .95rem; font-weight: 600; transition: background-color .2s, color .2s; }
+.video-sonido[hidden] { display: none; }
+.video-sonido:focus-visible { border-radius: 999px; }
+.video-sonido svg { width: 1.35rem; height: 1.35rem; fill: currentColor; }
+.video-sonido .onda, .video-sonido .tacha { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
+.video-sonido .onda, .video-callar, .suena .video-sonido .tacha, .suena .video-oir { display: none; }
+.suena .video-sonido .onda { display: block; }
+.suena .video-callar { display: inline; }
+.suena .video-sonido { background: hsl(var(--noche) / .72); color: hsl(var(--crema)); }
+.video-credito { margin-top: .75rem; font-size: .875rem; line-height: 1.5; color: hsl(var(--muted-foreground)); }
+.video-credito a { text-decoration: underline; text-underline-offset: .2em; }
+.video-credito a:hover { color: hsl(var(--foreground)); }
+.video-credito .junto { white-space: nowrap; }
