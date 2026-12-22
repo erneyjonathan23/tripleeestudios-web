@@ -271,14 +271,123 @@
     });
   });
 
+  // El carro rojo se maneja: arrastrándolo, tocando la calle (va hasta ahí) o con las flechas ← →. Tocarlo lo hace pitar.
+  // Si sale por un lado entra por el otro. Devuelve la función que lo hace avanzar con la página (de 0 a 1,1)
+  function manejo(carro) {
+    var calle = carro.parentElement, pito = null, W = 0, L = 0;
+    var x = 0, v = 0, mira = 1, giro = 0, avance = 0, propio = false;   // propio: ya lo movió alguien
+    var tecla = 0, meta = null, dedo = false, andando = false, antes = 0;
+    function medidas() { W = calle.clientWidth; L = carro.offsetWidth; }
+    function pintar() {
+      carro.style.setProperty("--x", x.toFixed(1) + "px");
+      carro.style.setProperty("--rueda", giro.toFixed(1) + "deg");
+      carro.style.setProperty("--mira", mira);
+    }
+    function mover(d) { x += d; giro += d * mira / (L * .0663) * 57.3; }
+    function rodar(a) {
+      medidas();
+      if (a > avance && !andando) mira = 1;
+      if (!propio) mover(W * (.06 + a * .92) - x); else mover(W * (a - avance) * .92);
+      avance = a;
+      if (!andando) pintar();
+    }
+    function paso(t) {
+      var dt = Math.min(.04, (t - antes) / 1000 || .016), tope = Math.max(460, W * .85), quiere = null, a = 0;
+      antes = t;
+      if (tecla) { mira = tecla; quiere = tecla * tope; }
+      else if (meta !== null) {
+        var falta = meta - x;
+        if (Math.abs(falta) > L * .45) mira = falta > 0 ? 1 : -1;
+        if (!dedo && Math.abs(falta) < 3 && Math.abs(v) < 40) meta = null;
+        quiere = Math.max(-tope * 1.5, Math.min(tope * 1.5, falta * (dedo ? 9 : 3.4)));
+      }
+      var contra = quiere !== null && quiere * v < 0;
+      if (quiere === null) a = -v * 2.2;
+      else a = Math.max(-1, Math.min(1, (quiere - v) / 60)) * tope * (contra ? 4.5 : meta !== null ? 6 : 1.7);
+      v += a * dt;
+      mover(v * dt);
+      carro.classList.toggle("frena", Math.abs(v) > 30 && a * v < 0 && (contra || meta !== null || Math.abs(v) < tope * .5));
+      // Da la vuelta: el espacio de más es para que la luz de las farolas no aparezca de golpe
+      if (!dedo && v > 0 && x > W + 5) x = -L * 1.7; else if (!dedo && v < 0 && x < -L - 5) x = W + L * .7;
+      // Quieto y medio escondido: vuelve a la calle
+      if (!tecla && meta === null && Math.abs(v) < 14) {
+        if (x < 4) meta = 12; else if (x > W - L - 4) meta = W - L - 12;
+        else { v = 0; andando = false; carro.classList.remove("frena"); }
+      }
+      pintar();
+      if (andando) requestAnimationFrame(paso);
+    }
+    function arrancar() {
+      medidas();
+      propio = true;
+      if (!andando) { andando = true; antes = performance.now(); requestAnimationFrame(paso); }
+    }
+    function pitar() {
+      carro.classList.remove("pita"); void carro.offsetWidth; carro.classList.add("pita");
+      if (!pito) { pito = new Audio(carro.dataset.pito); pito.volume = .5; }
+      pito.currentTime = 0;
+      var p = pito.play(); if (p) p.catch(function () {});
+    }
+
+    // Con el dedo o el mouse. Bajar por la página con el dedo sobre la calle sigue funcionando (touch-action: pan-y)
+    var inicio = 0, agarre = 0, arrastro = false;
+    function donde(e) { return e.clientX - calle.getBoundingClientRect().left; }
+    calle.addEventListener("pointerdown", function (e) {
+      if (e.button || !e.isPrimary) return;
+      medidas();
+      dedo = false; inicio = donde(e); arrastro = false;
+      agarre = carro.contains(e.target) ? inicio - x : L / 2;
+      calle.dataset.toque = carro.contains(e.target) ? "carro" : "calle";
+    });
+    calle.addEventListener("pointermove", function (e) {
+      if (!calle.dataset.toque || !e.isPrimary) return;
+      if (!arrastro) {
+        if (Math.abs(donde(e) - inicio) < 6) return;
+        arrastro = dedo = true; tecla = 0;
+        try { calle.setPointerCapture(e.pointerId); } catch (x) {}
+        calle.classList.add("manejando");
+      }
+      meta = Math.max(-L * .3, Math.min(W - L * .7, donde(e) - agarre));
+      arrancar();
+    });
+    function soltar(e) {
+      if (!calle.dataset.toque || !e.isPrimary) return;
+      // Un toque en la calle lo manda hasta ahí; al soltarlo termina de llegar a donde quedó el dedo
+      if (arrastro || (e.type === "pointerup" && calle.dataset.toque === "calle")) {
+        meta = Math.max(12, Math.min(W - L - 12, arrastro ? meta : inicio - L / 2)); arrancar();
+      }
+      dedo = false; delete calle.dataset.toque; calle.classList.remove("manejando");
+    }
+    calle.addEventListener("pointerup", soltar); calle.addEventListener("pointercancel", soltar);
+    carro.addEventListener("click", function (e) { if (!arrastro || !e.detail) pitar(); arrastro = false; });
+    carro.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+    // Con las flechas, mientras la calle se vea y no se esté escribiendo en algo
+    window.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+      if (e.target.closest && e.target.closest("input, textarea, select, video, [contenteditable]")) return;
+      var c = calle.getBoundingClientRect();
+      if (c.bottom < 20 || c.top > window.innerHeight - 20) return;
+      e.preventDefault();
+      if (tecla !== d) v += d * 70;   // un toque corto también lo mueve un poquito
+      tecla = d; meta = null; arrancar();
+    });
+    window.addEventListener("keyup", function (e) { if (e.key === (tecla > 0 ? "ArrowRight" : "ArrowLeft")) tecla = 0; });
+    window.addEventListener("blur", function () { tecla = 0; });
+    medidas(); x = W * .06; pintar();
+    window.addEventListener("resize", function () { medidas(); if (propio && !andando) arrancar(); });
+    return rodar;
+  }
+
   // Lo que depende de cuánto se ha bajado: el carro que avanza y el plato que sale
-  var carro = document.querySelector(".carro"), amanecer = document.querySelector(".amanecer"), pedido = false;
+  var carro = document.querySelector(".carro"), rodar = carro && manejo(carro), amanecer = document.querySelector(".amanecer"), pedido = false;
   function medir() {
     pedido = false;
     var alto = window.innerHeight;
     if (carro) {
       var c = carro.parentElement.getBoundingClientRect();
-      if (c.bottom > -50) carro.style.setProperty("--avance", Math.max(0, Math.min(1.1, window.scrollY / Math.max(1, c.bottom + window.scrollY))).toFixed(4));
+      if (c.bottom > -50) rodar(Math.max(0, Math.min(1.1, window.scrollY / Math.max(1, c.bottom + window.scrollY))));
     }
     if (amanecer) {
       var a = amanecer.getBoundingClientRect();

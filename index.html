@@ -38,10 +38,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Shrikhand&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=e04734b3">
+  <link rel="stylesheet" href="assets/css/site.css?v=07188a94">
   <script>try{var l=/bot|crawl|spider|slurp|mediapartners|lighthouse/i.test(navigator.userAgent)?"es":(localStorage.getItem("tripleee_lang")||((navigator.language||"es").toLowerCase().indexOf("es")===0?"es":"en"));document.documentElement.setAttribute("data-lang",l);document.documentElement.lang=l}catch(e){}</script>
   <script src="assets/js/components.js?v=793bd061" defer></script>
-  <script src="assets/js/escenas.js?v=80639c74" defer></script>
+  <script src="assets/js/escenas.js?v=abc61a3b" defer></script>
 </head>
 <body class="bg-night">
   <tp-header class="sticky top-0 z-40 block" base="./" nav="home"></tp-header>
@@ -67,9 +67,9 @@
         </div>
       </div>
       <div class="calle">
-        <div class="carro"><svg viewBox="0 0 264 86" aria-hidden="true">
+        <button type="button" class="carro" data-pito="assets/audio/pito.m4a" aria-label="Carro rojo: se maneja con las flechas izquierda y derecha, y pita al tocarlo / Red car: drive it with the left and right arrow keys, press it to honk"><svg viewBox="0 0 264 86" aria-hidden="true">
           <defs><linearGradient id="haz" x1="0" x2="1"><stop stop-color="#ffe9ae" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9ae" stop-opacity="0"/></linearGradient></defs>
-          <path d="M254 47 434 26v60L254 55z" fill="url(#haz)"/>
+          <path class="haz" d="M254 47 434 26v60L254 55z" fill="url(#haz)"/>
           <ellipse cx="131" cy="83" rx="126" ry="4.5" fill="#0c0b1c" opacity=".6"/>
           <path d="M8 64 5 50q0-8 8-10l17-3c30-20 48-25 66-26 24-2 36 1 64 24 34 0 62 3 84 9 12 3 15 6 15 12l-2 8q-1 4-7 4H14q-5 0-6-4z" fill="#d22f3b"/>
           <path d="M6 56h252l-1 8q-1 4-7 4H14q-5 0-6-4z" fill="#8f1d2e"/>
@@ -81,11 +81,11 @@
           <path d="M6 47c60 4 150 1 250 5" stroke="#fff1d0" stroke-width="4.5"/><path d="M6 53c60 3 150 0 251 4" stroke="#fff1d0" stroke-width="1.5"/>
           <path d="M150 40v22M98 38l-3 26" stroke="#8f1d2e" stroke-width="1.300"/><path d="M104 44h10" stroke="#ffd9d0" stroke-width="2.200" stroke-linecap="round"/>
           <path d="M3 61h11M249 62h13" stroke="#e2dff0" stroke-width="4.5" stroke-linecap="round"/>
-          <rect x="4" y="45" width="5" height="9" rx="1.5" fill="#ff7a66"/><circle cx="254" cy="50.5" r="5.5" fill="#fff6d8" stroke="#e2dff0" stroke-width="1.5"/>
+          <rect class="stop" x="4" y="45" width="5" height="9" rx="1.5" fill="#ff7a66"/><circle cx="254" cy="50.5" r="5.5" fill="#fff6d8" stroke="#e2dff0" stroke-width="1.5"/>
           <path d="M34 68a21 21 0 0 1 42 0zM184 68a20 20 0 0 1 40 0z" fill="#3d0d1c"/>
           <g class="rueda"><circle cx="55" cy="65.5" r="17.5" fill="#14132a"/><circle cx="55" cy="65.5" r="10.5" fill="#dcd9ea"/><circle cx="55" cy="65.5" r="6.5" fill="none" stroke="#2f2c4c" stroke-width="5" stroke-dasharray="4.400 3.768"/></g>
           <g class="rueda"><circle cx="204" cy="66.5" r="16.5" fill="#14132a"/><circle cx="204" cy="66.5" r="10" fill="#dcd9ea"/><circle cx="204" cy="66.5" r="6.200" fill="none" stroke="#2f2c4c" stroke-width="4.800" stroke-dasharray="4.200 3.591"/></g>
-        </svg></div>
+        </svg></button>
       </div>
     </section>
 

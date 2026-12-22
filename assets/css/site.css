@@ -562,12 +562,19 @@ tp-ciudad canvas { position: absolute; inset: 0; width: 100%; height: 100%; disp
 .fachada::before { content: ""; position: absolute; inset: 0 0 auto; height: 10px; transform: translateY(-4px); background: #3b3566; box-shadow: 0 10px 0 #0e0c20; }
 @media (min-width: 1200px) { .fachada { width: 74rem; margin-inline: auto; } .fachada::before { left: -10px; right: -10px; } }
 
-/* La calle, con el carro que avanza al bajar por la pagina */
-.calle { position: relative; height: clamp(6rem, 13vh, 8rem); background: linear-gradient(#4a4460 0 9px, #2f2b48 9px 15px, #23233a 15px); }
+/* La calle, con el carro que avanza al bajar por la pagina y que se maneja con el dedo, el mouse o las flechas */
+.calle { position: relative; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; height: clamp(6rem, 13vh, 8rem); background: linear-gradient(#4a4460 0 9px, #2f2b48 9px 15px, #23233a 15px); }
 .calle::after { content: ""; position: absolute; left: 0; right: 0; bottom: 26%; height: 5px; background: repeating-linear-gradient(90deg, #d9a63a 0 42px, transparent 42px 92px); }
-.carro { position: absolute; z-index: 1; left: 0; bottom: 30%; width: clamp(9rem, 17vw, 13rem); transform: translateX(calc(6vw + var(--avance, 0) * 92vw)); will-change: transform; }
-.carro svg { display: block; width: 100%; height: auto; overflow: visible; }
-.carro .rueda { transform-box: fill-box; transform-origin: center; transform: rotate(calc(var(--avance, 0) * 1700deg)); }
+.carro { position: absolute; z-index: 1; left: 0; bottom: 30%; width: clamp(9rem, 17vw, 13rem); padding: 0; background: none; border: 0; cursor: grab; transform: translateX(var(--x, 6vw)); will-change: transform; -webkit-tap-highlight-color: transparent; }
+.calle.manejando, .calle.manejando .carro { cursor: grabbing; }
+.carro:focus-visible { outline-offset: 6px; border-radius: 12px; }
+.carro svg { display: block; width: 100%; height: auto; overflow: visible; transform: scaleX(var(--mira, 1)); transition: transform .26s ease-in-out; }
+.carro .rueda { transform-box: fill-box; transform-origin: center; transform: rotate(var(--rueda, 0deg)); }
+.carro .haz { pointer-events: none; }
+.carro .stop { transition: fill .12s; }
+.carro.frena .stop { fill: #ff2f2f; filter: drop-shadow(0 0 5px #ff3b3b) drop-shadow(0 0 12px #ff3b3b); }
+.carro.pita .haz { animation: luces .62s steps(1) both; }
+@keyframes luces { 0%, 40% { opacity: 1; filter: brightness(1.5) drop-shadow(0 0 10px #ffe9ae); } 20%, 60% { opacity: .15; } 80%, 100% { opacity: 1; } }
 
 /* El letrero de Nueva Palermo: la foto y, encima, el lienzo donde titilan las estrellas y corren los bombillos */
 .cartel img, .cartel canvas { display: block; width: 100%; height: 100%; }
