@@ -225,7 +225,8 @@ tp-ciudad canvas { position: absolute; inset: 0; width: 100%; height: 100%; disp
 @keyframes reflector { from { transform: rotate(calc(var(--giro) * -1.1)); opacity: 0; } 30% { opacity: .8; } }
 [data-luz="no"] .reflectores { opacity: 0; }
 
-.letrero { display: block; width: min(66rem, 100% - 2rem, 108svh); margin-inline: auto; cursor: pointer; background: none; border: 0; padding: 0; }
+/* en ventanas bajitas el letrero se encoge lo justo para que la calle quepa completa */
+.letrero { display: block; width: min(66rem, 100% - 2rem, 108svh, max(38rem, 228svh - 65rem)); margin-inline: auto; cursor: pointer; background: none; border: 0; padding: 0; }
 .letrero:focus-visible { outline-offset: 10px; border-radius: 12px; }
 .letrero svg { display: block; width: 100%; height: auto; overflow: visible; }
 .letrero .metal { stroke: #0f0d25; stroke-width: 5; }
@@ -257,9 +258,10 @@ tp-ciudad canvas { position: absolute; inset: 0; width: 100%; height: 100%; disp
 @media (min-width: 1200px) { .fachada { width: 74rem; margin-inline: auto; } .fachada::before { left: -10px; right: -10px; } }
 
 /* La calle, con el carro que avanza al bajar por la pagina y que se maneja con el dedo, el mouse o las flechas */
-.calle { position: relative; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; height: clamp(6rem, 13vh, 8rem); background: linear-gradient(#4a4460 0 9px, #2f2b48 9px 15px, #23233a 15px); }
-.calle::after { content: ""; position: absolute; left: 0; right: 0; bottom: 26%; height: 5px; background: repeating-linear-gradient(90deg, #d9a63a 0 42px, transparent 42px 92px); }
-.carro { position: absolute; z-index: 1; left: 0; bottom: 30%; width: clamp(9rem, 17vw, 13rem); padding: 0; background: none; border: 0; cursor: grab; transform: translateX(var(--x, 6vw)); will-change: transform; -webkit-tap-highlight-color: transparent; }
+.calle { position: relative; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; height: clamp(7.5rem, 16vh, 9.5rem); background: linear-gradient(#4a4460 0 9px, #2f2b48 9px 15px, #23233a 15px calc(100% - 10px), #2f2b48 calc(100% - 10px) calc(100% - 6px), #4a4460 calc(100% - 6px)); }
+/* la linea va en la mitad del asfalto: dos carriles iguales, y el carro anda por el de aca */
+.calle::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 5px; background: repeating-linear-gradient(90deg, #d9a63a 0 42px, transparent 42px 92px); }
+.carro { position: absolute; z-index: 1; left: 0; bottom: calc(10px + 9%); width: clamp(9rem, 17vw, 13rem); padding: 0; background: none; border: 0; cursor: grab; transform: translateX(var(--x, 6vw)); will-change: transform; -webkit-tap-highlight-color: transparent; }
 .calle.manejando, .calle.manejando .carro { cursor: grabbing; }
 .carro:focus-visible { outline-offset: 6px; border-radius: 12px; }
 .carro svg { display: block; width: 100%; height: auto; overflow: visible; transform: scaleX(var(--mira, 1)); transition: transform .26s ease-in-out; }
