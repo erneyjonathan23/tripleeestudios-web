@@ -264,16 +264,17 @@
     medir();
   }
 
-  // Nueva Palermo: cada plan enseña su foto
+  // Nueva Palermo: abre con el letrero (la primera foto) y cada plan enseña la suya; tocarlo otra vez vuelve al letrero
   todos(".escenario", function (e) {
     var fotos = e.querySelectorAll(".fotos img"), planes = e.querySelectorAll(".planes button");
     planes.forEach(function (b, i) {
       b.addEventListener("click", function () {
-        planes.forEach(function (o, k) { o.setAttribute("aria-pressed", String(k === i)); });
-        fotos.forEach(function (f, k) { if (k === i) f.loading = "eager"; f.classList.toggle("activa", k === i); });
+        var plan = b.getAttribute("aria-pressed") === "true" ? -1 : i;
+        planes.forEach(function (o, k) { o.setAttribute("aria-pressed", String(k === plan)); });
+        fotos.forEach(function (f, k) { if (k === plan + 1) f.loading = "eager"; f.classList.toggle("activa", k === plan + 1); });
       });
       // con el mouse encima ya se va cargando
-      b.addEventListener("pointerenter", function () { fotos[i].loading = "eager"; });
+      b.addEventListener("pointerenter", function () { fotos[i + 1].loading = "eager"; });
     });
   });
 

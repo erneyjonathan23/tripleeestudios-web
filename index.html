@@ -38,10 +38,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Shrikhand&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=1789d318">
+  <link rel="stylesheet" href="assets/css/site.css?v=c4361a94">
   <script>try{var l=/bot|crawl|spider|slurp|mediapartners|lighthouse/i.test(navigator.userAgent)?"es":(localStorage.getItem("tripleee_lang")||((navigator.language||"es").toLowerCase().indexOf("es")===0?"es":"en"));document.documentElement.setAttribute("data-lang",l);document.documentElement.lang=l}catch(e){}</script>
   <script src="assets/js/components.js?v=793bd061" defer></script>
-  <script src="assets/js/escenas.js?v=a4d024ec" defer></script>
+  <script src="assets/js/escenas.js?v=33978672" defer></script>
 </head>
 <body class="bg-night">
   <tp-header class="sticky top-0 z-40 block" base="./" nav="home"></tp-header>
@@ -89,10 +89,11 @@
       </div>
     </section>
 
-    <!-- Nueva Palermo: escoger un plan cambia la foto -->
+    <!-- Nueva Palermo: abre con el letrero y escoger un plan cambia la foto -->
     <section id="juegos" class="escenario noche scroll-mt-16">
       <div class="fotos">
-        <img decoding="async" loading="lazy" src="assets/img/persecucion-lluvia.webp" srcset="assets/img/persecucion-lluvia-800.webp 800w, assets/img/persecucion-lluvia.webp 1600w" sizes="100vw" width="1600" height="900" alt="Persecución policial bajo la lluvia, con helicóptero" class="activa">
+        <img class="activa cartel" decoding="async" loading="lazy" src="assets/img/cartel-noche.webp" srcset="assets/img/cartel-noche-800.webp 800w, assets/img/cartel-noche.webp 1600w" sizes="100vw" width="1600" height="900" alt="El letrero de bienvenida a Nueva Palermo, alumbrado al anochecer">
+        <img decoding="async" loading="lazy" src="assets/img/persecucion-lluvia.webp" srcset="assets/img/persecucion-lluvia-800.webp 800w, assets/img/persecucion-lluvia.webp 1600w" sizes="100vw" width="1600" height="900" alt="Persecución policial bajo la lluvia, con helicóptero">
         <img decoding="async" loading="lazy" src="assets/img/submarino-arrecife.webp" srcset="assets/img/submarino-arrecife-800.webp 800w, assets/img/submarino-arrecife.webp 1600w" sizes="100vw" width="1600" height="900" alt="El submarino amarillo en un arrecife de coral">
         <img decoding="async" loading="lazy" src="assets/img/motocross-salto.webp" srcset="assets/img/motocross-salto-800.webp 800w, assets/img/motocross-salto.webp 1600w" sizes="100vw" width="1600" height="900" alt="Un piloto de motocross hace el Superman en el aire">
         <img decoding="async" loading="lazy" src="assets/img/jet-desierto.webp" srcset="assets/img/jet-desierto-800.webp 800w, assets/img/jet-desierto.webp 1600w" sizes="100vw" width="1600" height="900" alt="Un caza sobre el desierto, con la Isla del Norte al fondo">
@@ -105,7 +106,7 @@
           <p class="entrada mt-5"><span lang="es">Una ciudad de los años 70 llena de negocios, carros clásicos, barrios, misiones y una isla por descubrir. Construye tu imperio cuadra por cuadra.</span><span lang="en">A 1970s city full of businesses, classic cars, neighborhoods, missions and an island to discover. Build your empire block by block.</span></p>
           <p class="mt-8 font-semibold text-muted-foreground"><span lang="es">En la ciudad puedes…</span><span lang="en">In the city you can…</span></p>
           <ul class="planes mt-1">
-            <li><button type="button" aria-pressed="true"><span><span lang="es">Escaparte de la policía bajo la lluvia</span><span lang="en">Outrun the police in the rain</span></span></button></li>
+            <li><button type="button" aria-pressed="false"><span><span lang="es">Escaparte de la policía bajo la lluvia</span><span lang="en">Outrun the police in the rain</span></span></button></li>
             <li><button type="button" aria-pressed="false"><span><span lang="es">Explorar un arrecife en submarino</span><span lang="en">Explore a reef by submarine</span></span></button></li>
             <li><button type="button" aria-pressed="false"><span><span lang="es">Hacer el Superman en motocross</span><span lang="en">Pull a Superman in motocross</span></span></button></li>
             <li><button type="button" aria-pressed="false"><span><span lang="es">Volar un caza al atardecer</span><span lang="en">Fly a fighter jet at sunset</span></span></button></li>
@@ -206,15 +207,15 @@
     </section>
 
     <!-- Contacto: Ricardini y Carmela saludan -->
-    <section id="contacto" class="noche relative isolate scroll-mt-16 overflow-hidden bg-background">
-      <div class="container relative z-10 pb-8 pt-10 lg:flex lg:min-h-[44rem] lg:items-center lg:py-24">
-        <div class="max-w-md">
+    <section id="contacto" class="cierre cielo-noche noche -mt-px scroll-mt-16">
+      <tp-ciudad suelo=".93"></tp-ciudad>
+      <div class="container relative pb-[19rem] pt-12 sm:pt-20 lg:pb-[20rem]">
+        <div class="max-w-xl">
           <h2 class="titulo-l"><span lang="es">¿Hablamos?</span><span lang="en">Let’s talk</span></h2>
           <p class="entrada mt-4"><span lang="es">Soporte, prensa, alianzas o simplemente saludar. Respondemos todos los correos.</span><span lang="en">Support, press, partnerships or just to say hi. We answer every email.</span></p>
           <div class="mt-7"><tp-copy-email></tp-copy-email></div>
         </div>
       </div>
-      <div class="foto-lado"><img decoding="async" loading="lazy" src="assets/img/noche-bienvenida.webp" srcset="assets/img/noche-bienvenida-800.webp 800w, assets/img/noche-bienvenida.webp 1600w" sizes="100vw" width="1600" height="900" alt="Ricardini y Carmela saludan frente al letrero de Nueva Palermo"></div>
     </section>
   </main>
 

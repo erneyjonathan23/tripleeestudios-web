@@ -276,6 +276,8 @@ tp-ciudad canvas { position: absolute; inset: 0; width: 100%; height: 100%; disp
 @media (min-width: 1024px) {
   .escenario { min-height: min(100svh, 62rem); display: grid; align-items: center; }
   .escenario .fotos { position: absolute; inset: 0 0 0 26%; aspect-ratio: auto; z-index: -1; }
+  /* el letrero entero, a la derecha del texto: crece con el ancho de la ventana y abajo se funde con la noche */
+  .escenario .fotos .cartel { inset: 0 auto auto .5vw; width: 94vw; max-width: none; height: auto; aspect-ratio: 16 / 9; -webkit-mask-image: linear-gradient(#000 64%, transparent 98%); mask-image: linear-gradient(#000 64%, transparent 98%); }
   .escenario .fotos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, hsl(var(--noche)) 0%, hsl(var(--noche) / .82) 16%, hsl(var(--noche) / .3) 36%, transparent 54%), linear-gradient(to top, hsl(var(--noche)), transparent 16%); }
 }
 
@@ -323,7 +325,7 @@ tp-ciudad canvas { position: absolute; inset: 0; width: 100%; height: 100%; disp
 .funde-arriba { -webkit-mask-image: linear-gradient(transparent, #000 38%); mask-image: linear-gradient(transparent, #000 38%); }
 .funde-abajo { -webkit-mask-image: linear-gradient(to top, transparent, #000 34%); mask-image: linear-gradient(to top, transparent, #000 34%); }
 
-/* Cierre de Nueva Palermo: la ciudad de noche, que se vuelve el fondo del pie */
+/* Cierre de la portada y de Nueva Palermo: la ciudad de noche, que se vuelve el fondo del pie */
 .cierre { background: linear-gradient(hsl(var(--noche)), #2c2556 38%, #6d4a80 66%, #b06f92 82%, #221d42 97%); position: relative; isolation: isolate; overflow: hidden; }
 
 /* Afiche: la foto se funde con la noche y el titulo ocupa todo el ancho, con canto de letrero */
@@ -339,17 +341,6 @@ tp-ciudad canvas { position: absolute; inset: 0; width: 100%; height: 100%; disp
 .afiche-foto::after { content: ""; position: absolute; inset: 0 0 -1px; background: linear-gradient(to top, hsl(var(--noche)) 2%, hsl(var(--noche) / .5) 16%, transparent 34%), linear-gradient(hsl(var(--noche) / .6), transparent 20%); }
 .afiche-titulo { font-size: clamp(3.6rem, 21vw, 8.8rem); line-height: .84; letter-spacing: -.02em; color: hsl(var(--crema)); text-shadow: .018em .02em 0 #e8559f, .036em .04em 0 #c8327f, .054em .06em 0 #7d1f5c, .072em .08em 0 #4d1240; }
 @media (min-width: 640px) { .afiche-titulo { font-size: min(12.2vw, 8.8rem); white-space: nowrap; } }
-
-/* Foto que ocupa el lado derecho de una seccion oscura; en el celular va debajo del texto */
-.foto-lado { position: relative; }
-.foto-lado img { display: block; width: 100%; height: 24rem; object-fit: cover; object-position: 54% 60%; }
-.foto-lado::after { content: ""; position: absolute; inset: 0; background: linear-gradient(hsl(var(--noche)), transparent 30%), linear-gradient(to top, hsl(var(--noche)), transparent 26%); }
-@media (min-width: 640px) { .foto-lado img { height: 32rem; } }
-@media (min-width: 1024px) {
-  .foto-lado { position: absolute; inset: 0 0 0 24%; z-index: -1; }
-  .foto-lado img { height: 100%; object-position: 50% 70%; }
-  .foto-lado::after { background: linear-gradient(90deg, hsl(var(--noche)) 0%, hsl(var(--noche) / .75) 14%, transparent 40%), linear-gradient(hsl(var(--noche)), transparent 24%), linear-gradient(to top, hsl(var(--noche)), transparent 26%); }
-}
 
 /* Solo los cerros (pagina del fundador): mas oscuro a la izquierda, donde va el texto */
 .solo-cerros::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, hsl(var(--noche) / .8), hsl(var(--noche) / .45) 45%, transparent 75%); }
