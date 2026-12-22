@@ -1,5 +1,5 @@
 /* TRIPLEEÉ Studios — las escenas: la ciudad de noche, el letrero, el carro, las fotos del juego que se escogen,
-   el plato de Bocado que amanece y se escanea. Sin este archivo todo el contenido se lee igual.
+   el plato de Bocado que amanece y se escanea, y las luces del letrero de Nueva Palermo. Sin este archivo todo el contenido se lee igual.
 
    <tp-ciudad>: Medellín de noche, dibujada con triángulos como el juego.
    Cerros con las luces de los barrios, el metrocable subiendo y edificios al frente. Va detrás del contenido.
@@ -266,12 +266,13 @@
 
   // Nueva Palermo: abre con el letrero (la primera foto) y cada plan enseña la suya; tocarlo otra vez vuelve al letrero
   todos(".escenario", function (e) {
-    var fotos = e.querySelectorAll(".fotos img"), planes = e.querySelectorAll(".planes button");
+    var fotos = e.querySelectorAll(".fotos > *"), planes = e.querySelectorAll(".planes button");
     planes.forEach(function (b, i) {
       b.addEventListener("click", function () {
         var plan = b.getAttribute("aria-pressed") === "true" ? -1 : i;
         planes.forEach(function (o, k) { o.setAttribute("aria-pressed", String(k === plan)); });
-        fotos.forEach(function (f, k) { if (k === plan + 1) f.loading = "eager"; f.classList.toggle("activa", k === plan + 1); });
+        if (plan >= 0) fotos[plan + 1].loading = "eager";
+        fotos.forEach(function (f, k) { f.classList.toggle("activa", k === plan + 1); });
       });
       // con el mouse encima ya se va cargando
       b.addEventListener("pointerenter", function () { fotos[i + 1].loading = "eager"; });
@@ -287,5 +288,88 @@
     };
     zona.querySelector(".escaner").addEventListener("click", escanear);
     if (!quieto) escanear();
+  });
+
+  // El letrero de Nueva Palermo: titilan las estrellas de la foto y los bombillos del marco se prenden en fila.
+  // Las posiciones son las de cartel-noche.webp (1600 x 900): si cambia la foto, hay que volver a sacarlas.
+  // Estrellas: x, y, color del cielo detrás (para apagarlas). Bombillos: x, y, en el orden en que da la vuelta el marco.
+  var ESTRELLAS = "411,8,3e456d 1194,19,414871 886,31,404770 1126,47,424a72 239,50,42486f 453,80,404770 573,78,414871 1305,89,4b5075 " +
+    "233,108,474c73 522,112,414971 254,123,494d74 703,131,444a71 1293,134,515478 459,159,474c72 476,165,474c74 348,166,4b4e76 " +
+    "682,181,484c74 617,186,4a4d75 704,196,4b4d76 688,197,4b4e76 1595,216,626081 108,220,5a597c 1493,220,616082 339,230,55537b " +
+    "1254,231,656485 500,250,55537a 1215,267,6c6b8a 1198,275,6d6c8b 1321,275,6d6c8b 112,281,635f81 110,359,7c6d89 96,364,806f8a " +
+    "369,425,86728e 1275,424,998c9f 1462,478,9e8a99";
+  var BOMBILLOS = "548.4,335.8 567,333.1 585.3,330.2 603.4,326.8 622.5,323.9 642.1,321.6 661.6,318.6 681.1,315.6 701,312.9 721.1,309.9 " +
+    "741.6,307.1 762.2,303.6 782.9,300.7 803.9,297.5 825.3,294.1 846.8,291.1 868.9,287.6 891,284.1 913.3,280.9 936.2,277.6 " +
+    "959.2,274.1 982.6,270.8 1006.1,266.7 1030.2,263.4 1054.4,259.9 1079,256.2 1104,252.4 1107.9,271.6 1111.8,291.2 1116.1,311.7 " +
+    "1120.5,332.5 1124.9,353.8 1129.5,375.9 1133.9,398.6 1138.9,421.7 1143.9,445.6 1148.9,470.5 1154.2,495.6 1159.6,521.9 1145.3,550.6 " +
+    "1115.1,552.8 1085.6,554.8 1056.5,557 1027.8,558.9 999.6,560.9 971.8,562.9 944.4,564.7 917.4,566.7 890.7,568.6 864.7,570.2 " +
+    "838.9,572 813.4,573.7 788.4,575.5 763.8,577.2 739.3,578.9 715.4,580.6 691.7,582.3 668.3,583.8 645.4,585.5 622.8,587 " +
+    "600.3,588.6 578.4,590 556.3,591.6 535,593 513.7,594.7 492.9,596.1 496.9,573.1 500.6,551 504.3,529 507.8,507.8 " +
+    "511.4,487.3 514.6,466.8 518.2,447.2 521.4,428 524.5,409.1 527.7,390.6 530.5,372.7 533.6,354.9";
+
+  function halo(color) {
+    var l = document.createElement("canvas"); l.width = l.height = 64;
+    var c = l.getContext("2d"), g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, "rgba(" + color + ",.95)"); g.addColorStop(.22, "rgba(" + color + ",.5)");
+    g.addColorStop(.55, "rgba(" + color + ",.13)"); g.addColorStop(1, "rgba(" + color + ",0)");
+    c.fillStyle = g; c.fillRect(0, 0, 64, 64);
+    return l;
+  }
+
+  todos(".cartel", function (e) {
+    if (quieto) return;
+    var foto = e.querySelector("img"), l = document.createElement("canvas"), c = l.getContext("2d");
+    var frio = halo("236,240,255"), calido = halo("255,222,150");
+    var bombillos = BOMBILLOS.split(" ").map(function (b) { return b.split(",").map(Number); });
+    var estrellas = ESTRELLAS.split(" ").map(function (t, i) {
+      var p = t.split(",");
+      return { x: +p[0], y: +p[1], cielo: "#" + p[2], cada: 2.6 + (i * 7 % 11) * .32, fase: i * 2.4, rayos: i % 3 === 0 };
+    });
+    var esc, dx, dy, mas, ve = false, anda = false, antes = 0;
+
+    // La foto se recorta para llenar su espacio (object-fit: cover): aquí se repite esa misma cuenta
+    function medidas() {
+      var w = e.clientWidth, h = e.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var pos = getComputedStyle(foto).objectPosition.split(" ").map(parseFloat);
+      l.width = w * dpr; l.height = h * dpr;
+      esc = Math.max(l.width / 1600, l.height / 900);
+      mas = Math.max(1, .55 * dpr / esc);   // con la foto chiquita, las estrellas prendidas crecen para que se noten
+      dx = (l.width - 1600 * esc) * pos[0] / 100; dy = (l.height - 900 * esc) * pos[1] / 100;
+    }
+    function punto(x, y, r) { c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill(); }
+    function brillo(dibujo, x, y, r, a) { c.globalAlpha = a; c.drawImage(dibujo, x - r, y - r, r * 2, r * 2); c.globalAlpha = 1; }
+
+    function pintar(t) {
+      c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, l.width, l.height);
+      c.setTransform(esc, 0, 0, esc, dx, dy);
+      estrellas.forEach(function (s) {
+        var k = Math.sin(t * 6.2832 / s.cada + s.fase);
+        if (k < 0) { c.globalAlpha = Math.min(1, -k * 1.4); c.fillStyle = s.cielo; punto(s.x, s.y, 4.6); c.globalAlpha = 1; return; }
+        brillo(frio, s.x, s.y, (6 + 11 * k) * mas, k);
+        c.fillStyle = "rgba(255,255,255," + k + ")"; punto(s.x, s.y, (1.6 + 1.2 * k) * mas);
+        if (s.rayos) {
+          var largo = 13 * k * mas;
+          c.strokeStyle = "rgba(240,243,255," + k * .75 + ")"; c.lineWidth = 1.1 * mas;
+          c.beginPath(); c.moveTo(s.x - largo, s.y); c.lineTo(s.x + largo, s.y); c.moveTo(s.x, s.y - largo); c.lineTo(s.x, s.y + largo); c.stroke();
+        }
+      });
+      bombillos.forEach(function (b, i) {
+        var k = .5 + .5 * Math.cos(6.2832 * (i / 6 - t / 2.4)); k = k * k * (3 - 2 * k);
+        c.fillStyle = "rgba(58,40,72," + .78 * (1 - k) + ")"; punto(b[0], b[1], 6.4);
+        c.fillStyle = "rgba(255,243,212," + k + ")"; punto(b[0], b[1], 5.8);
+        brillo(calido, b[0], b[1], 17, .8 * k);
+      });
+    }
+    function paso(ahora) {
+      if (!ve) { anda = false; return; }
+      if (ahora - antes > 30 && !e.matches(".fotos > :not(.activa)")) { antes = ahora; pintar(ahora / 1000); }
+      requestAnimationFrame(paso);
+    }
+    function empezar() {
+      e.appendChild(l);
+      new ResizeObserver(medidas).observe(e);
+      new IntersectionObserver(function (r) { ve = r[0].isIntersecting; if (ve && !anda) { anda = true; requestAnimationFrame(paso); } }).observe(e);
+    }
+    if (foto.complete && foto.naturalWidth) empezar(); else foto.addEventListener("load", empezar, { once: true });
   });
 })();

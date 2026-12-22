@@ -20,7 +20,7 @@ Sitio estático (HTML + Tailwind CSS + Web Components). Se publica tal cual en G
 | `app-ads.txt` | Para LevelPlay: aquí van las líneas que entrega al crear la cuenta de anuncios |
 | `CNAME` | El dominio (`tripleeestudios.com`) para GitHub Pages |
 | `assets/js/components.js` | Componentes compartidos: `<tp-header>`, `<tp-footer>`, `<tp-lang-toggle>`, `<tp-store-badges>`, `<tp-gallery>`, `<tp-copy-email>`, `<tp-indice>` (el índice de las páginas legales) y el idioma. El encabezado y el pie llevan `product="bocado"` en las páginas de Bocado |
-| `assets/js/escenas.js` | Lo que se mueve: la ciudad de noche (`<tp-ciudad>`), el letrero que se prende y se apaga, el carro que avanza al bajar, el plato que sale como el sol, las fotos que cambian con la lista y el escáner de Bocado. Con "reducir movimiento" activado en el teléfono, se queda quieto |
+| `assets/js/escenas.js` | Lo que se mueve: la ciudad de noche (`<tp-ciudad>`), el letrero que se prende y se apaga, el carro que avanza al bajar, el plato que sale como el sol, las fotos que cambian con la lista, el escáner de Bocado y las luces del letrero de Nueva Palermo (sus posiciones son las de `cartel-noche.webp`; si cambia la foto, hay que volver a sacarlas). Con "reducir movimiento" activado en el teléfono, se queda quieto |
 | `assets/img/bocado/` | Capturas e ícono de Bocado (vienen de `docs/imagenes/` y `design/iconos/` del proyecto de la app), en WebP de 780 y 400 px |
 | `assets/css/site.css` | CSS final (generado, no editar a mano) |
 | `src/site.tw.css`, `src/tailwind.config.js` | Fuente de los estilos: colores, letras, botones y escenas |

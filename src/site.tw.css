@@ -263,11 +263,16 @@ tp-ciudad canvas { position: absolute; inset: 0; width: 100%; height: 100%; disp
 .carro svg { display: block; width: 100%; height: auto; overflow: visible; }
 .carro .rueda { transform-box: fill-box; transform-origin: center; transform: rotate(calc(var(--avance, 0) * 1700deg)); }
 
+/* El letrero de Nueva Palermo: la foto y, encima, el lienzo donde titilan las estrellas y corren los bombillos */
+.cartel img, .cartel canvas { display: block; width: 100%; height: 100%; }
+.cartel img { object-fit: cover; }
+.cartel canvas { position: absolute; inset: 0; pointer-events: none; }
+
 /* ---------- Nueva Palermo: escoger que hacer cambia la foto ---------- */
 .escenario { position: relative; isolation: isolate; overflow: hidden; background: hsl(var(--noche)); }
 .escenario .fotos { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
-.escenario .fotos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.05); transition: opacity .45s ease-out, transform 1.2s cubic-bezier(.2,.7,.2,1); }
-.escenario .fotos img.activa { opacity: 1; transform: none; }
+.escenario .fotos > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.05); transition: opacity .45s ease-out, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.escenario .fotos > .activa { opacity: 1; transform: none; }
 .escenario .planes button { display: flex; width: 100%; align-items: baseline; gap: .9rem; padding: .62rem 0; text-align: left; font-size: clamp(1.2rem, 1rem + .8vw, 1.6rem); font-weight: 600; line-height: 1.2; color: hsl(var(--crema) / .78); transition: color .15s; }
 .escenario .planes button::before { content: ""; flex: none; width: .72rem; height: .72rem; border-radius: 50%; background: hsl(var(--crema) / .18); box-shadow: inset 0 0 0 1.5px hsl(var(--crema) / .5); transition: background-color .15s, box-shadow .15s; }
 .escenario .planes button:hover { color: hsl(var(--crema)); }
@@ -331,11 +336,12 @@ tp-ciudad canvas { position: absolute; inset: 0; width: 100%; height: 100%; disp
 /* Afiche: la foto se funde con la noche y el titulo ocupa todo el ancho, con canto de letrero */
 .afiche { position: relative; isolation: isolate; display: flex; flex-direction: column; overflow: hidden; }
 .afiche-foto { position: relative; flex: none; height: 124vw; margin: -4.25rem 0 -10vw; z-index: -1; }   /* en el celular el letrero cabe de lado a lado y el titulo empieza debajo */
-.afiche-foto > img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 50%; }
+.afiche-foto .cartel { position: absolute; inset: 0; }
+.afiche-foto img { object-position: 52% 50%; }
 @media (min-width: 640px) {   /* el minimo en vw es para que en ventanas bajitas el titulo no tape el letrero */
   .afiche { justify-content: flex-end; min-height: min(66rem, max(100svh, 78vw)); }
   .afiche-foto { position: absolute; inset: 0 0 22%; height: auto; margin: 0; }
-  .afiche-foto > img { object-position: 50% 30%; }
+  .afiche-foto img { object-position: 50% 30%; }
 }
 @media (min-width: 1024px) { .afiche { min-height: min(66rem, max(100svh, 57vw)); } }
 .afiche-foto::after { content: ""; position: absolute; inset: 0 0 -1px; background: linear-gradient(to top, hsl(var(--noche)) 2%, hsl(var(--noche) / .5) 16%, transparent 34%), linear-gradient(hsl(var(--noche) / .6), transparent 20%); }
