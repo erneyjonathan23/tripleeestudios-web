@@ -227,6 +227,7 @@ dialog::backdrop { background: hsl(var(--noche) / .92); }
 .phone{padding:0.375rem}}
 .phone { box-shadow: 0 26px 50px -22px hsl(var(--bocado-hondo) / .7); }
 .phone > img{display:block;height:auto;width:100%}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}
 .pointer-events-none{pointer-events:none}
 .fixed{position:fixed}
 .absolute{position:absolute}

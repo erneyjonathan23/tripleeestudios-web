@@ -24,6 +24,7 @@ Sitio estático (HTML + Tailwind CSS + Web Components). Se publica tal cual en G
 | `assets/img/bocado/` | Capturas e ícono de Bocado (vienen de `docs/imagenes/` y `design/iconos/` del proyecto de la app), en WebP de 780 y 400 px |
 | `assets/css/site.css` | CSS final (generado, no editar a mano) |
 | `src/site.tw.css`, `src/tailwind.config.js` | Fuente de los estilos: colores, letras, botones y escenas |
+| `favicon.svg`, `favicon.ico`, `assets/img/favicon-48.png`, `icon-192.png`, `icon-512.png` | El logo en redondo. Google lo recorta en un círculo, por eso el gris llena todo el círculo y el punto queda adentro. `apple-touch-icon.png` es el mismo en cuadrado lleno, porque el iPhone redondea las esquinas |
 | `dev/letrero.py` | Dibuja el letrero de bombillos: `python3 dev/letrero.py TRIPLEEÉ` escribe el SVG que va dentro de `index.html` |
 | `dev/` | Herramientas para trabajar en el computador (no hacen falta para que la web funcione) |
 
