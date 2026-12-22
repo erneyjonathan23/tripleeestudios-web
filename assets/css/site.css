@@ -302,7 +302,6 @@ dialog::backdrop { background: hsl(var(--noche) / .92); }
 .h-\[24rem\]{height:24rem}
 .h-\[4\.25rem\]{height:4.25rem}
 .h-7{height:1.75rem}
-.h-\[15rem\]{height:15rem}
 .h-full{height:100%}
 .h-\[17rem\]{height:17rem}
 .h-2\.5{height:0.625rem}
@@ -420,7 +419,6 @@ dialog::backdrop { background: hsl(var(--noche) / .92); }
 .fill-white{fill:#fff}
 .object-contain{object-fit:contain}
 .object-cover{object-fit:cover}
-.object-\[54\%_90\%\]{object-position:54% 90%}
 .object-\[54\%_60\%\]{object-position:54% 60%}
 .p-1{padding:0.25rem}
 .p-5{padding:1.25rem}
@@ -684,7 +682,6 @@ tp-ciudad canvas { position: absolute; inset: 0; width: 100%; height: 100%; disp
 .sm\:-mb-40{margin-bottom:-10rem}
 .sm\:inline{display:inline}
 .sm\:h-\[32rem\]{height:32rem}
-.sm\:h-\[22rem\]{height:22rem}
 .sm\:h-\[24rem\]{height:24rem}
 .sm\:w-\[15rem\]{width:15rem}
 .sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}
@@ -721,12 +718,9 @@ tp-ciudad canvas { position: absolute; inset: 0; width: 100%; height: 100%; disp
 .lg\:top-24{top:6rem}
 .lg\:order-1{order:1}
 .lg\:order-2{order:2}
-.lg\:col-span-5{grid-column:span 5 / span 5}
-.lg\:col-span-7{grid-column:span 7 / span 7}
 .lg\:block{display:block}
 .lg\:flex{display:flex}
 .lg\:h-auto{height:auto}
-.lg\:h-\[25rem\]{height:25rem}
 .lg\:max-h-\[56rem\]{max-height:56rem}
 .lg\:min-h-\[34rem\]{min-height:34rem}
 .lg\:min-h-\[44rem\]{min-height:44rem}
@@ -737,7 +731,6 @@ tp-ciudad canvas { position: absolute; inset: 0; width: 100%; height: 100%; disp
 .lg\:grid-cols-\[1\.55fr_1fr\]{grid-template-columns:1.55fr 1fr}
 .lg\:grid-cols-\[1fr_1\.05fr\]{grid-template-columns:1fr 1.05fr}
 .lg\:grid-cols-\[1fr_1\.6fr\]{grid-template-columns:1fr 1.6fr}
-.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}
 .lg\:grid-cols-\[1\.1fr_1fr\]{grid-template-columns:1.1fr 1fr}
 .lg\:grid-cols-\[1fr_auto\]{grid-template-columns:1fr auto}
 .lg\:grid-cols-\[15rem_1fr\]{grid-template-columns:15rem 1fr}
@@ -750,6 +743,7 @@ tp-ciudad canvas { position: absolute; inset: 0; width: 100%; height: 100%; disp
 .lg\:items-start{align-items:flex-start}
 .lg\:items-end{align-items:flex-end}
 .lg\:items-center{align-items:center}
+.lg\:gap-x-8{column-gap:2rem}
 .lg\:gap-y-16{row-gap:4rem}
 .lg\:self-start{align-self:flex-start}
 .lg\:justify-self-end{justify-self:end}
