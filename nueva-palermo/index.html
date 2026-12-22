@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nueva Palermo · Juego de mundo abierto de los 70 para iPhone y Android</title>
   <meta name="description" content="Recorre una ciudad de los años 70 en carros clásicos, cobra a los negocios, gana cuadras y descubre la Isla del Norte. Gratis para iPhone y Android.">
-  <meta name="theme-color" content="#0a2b28">
+  <meta name="theme-color" content="#1b1836">
   <link rel="icon" href="../favicon.ico" sizes="48x48">
   <link rel="icon" href="../assets/img/favicon-48.png" sizes="48x48" type="image/png">
   <link rel="icon" href="../assets/img/icon-192.png" sizes="192x192" type="image/png">
@@ -35,116 +35,96 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://tripleeestudios.com/#estudio", "name": "TRIPLEEÉ Studios", "alternateName": ["TRIPLEEE Studios", "Triple E Studios", "Triple-E Studios", "Triple E Estudios", "TripleE Studios", "Tripleee Estudios"], "description": "Estudio independiente de Medellín, Colombia, que crea videojuegos y apps para celular (iPhone y Android). Su primer juego es Nueva Palermo y su primera app, Bocado.", "url": "https://tripleeestudios.com/", "logo": "https://tripleeestudios.com/assets/img/icon-512.png", "email": "erneyjonathan@gmail.com", "foundingDate": "2026", "founder": {"@type": "Person", "@id": "https://tripleeestudios.com/#fundador", "name": "Jonathan Erney Puerta Florez", "jobTitle": "Fundador y líder técnico de TRIPLEEÉ Studios", "worksFor": {"@id": "https://tripleeestudios.com/#estudio"}, "description": "Ingeniero de sistemas y desarrollador de software de Medellín, Colombia. Fundador de TRIPLEEÉ Studios.", "homeLocation": {"@type": "Place", "name": "Medellín, Antioquia, Colombia"}, "sameAs": ["https://www.linkedin.com/in/jonathan-erney-florez-2ba804276/", "https://github.com/erneyjonathan23"], "url": "https://tripleeestudios.com/fundador/", "knowsAbout": ["Ingeniería de software", "Desarrollo full-stack", "Desarrollo de videojuegos", "Unity", "Inteligencia artificial", "Desarrollo de apps para iOS y Android"]}, "foundingLocation": {"@type": "Place", "name": "Medellín, Antioquia, Colombia"}, "address": {"@type": "PostalAddress", "addressLocality": "Medellín", "addressRegion": "Antioquia", "addressCountry": "CO"}, "areaServed": "Worldwide", "knowsAbout": ["Desarrollo de videojuegos", "Videojuegos para celular", "Apps para celular", "Juegos de mundo abierto"], "owns": [{"@id": "https://tripleeestudios.com/nueva-palermo/#juego"}, {"@id": "https://tripleeestudios.com/bocado/#app"}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site.css?v=49cd4897">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Shrikhand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css?v=5bdb1bc8">
   <script>try{var l=/bot|crawl|spider|slurp|mediapartners|lighthouse/i.test(navigator.userAgent)?"es":(localStorage.getItem("tripleee_lang")||((navigator.language||"es").toLowerCase().indexOf("es")===0?"es":"en"));document.documentElement.setAttribute("data-lang",l);document.documentElement.lang=l}catch(e){}</script>
-  <script src="../assets/js/components.js?v=3378f7b9" defer></script>
+  <script src="../assets/js/components.js?v=793bd061" defer></script>
+  <script src="../assets/js/escenas.js?v=08b7b4e8" defer></script>
 </head>
-<body class="overflow-x-hidden">
+<body class="bg-night">
   <tp-header class="sticky top-0 z-40 block" base="../" nav="game"></tp-header>
 
-  <main>
-    <!-- Portada del juego -->
-    <section class="grain relative flex min-h-[34rem] items-end overflow-hidden bg-night sm:min-h-[40rem]">
-      <img fetchpriority="high" src="../assets/img/noche-bienvenida.webp" srcset="../assets/img/noche-bienvenida-800.webp 800w, ../assets/img/noche-bienvenida.webp 1600w" sizes="100vw" width="1600" height="900" alt="" class="absolute inset-0 h-full w-full scale-105 object-cover" style="object-position:center 92%">
-      <div class="absolute inset-0" style="background:linear-gradient(to bottom, hsl(var(--night) / .3), hsl(var(--night) / .4) 50%, hsl(var(--night) / .85))"></div>
-      <div class="absolute inset-0 bg-gradient-to-r from-night/80 via-night/20 to-transparent"></div>
-      <div class="container relative pb-14 pt-24 sm:pb-20">
-        <span class="badge badge-night animate-fade-up"><span class="h-2 w-2 animate-pulse rounded-full bg-neon-pink"></span><span lang="es">Próximamente · 1974</span><span lang="en">Coming soon · 1974</span></span>
-        <h1 class="neon-text mt-4 text-6xl font-extrabold leading-none drop-shadow-[0_6px_30px_hsl(var(--neon-pink)/.35)] animate-shine sm:text-8xl">Nueva Palermo</h1>
-        <p class="mt-5 max-w-2xl text-lg text-white/85 animate-fade-up [animation-delay:120ms] sm:text-xl">
-          <span lang="es">Bienvenido a 1974. Una ciudad entera para recorrer en carros clásicos, negocios para cobrar y barrios por conquistar.</span>
-          <span lang="en">Welcome to 1974. A whole city to cruise in classic cars, businesses to collect from and neighborhoods to win.</span>
-        </p>
-        <div class="mt-8 animate-fade-up [animation-delay:220ms]"><tp-store-badges></tp-store-badges></div>
+  <main class="noche bg-background">
+    <!-- Afiche de pelicula: la persecucion arriba y el titulo gigante abajo -->
+    <section class="afiche bajo-menu">
+      <div class="afiche-foto">
+        <img decoding="async" fetchpriority="high" src="../assets/img/persecucion-lluvia.webp" srcset="../assets/img/persecucion-lluvia-800.webp 800w, ../assets/img/persecucion-lluvia.webp 1600w" sizes="100vw" width="1600" height="900" alt="Persecución policial bajo la lluvia, con helicóptero, en Nueva Palermo">
+        <canvas class="lluvia" aria-hidden="true"></canvas>
+      </div>
+      <div class="container relative pb-10 sm:pb-12">
+        <h1 class="afiche-titulo">Nueva Palermo</h1>
+        <div class="mt-7 grid items-end gap-x-12 gap-y-6 sm:mt-9 lg:grid-cols-[1fr_auto]">
+          <p class="max-w-2xl text-lg leading-relaxed sm:text-xl sm:leading-relaxed"><span lang="es">Bienvenido a 1974. Una ciudad entera para recorrer en carros clásicos, negocios para cobrar y barrios por conquistar.</span><span lang="en">Welcome to 1974. A whole city to cruise in classic cars, businesses to collect from and neighborhoods to win.</span></p>
+          <tp-store-badges></tp-store-badges>
+        </div>
       </div>
     </section>
 
     <!-- El juego -->
-    <section id="juego" class="section scroll-mt-20 bg-gradient-to-b from-night to-night-2 text-night-foreground">
+    <section id="juego" class="scroll-mt-16 pb-20 pt-16 sm:pb-28 sm:pt-24">
       <div class="container">
-        <div class="max-w-2xl" data-reveal>
-          <p class="eyebrow text-neon-gold"><span lang="es">El juego</span><span lang="en">The game</span></p>
-          <h2 class="h-section mt-2 text-white"><span lang="es">Tu ciudad, tus reglas</span><span lang="en">Your city, your rules</span></h2>
-          <p class="mt-3 text-lg text-white/70"><span lang="es">Empiezas sin nada. Con cada negocio que cobras, cada cuadra que ganas y cada misión que terminas, la ciudad empieza a ser tuya.</span><span lang="en">You start with nothing. With every business you collect from, every block you win and every mission you finish, the city starts to become yours.</span></p>
+        <div class="grid gap-x-16 gap-y-5 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+          <h2 class="titulo-l"><span lang="es">Tu ciudad, tus reglas</span><span lang="en">Your city, your rules</span></h2>
+          <p class="entrada"><span lang="es">Empiezas sin nada. Con cada negocio que cobras, cada cuadra que ganas y cada misión que terminas, la ciudad empieza a ser tuya.</span><span lang="en">You start with nothing. With every business you collect from, every block you win and every mission you finish, the city starts to become yours.</span></p>
         </div>
-        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <div class="group rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition duration-300 hover:-translate-y-1 hover:border-neon-pink/50 hover:bg-white/[0.07] hover:shadow-neon" data-reveal>
-            <div class="grid h-12 w-12 place-items-center rounded-xl bg-neon-pink/20 text-2xl transition group-hover:scale-110 group-hover:-rotate-6">🏙️</div>
-            <h3 class="mt-4 text-xl font-extrabold text-white"><span lang="es">Una ciudad viva</span><span lang="en">A living city</span></h3>
-            <p class="mt-1.5 text-white/65"><span lang="es">Tráfico, peatones, tren elevado, día y noche, lluvia y nieve.</span><span lang="en">Traffic, pedestrians, an elevated train, day and night, rain and snow.</span></p>
-          </div>
-          <div class="group rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition duration-300 hover:-translate-y-1 hover:border-neon-pink/50 hover:bg-white/[0.07] hover:shadow-neon" data-reveal style="--delay:80ms">
-            <div class="grid h-12 w-12 place-items-center rounded-xl bg-neon-cyan/20 text-2xl transition group-hover:scale-110 group-hover:-rotate-6">🚗</div>
-            <h3 class="mt-4 text-xl font-extrabold text-white"><span lang="es">Carros clásicos</span><span lang="en">Classic cars</span></h3>
-            <p class="mt-1.5 text-white/65"><span lang="es">Convertibles, motos, lanchas y aviones. Modifícalos en el taller.</span><span lang="en">Convertibles, bikes, boats and planes. Customize them at the garage.</span></p>
-          </div>
-          <div class="group rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition duration-300 hover:-translate-y-1 hover:border-neon-pink/50 hover:bg-white/[0.07] hover:shadow-neon" data-reveal style="--delay:160ms">
-            <div class="grid h-12 w-12 place-items-center rounded-xl bg-neon-gold/20 text-2xl transition group-hover:scale-110 group-hover:-rotate-6">💰</div>
-            <h3 class="mt-4 text-xl font-extrabold text-white"><span lang="es">Negocios y cuadras</span><span lang="en">Businesses & blocks</span></h3>
-            <p class="mt-1.5 text-white/65"><span lang="es">Cobra a los negocios, defiende tus cuadras y haz crecer tu imperio.</span><span lang="en">Collect from businesses, defend your blocks and grow your empire.</span></p>
-          </div>
-          <div class="group rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition duration-300 hover:-translate-y-1 hover:border-neon-pink/50 hover:bg-white/[0.07] hover:shadow-neon" data-reveal>
-            <div class="grid h-12 w-12 place-items-center rounded-xl bg-secondary/30 text-2xl transition group-hover:scale-110 group-hover:-rotate-6">🎬</div>
-            <h3 class="mt-4 text-xl font-extrabold text-white"><span lang="es">Misiones con historia</span><span lang="en">Story missions</span></h3>
-            <p class="mt-1.5 text-white/65"><span lang="es">Rescates en el desierto, trenes con dinero y mucho más.</span><span lang="en">Desert rescues, money trains and much more.</span></p>
-          </div>
-          <div class="group rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition duration-300 hover:-translate-y-1 hover:border-neon-pink/50 hover:bg-white/[0.07] hover:shadow-neon" data-reveal style="--delay:80ms">
-            <div class="grid h-12 w-12 place-items-center rounded-xl bg-primary/25 text-2xl transition group-hover:scale-110 group-hover:-rotate-6">🏝️</div>
-            <h3 class="mt-4 text-xl font-extrabold text-white"><span lang="es">Una isla por descubrir</span><span lang="en">An island to explore</span></h3>
-            <p class="mt-1.5 text-white/65"><span lang="es">Cruza el puente hacia la Isla del Norte, su pueblo y su aeródromo.</span><span lang="en">Cross the bridge to the North Island, its town and its airfield.</span></p>
-          </div>
-          <div class="group rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition duration-300 hover:-translate-y-1 hover:border-neon-pink/50 hover:bg-white/[0.07] hover:shadow-neon" data-reveal style="--delay:160ms">
-            <div class="grid h-12 w-12 place-items-center rounded-xl bg-secondary/20 text-2xl transition group-hover:scale-110 group-hover:-rotate-6">👔</div>
-            <h3 class="mt-4 text-xl font-extrabold text-white"><span lang="es">Estilo de los 70</span><span lang="en">1970s style</span></h3>
-            <p class="mt-1.5 text-white/65"><span lang="es">Ropa, sombreros y trajes para que tu personaje se vea como un capo.</span><span lang="en">Clothes, hats and suits so your character looks like a true boss.</span></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Fotos -->
-    <section id="fotos" class="section scroll-mt-20">
-      <div class="container">
-        <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
-          <div>
-            <p class="eyebrow"><span lang="es">Fotos</span><span lang="en">Screenshots</span></p>
-            <h2 class="h-section mt-2"><span lang="es">Así se ve</span><span lang="en">Take a look</span></h2>
-          </div>
-          <p class="text-sm font-bold text-muted-foreground"><span lang="es">Toca una foto para verla en grande</span><span lang="en">Tap a picture to see it bigger</span></p>
-        </div>
-        <tp-gallery class="mt-10 grid gap-5 sm:grid-cols-2">
-          <div class="group overflow-hidden rounded-2xl shadow-soft" data-reveal><img decoding="async" src="../assets/img/cartel-noche.webp" srcset="../assets/img/cartel-noche-800.webp 800w, ../assets/img/cartel-noche.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" width="1600" height="900" alt="El letrero de Nueva Palermo alumbrado al anochecer / The Nueva Palermo sign lit up at dusk" loading="lazy" class="aspect-video w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105"></div>
-          <div class="group overflow-hidden rounded-2xl shadow-soft" data-reveal style="--delay:100ms"><img decoding="async" src="../assets/img/papanoel-sastreria.webp" srcset="../assets/img/papanoel-sastreria-800.webp 800w, ../assets/img/papanoel-sastreria.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" width="1600" height="900" alt="Ricardini disfrazado de Papá Noel con una Mini Uzi frente a la Sastrería Bella, bajo el tren elevado y con nieve / Ricardini dressed as Santa Claus with a Mini Uzi in front of the Bella tailor shop, under the elevated train in the snow" loading="lazy" class="aspect-video w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105"></div>
-          <div class="group overflow-hidden rounded-2xl shadow-soft" data-reveal><img decoding="async" src="../assets/img/jet-desierto.webp" srcset="../assets/img/jet-desierto-800.webp 800w, ../assets/img/jet-desierto.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" width="1600" height="900" alt="Un caza volando sobre el desierto al atardecer / A fighter jet over the desert at sunset" loading="lazy" class="aspect-video w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105"></div>
-          <div class="group overflow-hidden rounded-2xl shadow-soft" data-reveal style="--delay:100ms"><img decoding="async" src="../assets/img/carro-neon.webp" srcset="../assets/img/carro-neon-800.webp 800w, ../assets/img/carro-neon.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" width="1600" height="900" alt="Superdeportivo verde modificado bajo la nieve / Modded green supercar in the snow" loading="lazy" class="aspect-video w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105"></div>
-          <div class="group overflow-hidden rounded-2xl shadow-soft" data-reveal><img decoding="async" src="../assets/img/portaaviones-minigun.webp" srcset="../assets/img/portaaviones-minigun-800.webp 800w, ../assets/img/portaaviones-minigun.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" width="1600" height="900" alt="Tiroteo con minigun en el portaaviones / Minigun firefight on the aircraft carrier" loading="lazy" class="aspect-video w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105"></div>
-          <div class="group overflow-hidden rounded-2xl shadow-soft" data-reveal style="--delay:100ms"><img decoding="async" src="../assets/img/persecucion-lluvia.webp" srcset="../assets/img/persecucion-lluvia-800.webp 800w, ../assets/img/persecucion-lluvia.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" width="1600" height="900" alt="Persecución policial bajo la lluvia, con helicóptero / Police chase in the rain with a helicopter" loading="lazy" class="aspect-video w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105"></div>
-          <div class="group overflow-hidden rounded-2xl shadow-soft" data-reveal><img decoding="async" src="../assets/img/submarino-arrecife.webp" srcset="../assets/img/submarino-arrecife-800.webp 800w, ../assets/img/submarino-arrecife.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" width="1600" height="900" alt="El submarino amarillo explorando un arrecife de coral con peces / The yellow submarine exploring a coral reef with fish" loading="lazy" class="aspect-video w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105"></div>
-          <div class="group overflow-hidden rounded-2xl shadow-soft" data-reveal style="--delay:100ms"><img decoding="async" src="../assets/img/futbol-barrio.webp" srcset="../assets/img/futbol-barrio-800.webp 800w, ../assets/img/futbol-barrio.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" width="1600" height="900" alt="Partido de fútbol en la cancha del barrio, con carros y gente en la calle / Neighborhood football match with cars and people on the street" loading="lazy" class="aspect-video w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105"></div>
-          <div class="group overflow-hidden rounded-2xl shadow-soft" data-reveal><img decoding="async" src="../assets/img/derby-monstruo-noche.webp" srcset="../assets/img/derby-monstruo-noche-800.webp 800w, ../assets/img/derby-monstruo-noche.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" width="1600" height="900" alt="Un camión monstruo salta sobre un carro que explota en el derby de noche, con la gradería llena / A monster truck jumps over an exploding car at the night derby, with packed stands" loading="lazy" class="aspect-video w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105"></div>
-          <div class="group overflow-hidden rounded-2xl shadow-soft" data-reveal style="--delay:100ms"><img decoding="async" src="../assets/img/motocross-salto.webp" srcset="../assets/img/motocross-salto-800.webp 800w, ../assets/img/motocross-salto.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" width="1600" height="900" alt="Motocross: un piloto hace el Superman en el aire sobre el salto grande / Motocross: a rider pulls a Superman over the big jump" loading="lazy" class="aspect-video w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105"></div>
+        <tp-gallery class="mt-12 grid gap-x-6 gap-y-12 sm:mt-16 lg:grid-cols-12 lg:gap-y-16">
+          <figure class="lg:col-span-7">
+            <img decoding="async" loading="lazy" src="../assets/img/futbol-barrio.webp" srcset="../assets/img/futbol-barrio-800.webp 800w, ../assets/img/futbol-barrio.webp 1600w" sizes="(min-width: 1024px) 60vw, 100vw" width="1600" height="900" alt="Partido de fútbol en la cancha del barrio, con carros y gente en la calle / Neighborhood football match with cars and people on the street" class="h-[15rem] w-full cursor-zoom-in rounded-lg object-cover sm:h-[22rem] lg:h-[25rem]">
+            <figcaption class="mt-4"><h3 class="titulo-m"><span lang="es">Una ciudad viva</span><span lang="en">A living city</span></h3><p class="mt-1.5 max-w-md leading-relaxed text-muted-foreground"><span lang="es">Tráfico, peatones, tren elevado, día y noche, lluvia y nieve.</span><span lang="en">Traffic, pedestrians, an elevated train, day and night, rain and snow.</span></p></figcaption>
+          </figure>
+          <figure class="lg:col-span-5">
+            <img decoding="async" loading="lazy" src="../assets/img/carro-neon.webp" srcset="../assets/img/carro-neon-800.webp 800w, ../assets/img/carro-neon.webp 1600w" sizes="(min-width: 1024px) 60vw, 100vw" width="1600" height="900" alt="Superdeportivo verde modificado bajo la nieve / Modded green supercar in the snow" class="h-[15rem] w-full cursor-zoom-in rounded-lg object-cover sm:h-[22rem] lg:h-[25rem]">
+            <figcaption class="mt-4"><h3 class="titulo-m"><span lang="es">Carros clásicos</span><span lang="en">Classic cars</span></h3><p class="mt-1.5 max-w-md leading-relaxed text-muted-foreground"><span lang="es">Convertibles, motos, lanchas y aviones. Modifícalos en el taller.</span><span lang="en">Convertibles, bikes, boats and planes. Customize them at the garage.</span></p></figcaption>
+          </figure>
+          <figure class="lg:col-span-5">
+            <img decoding="async" loading="lazy" src="../assets/img/papanoel-sastreria.webp" srcset="../assets/img/papanoel-sastreria-800.webp 800w, ../assets/img/papanoel-sastreria.webp 1600w" sizes="(min-width: 1024px) 60vw, 100vw" width="1600" height="900" alt="Ricardini disfrazado de Papá Noel con una Mini Uzi frente a la Sastrería Bella, bajo el tren elevado y con nieve / Ricardini dressed as Santa Claus with a Mini Uzi in front of the Bella tailor shop, under the elevated train in the snow" class="h-[15rem] w-full cursor-zoom-in rounded-lg object-cover sm:h-[22rem] lg:h-[25rem]">
+            <figcaption class="mt-4"><h3 class="titulo-m"><span lang="es">Negocios y cuadras</span><span lang="en">Businesses & blocks</span></h3><p class="mt-1.5 max-w-md leading-relaxed text-muted-foreground"><span lang="es">Cobra a los negocios, defiende tus cuadras y haz crecer tu imperio.</span><span lang="en">Collect from businesses, defend your blocks and grow your empire.</span></p></figcaption>
+          </figure>
+          <figure class="lg:col-span-7">
+            <img decoding="async" loading="lazy" src="../assets/img/portaaviones-minigun.webp" srcset="../assets/img/portaaviones-minigun-800.webp 800w, ../assets/img/portaaviones-minigun.webp 1600w" sizes="(min-width: 1024px) 60vw, 100vw" width="1600" height="900" alt="Tiroteo con minigun en el portaaviones / Minigun firefight on the aircraft carrier" class="h-[15rem] w-full cursor-zoom-in rounded-lg object-cover sm:h-[22rem] lg:h-[25rem]">
+            <figcaption class="mt-4"><h3 class="titulo-m"><span lang="es">Misiones con historia</span><span lang="en">Story missions</span></h3><p class="mt-1.5 max-w-md leading-relaxed text-muted-foreground"><span lang="es">Rescates en el desierto, trenes con dinero y mucho más.</span><span lang="en">Desert rescues, money trains and much more.</span></p></figcaption>
+          </figure>
+          <figure class="lg:col-span-7">
+            <img decoding="async" loading="lazy" src="../assets/img/jet-desierto.webp" srcset="../assets/img/jet-desierto-800.webp 800w, ../assets/img/jet-desierto.webp 1600w" sizes="(min-width: 1024px) 60vw, 100vw" width="1600" height="900" alt="Un caza volando sobre el desierto al atardecer / A fighter jet over the desert at sunset" class="h-[15rem] w-full cursor-zoom-in rounded-lg object-cover sm:h-[22rem] lg:h-[25rem]">
+            <figcaption class="mt-4"><h3 class="titulo-m"><span lang="es">Una isla por descubrir</span><span lang="en">An island to explore</span></h3><p class="mt-1.5 max-w-md leading-relaxed text-muted-foreground"><span lang="es">Cruza el puente hacia la Isla del Norte, su pueblo y su aeródromo.</span><span lang="en">Cross the bridge to the North Island, its town and its airfield.</span></p></figcaption>
+          </figure>
+          <figure class="lg:col-span-5">
+            <img decoding="async" loading="lazy" src="../assets/img/noche-bienvenida.webp" srcset="../assets/img/noche-bienvenida-800.webp 800w, ../assets/img/noche-bienvenida.webp 1600w" sizes="(min-width: 1024px) 60vw, 100vw" width="1600" height="900" alt="Ricardini y Carmela con sus trajes morados y sombreros frente al letrero de la ciudad / Ricardini and Carmela in their purple suits and hats in front of the city sign" class="h-[15rem] w-full cursor-zoom-in rounded-lg object-cover sm:h-[22rem] lg:h-[25rem] object-[54%_90%]">
+            <figcaption class="mt-4"><h3 class="titulo-m"><span lang="es">Estilo de los 70</span><span lang="en">1970s style</span></h3><p class="mt-1.5 max-w-md leading-relaxed text-muted-foreground"><span lang="es">Ropa, sombreros y trajes para que tu personaje se vea como un capo.</span><span lang="en">Clothes, hats and suits so your character looks like a true boss.</span></p></figcaption>
+          </figure>
         </tp-gallery>
       </div>
     </section>
 
-    <!-- Datos -->
-    <section class="pb-16 sm:pb-24">
-      <div class="container">
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
-          <div class="card p-5"><p class="text-xs font-extrabold uppercase tracking-[0.16em] text-muted-foreground"><span lang="es">Plataformas</span><span lang="en">Platforms</span></p><p class="mt-1 text-lg font-extrabold">iPhone · Android</p></div>
-          <div class="card p-5"><p class="text-xs font-extrabold uppercase tracking-[0.16em] text-muted-foreground"><span lang="es">Precio</span><span lang="en">Price</span></p><p class="mt-1 text-lg font-extrabold"><span lang="es">Gratis</span><span lang="en">Free</span></p><p class="text-sm text-muted-foreground"><span lang="es">Compras opcionales</span><span lang="en">Optional purchases</span></p></div>
-          <div class="card p-5"><p class="text-xs font-extrabold uppercase tracking-[0.16em] text-muted-foreground"><span lang="es">Idiomas</span><span lang="en">Languages</span></p><p class="mt-1 text-lg font-extrabold"><span lang="es">Español e inglés</span><span lang="en">Spanish & English</span></p></div>
-          <div class="card p-5"><p class="text-xs font-extrabold uppercase tracking-[0.16em] text-muted-foreground"><span lang="es">Estudio</span><span lang="en">Studio</span></p><p class="mt-1 text-lg font-extrabold">TRIPLEEÉ Studios</p></div>
-        </div>
-        <div class="mt-6 flex flex-wrap gap-3 text-sm font-bold" data-reveal>
-          <a href="soporte.html" class="link"><span lang="es">Soporte</span><span lang="en">Support</span></a>
-          <span class="text-muted-foreground">·</span>
-          <a href="privacidad.html" class="link"><span lang="es">Política de privacidad</span><span lang="en">Privacy policy</span></a>
-          <span class="text-muted-foreground">·</span>
-          <a href="terminos.html" class="link"><span lang="es">Términos de uso</span><span lang="en">Terms of use</span></a>
+    <!-- Fotos: de borde a borde -->
+    <section id="fotos" class="scroll-mt-24">
+      <div class="container flex flex-wrap items-end justify-between gap-x-8 gap-y-2 pb-8">
+        <h2 class="titulo-l"><span lang="es">Así se ve</span><span lang="en">Take a look</span></h2>
+        <p class="text-muted-foreground"><span lang="es">Toca una foto para verla en grande</span><span lang="en">Tap a picture to see it bigger</span></p>
+      </div>
+      <tp-gallery class="grid gap-1.5 sm:grid-cols-2">
+          <img decoding="async" loading="lazy" src="../assets/img/submarino-arrecife.webp" srcset="../assets/img/submarino-arrecife-800.webp 800w, ../assets/img/submarino-arrecife.webp 1600w" sizes="(min-width: 640px) 50vw, 100vw" width="1600" height="900" alt="El submarino amarillo explorando un arrecife de coral con peces / The yellow submarine exploring a coral reef with fish" class="aspect-video h-full w-full cursor-zoom-in object-cover">
+          <img decoding="async" loading="lazy" src="../assets/img/derby-monstruo-noche.webp" srcset="../assets/img/derby-monstruo-noche-800.webp 800w, ../assets/img/derby-monstruo-noche.webp 1600w" sizes="(min-width: 640px) 50vw, 100vw" width="1600" height="900" alt="Un camión monstruo salta sobre un carro que explota en el derby de noche, con la gradería llena / A monster truck jumps over an exploding car at the night derby, with packed stands" class="aspect-video h-full w-full cursor-zoom-in object-cover">
+          <img decoding="async" loading="lazy" src="../assets/img/motocross-salto.webp" srcset="../assets/img/motocross-salto-800.webp 800w, ../assets/img/motocross-salto.webp 1600w" sizes="(min-width: 640px) 50vw, 100vw" width="1600" height="900" alt="Motocross: un piloto hace el Superman en el aire sobre el salto grande / Motocross: a rider pulls a Superman over the big jump" class="aspect-video h-full w-full cursor-zoom-in object-cover">
+          <img decoding="async" loading="lazy" src="../assets/img/persecucion-lluvia.webp" srcset="../assets/img/persecucion-lluvia-800.webp 800w, ../assets/img/persecucion-lluvia.webp 1600w" sizes="(min-width: 640px) 50vw, 100vw" width="1600" height="900" alt="Persecución policial bajo la lluvia, con helicóptero / Police chase in the rain with a helicopter" class="aspect-video h-full w-full cursor-zoom-in object-cover">
+      </tp-gallery>
+    </section>
+
+    <!-- Cierre: precio, plataformas e idiomas -->
+    <section class="relative isolate overflow-hidden">
+      <div class="container relative z-10 pb-8 pt-16 sm:pt-24 lg:flex lg:min-h-[46rem] lg:items-center lg:py-24">
+        <div class="max-w-[27rem]">
+          <h2 class="titulo-l"><span lang="es">Gratis, y sin anuncios que te interrumpan.</span><span lang="en">Free, with no ads interrupting you.</span></h2>
+          <p class="entrada mt-5"><span lang="es">Para iPhone y Android, en español e inglés. Las compras son opcionales y los videos con premio solo salen si tú los pides.</span><span lang="en">For iPhone and Android, in Spanish and English. Purchases are optional, and reward videos only play when you ask for them.</span></p>
+          <div class="mt-8"><tp-store-badges></tp-store-badges></div>
+          <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+            <li><a href="soporte.html" class="link"><span lang="es">Soporte</span><span lang="en">Support</span></a></li>
+            <li><a href="privacidad.html" class="link"><span lang="es">Política de privacidad</span><span lang="en">Privacy policy</span></a></li>
+            <li><a href="terminos.html" class="link"><span lang="es">Términos de uso</span><span lang="en">Terms of use</span></a></li>
+          </ul>
         </div>
       </div>
+      <div class="foto-lado"><img decoding="async" loading="lazy" src="../assets/img/cartel-noche.webp" srcset="../assets/img/cartel-noche-800.webp 800w, ../assets/img/cartel-noche.webp 1600w" sizes="100vw" width="1600" height="900" alt="El letrero de Nueva Palermo alumbrado al anochecer" class=""></div>
     </section>
   </main>
 

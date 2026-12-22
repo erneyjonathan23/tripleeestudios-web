@@ -2,7 +2,8 @@
    <tp-header>, <tp-footer>, <tp-lang-toggle>, <tp-store-badges>, <tp-gallery>, <tp-copy-email>
    El encabezado y el pie aceptan product="nueva-palermo|bocado" (por defecto, Nueva Palermo): sus enlaces de ayuda
    llevan al soporte, la privacidad y los términos de ese producto.
-   Ademas: idioma (es/en) recordado, aparicion suave al bajar ([data-reveal]) y aviso flotante (toast). */
+   <tp-indice>: el índice de los textos largos (privacidad y términos), sacado de sus títulos.
+   Ademas: idioma (es/en) recordado y aviso flotante (toast). Las escenas de la portada van en escenas.js. */
 (function () {
   "use strict";
   var html = document.documentElement;
@@ -61,8 +62,8 @@
       toastEl.className = "pointer-events-none fixed inset-x-0 bottom-6 z-[60] flex justify-center px-4 transition-all duration-300 data-[state=closed]:translate-y-4 data-[state=closed]:opacity-0";
       document.body.appendChild(toastEl);
     }
-    toastEl.innerHTML = '<div class="flex items-center gap-2 rounded-full bg-card px-5 py-3 text-sm font-bold text-card-foreground shadow-lift ring-1 ring-black/10">' +
-      icon(I.check, "h-4 w-4 text-primary") + t(es, en) + "</div>";
+    toastEl.innerHTML = '<div class="flex items-center gap-2 rounded-lg bg-secondary px-5 py-3 font-semibold text-secondary-foreground shadow-lift">' +
+      icon(I.check, "h-5 w-5") + t(es, en) + "</div>";
     toastEl.setAttribute("data-state", "open");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastEl.setAttribute("data-state", "closed"); }, 2200);
@@ -74,8 +75,8 @@
       if (this._ready) return;
       this._ready = true;
       this.innerHTML =
-        '<div class="group relative inline-grid grid-cols-2 rounded-full bg-muted p-1 text-xs font-extrabold" data-lang="es" role="group" aria-label="Idioma / Language">' +
-        '<span class="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-card shadow-sm transition-transform duration-300 ease-out group-data-[lang=en]:translate-x-full"></span>' +
+        '<div class="group relative inline-grid grid-cols-2 rounded-full bg-muted p-1 text-xs font-bold" data-lang="es" role="group" aria-label="Idioma / Language">' +
+        '<span class="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-background transition-transform duration-300 ease-out group-data-[lang=en]:translate-x-full"></span>' +
         '<button type="button" data-l="es" class="relative z-10 rounded-full px-3 py-1.5 transition-colors text-muted-foreground aria-pressed:text-foreground">ES</button>' +
         '<button type="button" data-l="en" class="relative z-10 rounded-full px-3 py-1.5 transition-colors text-muted-foreground aria-pressed:text-foreground">EN</button>' +
         "</div>";
@@ -98,32 +99,33 @@
       this._ready = true;
       var base = this.getAttribute("base") || "./";
       var prod = product(this), home = base + prod.path, nav = this.getAttribute("nav");
+      this.classList.add(this.getAttribute("product") === "bocado" ? "bocado-azul" : "noche");
       var links = [[base + "#juegos", "Juegos y apps", "Games & apps"], [base + "#estudio", "Estudio", "Studio"], [base + "#contacto", "Contacto", "Contact"]];
       if (nav === "game") links = [["#juego", "El juego", "The game"], ["#fotos", "Fotos", "Screenshots"], [home + "soporte.html", "Soporte", "Support"]];
       if (nav === "app") links = [["#app", "La app", "The app"], ["#fotos", "Fotos", "Screenshots"], [home + "soporte.html", "Soporte", "Support"]];
       if (nav === "doc") links = [[home, prod.name, prod.name], [home + "soporte.html", "Soporte", "Support"], [home + "privacidad.html", "Privacidad", "Privacy"]];
       var desk = links.map(function (l) {
-        return '<a href="' + l[0] + '" class="relative rounded-full px-3.5 py-2 text-[0.95rem] font-bold text-foreground/80 transition hover:bg-accent hover:text-accent-foreground">' + t(l[1], l[2]) + "</a>";
+        return '<a href="' + l[0] + '" class="rounded-lg px-3.5 py-2 font-semibold text-foreground transition-colors hover:bg-accent">' + t(l[1], l[2]) + "</a>";
       }).join("");
-      var mob = links.map(function (l, i) {
-        return '<a href="' + l[0] + '" data-close class="flex items-center justify-between rounded-xl px-4 py-3.5 text-lg font-extrabold transition hover:bg-accent opacity-0 translate-x-4 group-data-[state=open]:opacity-100 group-data-[state=open]:translate-x-0 duration-300" style="transition-delay:' + (80 + i * 50) + 'ms">' + t(l[1], l[2]) + icon(I.arrow, "h-5 w-5 text-primary") + "</a>";
+      var mob = links.map(function (l) {
+        return '<a href="' + l[0] + '" data-close class="flex items-center justify-between border-b border-border py-4 font-display text-2xl transition-colors hover:text-primary">' + t(l[1], l[2]) + "</a>";
       }).join("");
       this.innerHTML =
-        '<div data-bar data-scrolled="false" class="border-b border-transparent bg-background/0 transition-all duration-300 data-[scrolled=true]:border-border data-[scrolled=true]:bg-background/85 data-[scrolled=true]:shadow-[0_6px_20px_-14px_hsl(var(--foreground)/.35)] data-[scrolled=true]:backdrop-blur-lg">' +
+        '<div data-bar data-scrolled="false" class="transition-colors duration-300 data-[scrolled=true]:bg-background">' +
         '<div class="container flex h-[4.25rem] items-center gap-3">' +
-        '<a href="' + base + '" class="group flex items-center gap-2.5 rounded-xl" aria-label="TRIPLEEÉ Studios">' +
-        '<img src="' + base + 'assets/img/logo.svg" alt="" class="h-10 w-10 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">' +
-        '<span class="leading-none"><b class="block font-display text-[1.2rem] tracking-wide">TRIPLEEÉ</b><small class="hidden text-[0.62rem] font-extrabold tracking-[0.32em] text-muted-foreground sm:block">STUDIOS</small></span></a>' +
+        '<a href="' + base + '" class="flex items-center gap-2.5 rounded-lg" aria-label="TRIPLEEÉ Studios">' +
+        '<img src="' + base + 'assets/img/logo.svg" alt="" class="h-10 w-10">' +
+        '<span class="text-lg font-extrabold leading-none tracking-tight">TRIPLEEÉ<span class="hidden font-medium sm:inline"> Studios</span></span></a>' +
         '<nav class="ml-auto hidden items-center gap-1 md:flex">' + desk + "</nav>" +
         '<div class="ml-auto flex items-center gap-2 md:ml-2"><tp-lang-toggle></tp-lang-toggle>' +
-        '<button type="button" data-open class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-card transition hover:bg-accent md:hidden" aria-label="Menú">' + icon(I.menu) + "</button></div>" +
+        '<button type="button" data-open class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-muted transition-colors hover:bg-accent md:hidden" aria-label="Menú">' + icon(I.menu) + "</button></div>" +
         "</div></div>" +
         // Menu del celular (hoja que entra por la derecha)
         '<div data-sheet data-state="closed" class="group fixed inset-0 z-50 md:hidden data-[state=closed]:pointer-events-none" aria-hidden="true">' +
-        '<div data-close class="absolute inset-0 bg-night/60 backdrop-blur-sm transition-opacity duration-300 group-data-[state=closed]:opacity-0"></div>' +
-        '<div class="absolute inset-y-0 right-0 flex w-[min(20rem,86vw)] flex-col gap-2 bg-background p-5 shadow-lift transition-transform duration-300 ease-out group-data-[state=closed]:translate-x-full">' +
+        '<div data-close class="absolute inset-0 bg-black/60 transition-opacity duration-300 group-data-[state=closed]:opacity-0"></div>' +
+        '<div class="absolute inset-y-0 right-0 flex w-[min(20rem,86vw)] flex-col bg-background p-5 transition-transform duration-300 ease-out group-data-[state=closed]:translate-x-full">' +
         '<div class="mb-4 flex items-center justify-between"><img src="' + base + 'assets/img/logo.svg" alt="" class="h-10 w-10">' +
-        '<button type="button" data-close class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-card transition hover:bg-accent" aria-label="Cerrar">' + icon(I.x) + "</button></div>" +
+        '<button type="button" data-close class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-muted transition-colors hover:bg-accent" aria-label="Cerrar">' + icon(I.x) + "</button></div>" +
         mob +
         '<a href="mailto:' + MAIL + '" class="btn btn-primary mt-auto">' + icon(I.mail) + t("Escríbenos", "Email us") + "</a>" +
         "</div></div>";
@@ -151,21 +153,21 @@
       var base = this.getAttribute("base") || "./";
       var prod = product(this), help = base + prod.path;
       var col = function (title, items) {
-        return '<div><h4 class="mb-3 text-xs font-extrabold uppercase tracking-[0.2em] text-white/50">' + title + "</h4><ul class=\"space-y-2\">" +
-          items.map(function (i) { return '<li><a href="' + i[0] + '" class="text-white/80 transition hover:text-secondary">' + i[1] + "</a></li>"; }).join("") + "</ul></div>";
+        return '<div><h4 class="mb-3 font-bold text-foreground">' + title + "</h4><ul class=\"space-y-2\">" +
+          items.map(function (i) { return '<li><a href="' + i[0] + '" class="text-muted-foreground transition-colors hover:text-primary">' + i[1] + "</a></li>"; }).join("") + "</ul></div>";
       };
       this.innerHTML =
-        '<footer class="bg-night text-white/80">' +
+        '<footer class="' + (this.getAttribute("product") === "bocado" ? "bocado-azul" : "noche") + ' bg-background">' +
         '<div class="container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">' +
-        '<div><a href="' + base + '" class="inline-flex items-center gap-3"><img src="' + base + 'assets/img/logo.svg" alt="" class="h-11 w-11"><span class="font-display text-xl font-extrabold text-white">TRIPLEEÉ Studios</span></a>' +
-        '<p class="mt-4 max-w-xs text-sm text-white/60">' + t("Juegos y apps hechos con cariño en Colombia.", "Games and apps made with love in Colombia.") + "</p>" +
-        '<a href="mailto:' + MAIL + '" class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-white transition hover:text-secondary">' + icon(I.mail, "h-4 w-4") + MAIL + "</a></div>" +
+        '<div><a href="' + base + '" class="inline-flex items-center gap-3"><img src="' + base + 'assets/img/logo.svg" alt="" class="h-11 w-11"><span class="text-xl font-extrabold tracking-tight text-foreground">TRIPLEEÉ Studios</span></a>' +
+        '<p class="mt-4 max-w-xs text-muted-foreground">' + t("Juegos y apps para tu celular.", "Games and apps for your phone.") + "</p>" +
+        '<a href="mailto:' + MAIL + '" class="mt-4 inline-flex items-center gap-2 font-semibold text-foreground transition-colors hover:text-primary">' + icon(I.mail, "h-4 w-4") + MAIL + "</a></div>" +
         col(t("Estudio", "Studio"), [[base + "#estudio", t("Sobre el estudio", "About")], [base + "fundador/", t("Fundador", "Founder")]]) +
         col(t("Juegos y apps", "Games & apps"), [[base + PRODUCTS["nueva-palermo"].path, "Nueva Palermo"], [base + PRODUCTS.bocado.path, "Bocado"]]) +
-        col(t("Ayuda", "Help") + (prod.name === "Nueva Palermo" ? "" : " · " + prod.name), [[help + "soporte.html", t("Soporte", "Support")], [help + "privacidad.html", t("Privacidad", "Privacy")], [help + "terminos.html", t("Términos", "Terms")]]) +
+        col(t("Ayuda", "Help") + (prod.name === "Nueva Palermo" ? "" : t(" con ", " with ") + prod.name), [[help + "soporte.html", t("Soporte", "Support")], [help + "privacidad.html", t("Privacidad", "Privacy")], [help + "terminos.html", t("Términos", "Terms")]]) +
         "</div>" +
-        '<div class="border-t border-white/10"><div class="container flex flex-wrap items-center justify-between gap-2 py-5 text-xs text-white/50">' +
-        "<span>© " + new Date().getFullYear() + " TRIPLEEÉ Studios · Triple E Studios</span><span>" + t("Hecho en Colombia", "Made in Colombia") + "</span></div></div>" +
+        '<div class="container"><div class="flex flex-wrap items-center justify-between gap-2 border-t border-border py-5 text-sm text-muted-foreground">' +
+        "<span>© " + new Date().getFullYear() + " TRIPLEEÉ Studios · Triple E Studios</span></div></div>" +
         "</footer>";
     }
   }
@@ -179,9 +181,9 @@
       var badge = function (url, logo, store) {
         var soon = !url;
         return '<a ' + (soon ? 'aria-disabled="true" tabindex="-1"' : 'href="' + url + '" target="_blank" rel="noopener"') +
-          ' class="group relative inline-flex items-center gap-3 rounded-2xl bg-black px-5 py-3 text-white ring-1 ring-white/25 transition duration-200 hover:-translate-y-0.5 hover:ring-white/60' + (soon ? " cursor-default" : "") + '">' +
-          logo + '<span class="text-left leading-tight"><small class="block text-[0.68rem] font-semibold text-white/70">' +
-          (soon ? t("Muy pronto en", "Coming soon on") : t("Descárgalo en", "Get it on")) + '</small><b class="text-lg font-extrabold">' + store + "</b></span></a>";
+          ' class="group relative inline-flex items-center gap-3 rounded-lg bg-black px-4 py-2.5 text-white ring-1 ring-white/30 transition-colors' + (soon ? " cursor-default" : " hover:ring-white") + '">' +
+          logo + '<span class="text-left leading-tight"><small class="block text-xs font-medium text-white/80">' +
+          (soon ? t("Muy pronto en", "Coming soon on") : t("Descárgalo en", "Get it on")) + '</small><b class="text-lg font-bold">' + store + "</b></span></a>";
       };
       var appleLogo = '<svg viewBox="0 0 24 24" class="h-7 w-7 fill-white" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.5-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2-.1 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-4.1zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>';
       var playLogo = '<svg viewBox="0 0 24 24" class="h-7 w-7" aria-hidden="true"><path fill="#34d399" d="M3.6 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.2.9.4 1.2l9.5-9.7z"/><path fill="#fbbf24" d="m18.1 9.3 3.1 1.8c.9.5.9 1.4 0 1.9l-3.1 1.8-3-3z"/><path fill="#f87171" d="m14.2 13.1 2.7 2.8-11.2 6.4c-.4.2-.8.3-1.1.2z"/><path fill="#60a5fa" d="M14.2 10.9 4.6 1.5c.3-.1.7 0 1.1.2l11.2 6.4z"/></svg>';
@@ -201,14 +203,20 @@
       dlg.innerHTML =
         '<figure class="relative">' + (tall
           ? '<img data-big alt="" class="mx-auto block h-[min(80vh,46rem)] w-auto max-w-[86vw] object-contain drop-shadow-2xl">'
-          : '<img data-big alt="" class="w-full rounded-2xl shadow-2xl">') +
-        '<figcaption data-cap class="mx-auto mt-3 max-w-md text-center text-sm font-bold text-white/80"></figcaption>' +
-        '<button type="button" data-x class="absolute -top-3 -right-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-card text-card-foreground shadow-lift transition hover:scale-110" aria-label="Cerrar">' + icon(I.x) + "</button>" +
-        '<button type="button" data-prev class="absolute left-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-card/90 text-card-foreground shadow-lift transition hover:scale-110" aria-label="Anterior">' + icon(I.left) + "</button>" +
-        '<button type="button" data-next class="absolute right-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-card/90 text-card-foreground shadow-lift transition hover:scale-110" aria-label="Siguiente">' + icon(I.right) + "</button></figure>";
+          : '<img data-big alt="" class="w-full rounded-lg">') +
+        '<figcaption data-cap class="mx-auto mt-4 max-w-xl text-center font-medium text-white"></figcaption>' +
+        '<button type="button" data-x class="absolute -top-3 -right-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-card text-card-foreground shadow-lift transition-colors hover:bg-accent" aria-label="Cerrar">' + icon(I.x) + "</button>" +
+        '<button type="button" data-prev class="absolute left-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-card/90 text-card-foreground shadow-lift transition-colors hover:bg-accent" aria-label="Anterior">' + icon(I.left) + "</button>" +
+        '<button type="button" data-next class="absolute right-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-card/90 text-card-foreground shadow-lift transition-colors hover:bg-accent" aria-label="Siguiente">' + icon(I.right) + "</button></figure>";
       document.body.appendChild(dlg);
       var big = dlg.querySelector("[data-big]"), cap = dlg.querySelector("[data-cap]"), idx = 0;
-      var show = function (i) { idx = (i + imgs.length) % imgs.length; big.src = imgs[idx].currentSrc || imgs[idx].src; big.alt = imgs[idx].alt; cap.textContent = imgs[idx].alt; };
+      var show = function (i) {
+        idx = (i + imgs.length) % imgs.length;
+        // el alt trae los dos idiomas separados por " / ": el pie muestra solo el que se esta leyendo
+        var alt = imgs[idx].alt, dos = alt.split(" / ");
+        big.src = imgs[idx].src; big.alt = alt;
+        cap.textContent = dos.length === 2 ? dos[document.documentElement.getAttribute("data-lang") === "en" ? 1 : 0] : alt;
+      };
       imgs.forEach(function (img, i) {
         img.setAttribute("tabindex", "0");
         img.setAttribute("role", "button");
@@ -229,10 +237,9 @@
     connectedCallback() {
       if (this._ready) return;
       this._ready = true;
-      var dark = this.hasAttribute("dark");
       this.innerHTML = '<div class="flex flex-wrap gap-3">' +
         '<a href="mailto:' + MAIL + '" class="btn btn-primary">' + icon(I.mail) + t("Escríbenos", "Email us") + "</a>" +
-        '<button type="button" class="btn ' + (dark ? "btn-ghost-light" : "btn-secondary") + '">' + icon(I.copy) + t("Copiar correo", "Copy email") + "</button></div>";
+        '<button type="button" class="btn btn-secondary">' + icon(I.copy) + t("Copiar correo", "Copy email") + "</button></div>";
       this.querySelector("button").addEventListener("click", function () {
         var done = function () { toast("Correo copiado: " + MAIL, "Email copied: " + MAIL); };
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(MAIL).then(done, done);
@@ -248,14 +255,23 @@
   customElements.define("tp-gallery", TPGallery);
   customElements.define("tp-copy-email", TPCopyEmail);
 
-  // ---------- Aparecer al bajar ----------
-  function reveal() {
-    var els = document.querySelectorAll("[data-reveal]:not([data-shown])");
-    if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.setAttribute("data-shown", ""); }); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.setAttribute("data-shown", ""); io.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-    els.forEach(function (e) { io.observe(e); });
+  // ---------- <tp-indice>: índice de un texto largo, sacado de los h2 del idioma que se está viendo ----------
+  class TPIndice extends HTMLElement {
+    connectedCallback() {
+      if (this._ready) return;
+      this._ready = true;
+      var self = this, build = function () {
+        var out = "", n = 0;
+        document.querySelectorAll(".prose-doc h2").forEach(function (h) {
+          n++;
+          if (!h.id) h.id = "punto-" + n;
+          var own = h.closest("[lang]:not(html)"), l = own ? own.getAttribute("lang") : "";
+          out += '<li' + (l ? ' lang="' + l + '"' : "") + '><a href="#' + h.id + '" class="block py-1.5 leading-snug text-muted-foreground transition-colors hover:text-primary">' + h.innerHTML.replace(/<\/?a[^>]*>/g, "") + "</a></li>";
+        });
+        self.innerHTML = '<nav aria-label="Índice / Contents"><p class="mb-2 font-bold">' + t("En esta página", "On this page") + "</p><ol>" + out + "</ol></nav>";
+      };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+    }
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", reveal); else reveal();
+  customElements.define("tp-indice", TPIndice);
 })();

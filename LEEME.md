@@ -19,10 +19,12 @@ Sitio estático (HTML + Tailwind CSS + Web Components). Se publica tal cual en G
 | `404.html` | Página de "no encontrado" |
 | `app-ads.txt` | Para LevelPlay: aquí van las líneas que entrega al crear la cuenta de anuncios |
 | `CNAME` | El dominio (`tripleeestudios.com`) para GitHub Pages |
-| `assets/js/components.js` | Componentes compartidos: `<tp-header>`, `<tp-footer>`, `<tp-lang-toggle>`, `<tp-store-badges>`, `<tp-gallery>`, `<tp-copy-email>`, idioma y animaciones al bajar. El encabezado y el pie llevan `product="bocado"` en las páginas de Bocado |
+| `assets/js/components.js` | Componentes compartidos: `<tp-header>`, `<tp-footer>`, `<tp-lang-toggle>`, `<tp-store-badges>`, `<tp-gallery>`, `<tp-copy-email>`, `<tp-indice>` (el índice de las páginas legales) y el idioma. El encabezado y el pie llevan `product="bocado"` en las páginas de Bocado |
+| `assets/js/escenas.js` | Lo que se mueve: la ciudad de noche (`<tp-ciudad>`), el letrero que se prende y se apaga, el carro que avanza al bajar, el plato que sale como el sol, las fotos que cambian con la lista, el escáner de Bocado y la lluvia. Con "reducir movimiento" activado en el teléfono, se queda quieto |
 | `assets/img/bocado/` | Capturas e ícono de Bocado (vienen de `docs/imagenes/` y `design/iconos/` del proyecto de la app), en WebP de 780 y 400 px |
 | `assets/css/site.css` | CSS final (generado, no editar a mano) |
-| `src/site.tw.css`, `src/tailwind.config.js` | Fuente de los estilos: colores, botones, tarjetas |
+| `src/site.tw.css`, `src/tailwind.config.js` | Fuente de los estilos: colores, letras, botones y escenas |
+| `dev/letrero.py` | Dibuja el letrero de bombillos: `python3 dev/letrero.py TRIPLEEÉ` escribe el SVG que va dentro de `index.html` |
 | `dev/` | Herramientas para trabajar en el computador (no hacen falta para que la web funcione) |
 
 ## Cambiar estilos o clases y volver a generar el CSS
@@ -35,6 +37,14 @@ No hace falta instalar nada (ni Node ni Tailwind):
 
 `compilar.html` carga Tailwind en el navegador, recorre todas las páginas y guarda el resultado en `assets/css/site.css`.
 Si se agrega una página nueva, hay que sumarla a la lista `PAGES` de `dev/compilar.html`.
+
+## Diseño
+
+La web es un día completo: la portada empieza de noche en la ciudad, amanece con el plato de Bocado, pasa por el día y vuelve a la noche.
+
+- **Colores**: están al comienzo de `src/site.tw.css`. Hay cuatro ambientes, que se ponen como clase en la sección o en el `<body>`: el normal (claro), `noche`, `bocado-claro` y `bocado-azul`.
+- **Letras**: Shrikhand en los títulos, Figtree en los textos y Gabarito en los títulos de Bocado (Google Fonts).
+- **Escenas**: las clases del final de `src/site.tw.css` (`.portada`, `.calle`, `.escenario`, `.amanecer`, `.cabecera`...) van con `assets/js/escenas.js`.
 
 ## Publicar con el dominio propio
 
@@ -71,4 +81,4 @@ Después de publicar con el dominio:
    etiquetas `canonical`, `og:` y los datos estructurados de cada página.
 
 ## Versión de CSS y JS (caché)
-Las páginas cargan `site.css?v=...` y `components.js?v=...`. Cada vez que cambie uno de esos archivos, actualizar el `?v=` en todas las páginas (los primeros 8 caracteres de `shasum` del archivo) para que los navegadores no muestren la versión vieja guardada.
+Las páginas cargan `site.css?v=...`, `components.js?v=...` y, las que tienen escenas, `escenas.js?v=...`. Cada vez que cambie uno de esos archivos, actualizar el `?v=` en todas las páginas (los primeros 8 caracteres de `shasum` del archivo) para que los navegadores no muestren la versión vieja guardada.

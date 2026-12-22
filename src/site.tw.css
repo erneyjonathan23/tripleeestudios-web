@@ -5,49 +5,52 @@
 
 @layer base {
   /* ===================== PALETA (el unico lugar donde viven los colores) =====================
-     Cambiando un color aqui cambia en todas las paginas: portada, fundador, Nueva Palermo, Bocado, soporte,
-     privacidad, terminos y 404. Formato "tono saturacion% luz%" (el que usa Tailwind con hsl(var(--x))).
-     Hay dos versiones: la clara (la que se usa) y la oscura, APAGADA por ahora. Para prenderla: cambiar la linea
-     "html.modo-oscuro-apagado {" por "@media (prefers-color-scheme: dark) { :root {" (y cerrar con otra llave),
-     poner "color-scheme: light dark;" y la etiqueta theme-color oscura en cada pagina. Los componentes solo usan los nombres de "para que sirve", asi que ninguno se toca al cambiar de modo.
+     La web es un dia completo: la portada empieza de noche (los colores del letrero de Nueva Palermo al anochecer),
+     amanece en Bocado y las paginas de leer (soporte, privacidad, terminos) son de dia.
+     Formato "tono saturacion% luz%" (el que usa Tailwind con hsl(var(--x))).
+     Hay tres ambientes, y cada uno cambia los mismos nombres: el dia (:root), .noche y los de Bocado
+     (.bocado-claro para leer y .bocado-azul para las franjas del color del icono).
      Fuera del CSS solo quedan copias que el navegador no puede leer de aqui: las etiquetas theme-color de cada
-     pagina (#f4fbf8; #0a2b28 arriba en la del juego; #0b201e seria la oscura) y site.webmanifest. */
+     pagina (#1b1836; #0b6473 en Bocado), site.webmanifest y los tonos de la ciudad en assets/js/ciudad.js. */
   :root {
     color-scheme: light;
-    /* Los colores de la marca: el azul Tiffany, el menta de la esfera del Tissot PRX y su verde azulado profundo */
-    --tiffany: 174 53% 68%;          /* #81D8D0 el protagonista: botones, resaltes */
-    --menta-reloj: 151 57% 83%;      /* #B9ECD3 etiquetas, fondos de seccion, brillos */
-    --profundo: 175 67% 18%;         /* #0F4C47 titulos, enlaces, texto sobre Tiffany y menta */
-    --noche: 175 62% 10%;            /* #0A2B28 pie de pagina y secciones oscuras */
-    --plata: 202 8% 80%;            /* #C9CED1 detalles (la caja del reloj) */
+    /* Los colores de la marca */
+    --noche: 246 38% 15%;            /* #1B1836 el cielo de noche */
+    --anochecer: 242 28% 28%;        /* #34335C violeta */
+    --rosa: 322 76% 77%;             /* #F19BD0 el neon rosado del letrero */
+    --turquesa: 181 60% 61%;         /* #5FD5D7 el neon turquesa */
+    --bombillo: 44 100% 72%;         /* #FFD970 botones y bombillos */
+    --rojo: 355 63% 49%;             /* #CB2E3A el carro clasico */
+    --cielo: 214 62% 86%;            /* #C5D7F1 el cielo de dia (el de la foto futbol-barrio.webp) */
+    --crema: 41 100% 94%;            /* #FFF6E0 textos sobre la noche */
 
-    /* ---- Modo claro (normal) ---- */
-    --background: 154 47% 97%;      /* #F4FBF8 */
-    --foreground: 173 52% 13%;      /* #10332F texto */
+    /* ---- De dia ---- */
+    --background: 212 80% 97%;
+    --foreground: 246 38% 17%;
     --card: 0 0% 100%;
-    --card-foreground: 173 52% 13%;
-    --muted: 159 39% 93%;           /* #E6F4EF */
-    --muted-foreground: 170 14% 35%; /* #4E6763 texto secundario */
-    --border: 165 36% 87%;          /* #D2EAE4 */
-    --input: 166 31% 82%;           /* #C2DFD8 */
-    --ring: var(--profundo);
-    --primary: var(--profundo);         /* enlaces, titulos pequenos, textos destacados */
-    --primary-foreground: 154 47% 97%;
-    --secondary: var(--tiffany);        /* el boton principal y lo que mas llama la atencion */
-    --secondary-foreground: var(--profundo);
-    --accent: var(--menta-reloj);       /* etiquetas y fondos al pasar el mouse */
-    --accent-foreground: var(--profundo);
+    --card-foreground: 246 38% 17%;
+    --muted: 214 60% 93%;
+    --muted-foreground: 244 16% 36%;
+    --border: 216 40% 84%;
+    --input: 216 34% 78%;
+    --ring: 246 48% 46%;
+    --primary: 247 46% 43%;             /* enlaces y lo que se puede tocar */
+    --primary-foreground: 0 0% 100%;
+    --secondary: var(--bombillo);       /* el boton principal */
+    --secondary-foreground: 246 45% 15%;
+    --accent: 214 70% 90%;
+    --accent-foreground: 246 38% 17%;
     --night: var(--noche);
-    --night-2: 174 59% 14%;         /* #0F3A36 */
-    --night-foreground: 154 47% 97%;
-    --shadow: 168 60% 12%;              /* color de las sombras */
-    /* Brillos de las secciones oscuras (el letrero de Nueva Palermo) */
-    --neon-pink: var(--tiffany);
-    --neon-cyan: var(--menta-reloj);
-    --neon-gold: var(--plata);
-    --radius: 1.1rem;
+    --night-2: var(--anochecer);
+    --night-foreground: var(--crema);
+    --shadow: 246 45% 12%;              /* color de las sombras */
+    --neon-pink: var(--rosa);
+    --neon-cyan: var(--turquesa);
+    --neon-gold: var(--bombillo);
+    --radius: .7rem;
+    --letra-titulos: "Shrikhand";
 
-    /* Bocado (la app): sus propios colores, solo en sus paginas. Son los de su icono, de la paleta "Caribe"
+    /* Bocado (la app): sus propios colores. Son los de su icono, de la paleta "Caribe"
        en design/paletas.json del proyecto de Bocado. Si alla cambia la paleta, cambiarlos tambien aqui. */
     --bocado: 189 83% 25%;           /* #0B6473 fondo del icono y cabecera de la app */
     --bocado-hondo: 189 80% 12%;     /* #063037 marco de los celulares y sombras */
@@ -55,48 +58,76 @@
     --bocado-masa: 36 100% 74%;      /* #FFC978 las migas y el boton de la camara */
   }
 
-  /* ---- Modo oscuro: el Tiffany pasa a ser el color de enlaces y textos destacados, las etiquetas se invierten ---- */
-  html.modo-oscuro-apagado {   /* ninguna pagina usa esta clase: el modo oscuro esta apagado */
-      --background: 174 49% 8%;      /* #0B201E */
-      --foreground: 164 43% 93%;      /* #E6F5F1 */
-      --card: 172 45% 13%;          /* #12302C */
-      --card-foreground: 164 43% 93%;
-      --muted: 172 42% 14%;           /* #15332F */
-      --muted-foreground: 167 16% 67%; /* #9DB8B2 */
-      --border: 170 29% 20%;          /* #24423D */
-      --input: 169 27% 24%;           /* #2C4C46 */
-      --ring: var(--tiffany);
-      --primary: var(--tiffany);
-      --primary-foreground: var(--noche);
-      --secondary: var(--tiffany);
-      --secondary-foreground: var(--noche);
-      --accent: var(--profundo);
-      --accent-foreground: var(--menta-reloj);
-      --night: 172 57% 5%;           /* #061614 un poco mas hondo que el fondo */
-      --night-2: var(--noche);
-      --night-foreground: 164 43% 93%;
-      --shadow: 0 0% 0%;
+  .noche {
+    --background: var(--noche);
+    --foreground: var(--crema);
+    --card: 244 30% 21%;
+    --card-foreground: var(--crema);
+    --muted: 244 28% 25%;
+    --muted-foreground: 250 30% 82%;
+    --border: 246 24% 34%;
+    --input: 246 24% 40%;
+    --ring: var(--bombillo);
+    --primary: var(--bombillo);
+    --primary-foreground: 246 45% 15%;
+    --accent: 244 26% 30%;
+    --accent-foreground: var(--crema);
+    color: hsl(var(--foreground));
+  }
+  .bocado-claro {
+    --letra-titulos: "Gabarito";
+    --background: 41 100% 97%;
+    --foreground: 189 80% 12%;
+    --card-foreground: 189 80% 12%;
+    --muted: 41 70% 91%;
+    --muted-foreground: 189 24% 30%;
+    --border: 38 44% 82%;
+    --ring: var(--bocado);
+    --primary: var(--bocado);
+    --secondary: var(--bocado-masa);
+    --secondary-foreground: var(--bocado-hondo);
+    --accent: 41 90% 88%;
+    --accent-foreground: var(--bocado-hondo);
+    --night: var(--bocado-hondo);
+    --shadow: 189 80% 10%;
+  }
+  .bocado-azul {
+    --letra-titulos: "Gabarito";
+    --background: var(--bocado);
+    --foreground: var(--bocado-miga);
+    --card: 189 74% 20%;
+    --card-foreground: var(--bocado-miga);
+    --muted: 189 70% 21%;
+    --muted-foreground: 184 34% 86%;
+    --border: 188 42% 42%;
+    --ring: var(--bocado-masa);
+    --primary: var(--bocado-masa);
+    --primary-foreground: var(--bocado-hondo);
+    --secondary: var(--bocado-masa);
+    --secondary-foreground: var(--bocado-hondo);
+    --accent: 189 66% 32%;
+    --accent-foreground: var(--bocado-miga);
+    --night: var(--bocado);
+    color: hsl(var(--foreground));
   }
   /* ========================================================================================== */
 
   * { @apply border-border; }
   html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
-  body { @apply bg-background text-foreground font-sans antialiased; }
-  h1, h2, h3 { @apply font-display tracking-tight; }
-  ::selection { background: hsl(var(--primary) / .25); }
-  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; border-radius: 6px; }
+  body { @apply bg-background text-foreground font-sans antialiased; overflow-x: clip; }
+  h1, h2, h3 { @apply font-display; font-weight: 400; font-synthesis: none; text-wrap: balance; letter-spacing: -.005em; }
+  .bocado-claro :is(h1, h2, h3), .bocado-azul :is(h1, h2, h3) { font-weight: 800; letter-spacing: -.02em; }
+  p, li, dd { text-wrap: pretty; }
+  ::selection { background: hsl(var(--bombillo) / .55); color: hsl(var(--noche)); }
+  :focus-visible { outline: 3px solid hsl(var(--ring)); outline-offset: 3px; border-radius: 4px; }
 
   /* Idiomas: solo se ve el idioma elegido */
   html[data-lang="es"] [lang="en"]:not(html) { display: none !important; }
   html[data-lang="en"] [lang="es"]:not(html) { display: none !important; }
 
-  /* Aparecer al bajar: solo si hay JavaScript (sin JS todo se ve normal) */
-  html.js [data-reveal]:not([data-shown]) { opacity: 0; transform: translateY(18px); }
-  html.js [data-reveal] { transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--delay, 0ms); }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    html.js [data-reveal]:not([data-shown]) { opacity: 1; transform: none; }
-    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   }
 
   /* Los componentes aun no definidos no saltan al cargarse */
@@ -105,82 +136,220 @@
 
   details > summary { list-style: none; }
   details > summary::-webkit-details-marker { display: none; }
-  dialog::backdrop { background: hsl(var(--night) / .82); backdrop-filter: blur(4px); }
+  dialog::backdrop { background: hsl(var(--noche) / .92); }
 }
 
 @layer components {
-  /* Cabecera de color de la portada, el fundador, la 404 y las paginas de ayuda y legales: Tiffany arriba a la
-     izquierda que pasa a menta y se aclara hacia abajo, con un brillo blanco detras de la imagen. Encima, los textos
-     secundarios van mas oscuros, la etiqueta en blanco y el boton principal en verde profundo; las tarjetas no cambian.
-     La primera capa funde el borde de abajo con el fondo de la pagina, para que no quede un corte. */
-  .hero-color {
-    background:
-      linear-gradient(to top, hsl(var(--background)), hsl(var(--background) / .8) 22%, hsl(var(--background) / .45) 50%,
-                      hsl(var(--background) / .15) 78%, hsl(var(--background) / 0)) bottom / 100% var(--hero-fade, 5rem) no-repeat,
-      radial-gradient(50% 70% at 90% 8%, hsl(0 0% 100% / .35), transparent 70%),
-      linear-gradient(135deg, hsl(var(--tiffany)) 0%, hsl(var(--menta-reloj)) 65%, hsl(var(--background)) 100%);
-  }
-  @media (min-width: 640px) { .hero-color { --hero-fade: 8rem; } }
-  .hero-color :is(.lead, .text-muted-foreground):not(.card *) { color: hsl(var(--foreground) / .82); }
-  .hero-color .badge-orange:not(.card *) { background: hsl(0 0% 100% / .65); }
-  .hero-color .btn-primary { @apply bg-primary text-primary-foreground; }
-
-  /* Franja oscura en medio de una pagina clara ("Sobre el estudio" en la portada); las tarjetas siguen blancas */
-  .franja-oscura {
-    @apply text-night-foreground;
-    background:
-      radial-gradient(50% 80% at 100% 0%, hsl(var(--tiffany) / .25), transparent 70%),
-      linear-gradient(160deg, hsl(var(--profundo)), hsl(var(--noche)) 85%);
-  }
-  .franja-oscura :is(.eyebrow, .link):not(.card *) { color: hsl(var(--tiffany)); text-decoration-color: hsl(var(--tiffany) / .4); }
-  .franja-oscura .link:not(.card *):hover { text-decoration-color: hsl(var(--tiffany)); }
-  .franja-oscura :is(.lead, .text-muted-foreground):not(.card *) { color: hsl(var(--night-foreground) / .75); }
-  /* Botones al estilo shadcn, con un poco de "juego": sombra de presion y un salto al pasar */
+  /* Botones: se hunden al tocarlos, como un interruptor */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 py-3 text-[0.98rem] font-extrabold
-           transition-all duration-150 ease-out select-none
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 py-3 text-base font-bold select-none
            disabled:pointer-events-none disabled:opacity-50;
+    transition: transform .12s ease-out, box-shadow .12s ease-out, background-color .15s;
   }
-  .btn:hover { transform: translateY(-2px); }
-  .btn:active { transform: translateY(1px) scale(.98); }
-  .btn-primary { @apply bg-secondary text-secondary-foreground shadow-press hover:brightness-105; }   /* Tiffany con texto profundo */
-  .btn-secondary { @apply bg-card text-foreground border border-border shadow-sm hover:bg-accent hover:text-accent-foreground; }
-  .btn-ghost-light { @apply bg-white/10 text-white ring-1 ring-inset ring-white/40 hover:bg-white/20 backdrop-blur; }
-  .btn-sm { @apply px-3.5 py-2 text-sm rounded-lg; }
+  .btn-primary { @apply bg-secondary text-secondary-foreground; box-shadow: 0 4px 0 color-mix(in srgb, hsl(var(--secondary)) 62%, #5a2b00); }
+  .btn-primary:hover { background: color-mix(in srgb, hsl(var(--secondary)) 82%, white); }
+  .btn-primary:active { transform: translateY(4px); box-shadow: 0 0 0 transparent; }
+  .btn-secondary { @apply text-foreground; box-shadow: inset 0 0 0 2px hsl(var(--foreground) / .35); }
+  .btn-secondary:hover { background: hsl(var(--foreground) / .1); box-shadow: inset 0 0 0 2px hsl(var(--foreground) / .7); }
+  .btn-secondary:active { transform: translateY(2px); }
 
-  .badge { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-[0.14em]; }
-  .badge-orange { @apply bg-accent text-accent-foreground; }
-  .badge-night { @apply bg-white/10 text-white ring-1 ring-inset ring-white/25 backdrop-blur; }
+  .link { @apply font-semibold text-primary underline decoration-2 underline-offset-4; text-decoration-color: hsl(var(--primary) / .4); transition: text-decoration-color .15s; }
+  .link:hover { text-decoration-color: hsl(var(--primary)); }
 
-  .card { @apply rounded-2xl border border-border bg-card text-card-foreground shadow-soft; }
-  .card-hover { @apply transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lift hover:border-primary/40; }
-
-  .section { @apply py-16 sm:py-24; }
-  .eyebrow { @apply text-sm font-extrabold uppercase tracking-[0.18em] text-primary; }
-  .h-section { @apply text-3xl sm:text-4xl font-extrabold leading-tight; }
-  .lead { @apply text-lg text-muted-foreground leading-relaxed; }
-
-  .link { @apply font-bold text-primary underline decoration-2 underline-offset-4 decoration-primary/30 transition hover:decoration-primary; }
+  .titulo-xl { font-size: clamp(3rem, 1.6rem + 6vw, 7rem); line-height: .95; }
+  .titulo-l { font-size: clamp(2.3rem, 1.6rem + 3vw, 4rem); line-height: 1.02; }
+  .titulo-m { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); line-height: 1.1; }
+  .titulo-s { @apply text-xl font-bold leading-snug; font-family: Figtree, system-ui, sans-serif; font-weight: 700 !important; letter-spacing: -.01em !important; }
+  .entrada { @apply text-lg leading-relaxed text-muted-foreground sm:text-xl sm:leading-relaxed; }
 
   /* Textos largos (privacidad, terminos) */
-  .prose-doc h2 { @apply mt-10 mb-3 text-xl sm:text-2xl font-extrabold; }
-  .prose-doc p { @apply mb-4 leading-relaxed text-foreground/85; }
-  .prose-doc ul { @apply mb-4 ml-5 list-disc space-y-1.5 text-foreground/85; }
+  .prose-doc { max-width: 44rem; }
+  .prose-doc h2 { @apply mt-12 mb-3 scroll-mt-24 text-2xl leading-snug; font-family: Figtree, system-ui, sans-serif; font-weight: 800; letter-spacing: -.015em; }
+  .prose-doc h2:first-child { @apply mt-0; }
+  .prose-doc p { @apply mb-4 leading-relaxed; }
+  .prose-doc ul { @apply mb-4 ml-5 list-disc space-y-1.5 leading-relaxed; }
+  .prose-doc li::marker { color: hsl(var(--primary)); }
   .prose-doc a { @apply link; }
-  .prose-doc b { @apply font-extrabold text-foreground; }
+  .prose-doc b { @apply font-bold; }
+
+  /* Preguntas que se abren: una lista, no tarjetas */
+  .preguntas > details { @apply border-b border-border; }
+  .preguntas > details:first-of-type { @apply border-t; }
+  .preguntas summary { @apply flex cursor-pointer items-start justify-between gap-6 py-5 text-lg font-bold leading-snug; }
+  .preguntas summary:hover { @apply text-primary; }
+  .preguntas summary::after {
+    content: ""; flex: none; width: .8rem; height: .8rem; margin-top: .35rem; border-radius: 50%;
+    box-shadow: inset 0 0 0 2px currentColor; transition: background-color .2s, box-shadow .2s;
+  }
+  .preguntas details[open] summary::after { background: hsl(var(--secondary)); box-shadow: inset 0 0 0 2px hsl(var(--secondary)), 0 0 14px 3px hsl(var(--secondary) / .7); }
+  .preguntas details > :not(summary) { @apply max-w-[40rem] pb-6 leading-relaxed text-muted-foreground; }
+  .preguntas details p + p { @apply mt-3; }
+  .preguntas details a { @apply link; }
+  .preguntas details b { @apply font-bold text-foreground; }
+
+  /* Lista de datos cortos en columnas (resumen de privacidad, datos del fundador) */
+  .datos > * { @apply border-t-2 border-foreground/20 pt-4; }
 
   /* Capturas de celular de Bocado: la pantalla ya trae las esquinas redondas; esto le pone el marco del telefono */
-  .phone { @apply rounded-[19%/8.8%] bg-bocado-hondo p-[5px] shadow-lift ring-1 ring-black/5 sm:p-1.5; }
+  .phone { @apply rounded-[19%/8.8%] bg-bocado-hondo p-[5px] sm:p-1.5; box-shadow: 0 26px 50px -22px hsl(var(--bocado-hondo) / .7); }
   .phone > img { @apply block h-auto w-full; }
-
-  .neon-text {
-    background: linear-gradient(90deg, hsl(var(--neon-pink)), hsl(var(--neon-gold)) 35%, hsl(var(--neon-cyan)) 70%, hsl(var(--neon-pink)));
-    background-size: 200% 100%;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .grain::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
-    background-image: radial-gradient(hsl(0 0% 100% / .9) 1px, transparent 1px); background-size: 3px 3px;
-  }
 }
+
+/* ===================== ESCENAS =====================
+   Van fuera de @layer para que Tailwind las deje siempre, aunque la clase la ponga el JavaScript. */
+
+/* La primera seccion se mete debajo del menu, que es transparente arriba del todo */
+.bajo-menu { margin-top: -4.25rem; padding-top: 4.25rem; }
+
+/* ---------- Cielo de noche con la ciudad ---------- */
+.cielo-noche {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: linear-gradient(#141230 0%, #231e4a 18%, #4a3b75 34%, #96598d 46%, #d98a95 55%, #1b1836 80%);
+}
+@media (max-width: 639px) { .portada.cielo-noche { background: linear-gradient(#141230 0%, #231e4a 12%, #4a3b75 21%, #96598d 29%, #d98a95 36%, #1b1836 50%); } }
+tp-ciudad { position: absolute; inset: 0; z-index: -1; display: block; }
+tp-ciudad canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---------- Portada: el letrero sobre el techo ---------- */
+.portada { display: flex; flex-direction: column; min-height: max(100svh, 40rem); }
+.portada .aire { flex: 1 1 3rem; min-height: 1.5rem; }
+.reflectores { position: absolute; inset: 0 0 34% 0; z-index: -1; pointer-events: none; mix-blend-mode: screen; transition: opacity .5s; }
+.reflectores i {
+  /* dos chorros de luz, como los del letrero del juego */
+  position: absolute; bottom: 0; left: 50%; width: clamp(9rem, 20vw, 20rem); height: 130%; transform-origin: 50% 100%;
+  clip-path: polygon(44% 100%, 56% 100%, 100% 0, 0 0); opacity: .8;
+}
+.reflectores i:nth-child(1) { background: linear-gradient(to top, hsl(var(--turquesa) / .75), hsl(var(--turquesa) / 0) 88%); --giro: 27deg; margin-left: -34vw; }
+.reflectores i:nth-child(2) { background: linear-gradient(to top, hsl(var(--rosa) / .75), hsl(var(--rosa) / 0) 88%); --giro: -27deg; margin-left: 17vw; }
+.reflectores i { transform: rotate(var(--giro)); animation: reflector 2.6s cubic-bezier(.3,.7,.2,1) both; }
+@keyframes reflector { from { transform: rotate(calc(var(--giro) * -1.1)); opacity: 0; } 30% { opacity: .8; } }
+[data-luz="no"] .reflectores { opacity: 0; }
+
+.letrero { display: block; width: min(66rem, 100% - 2rem, 108svh); margin-inline: auto; cursor: pointer; background: none; border: 0; padding: 0; }
+.letrero:focus-visible { outline-offset: 10px; border-radius: 12px; }
+.letrero svg { display: block; width: 100%; height: auto; overflow: visible; }
+.letrero .metal { stroke: #0f0d25; stroke-width: 5; }
+.letra { stroke-linejoin: round; stroke-linecap: square; }
+.letra.rosa { --cara: #c8327f; --borde: #ffb3df; --canto: #4d1240; }
+.letra.turquesa { --cara: #12898f; --borde: #92f0ee; --canto: #0a3b4a; }
+.letra.tilde { --cara: #e06a12; --borde: #ffd08a; --canto: #5e2408; }
+.letra .canto { stroke: var(--canto); stroke-width: 35; }
+.letra .borde { stroke: var(--borde); stroke-width: 35; }
+.letra .cara { stroke: var(--cara); stroke-width: 28; }
+.letra.tilde .canto, .letra.tilde .borde { stroke-width: 25; }
+.letra.tilde .cara { stroke-width: 18; }
+.letra .foco { stroke: #fff7dc; stroke-width: 8.4; stroke-linecap: round; filter: drop-shadow(0 0 3px #ffd970) drop-shadow(0 0 9px rgb(255 190 90 / .85)); }
+/* Prender: cada letra parpadea y se queda; la tilde es la ultima */
+.letra { animation: prender .75s steps(1) both; animation-delay: calc(.35s + var(--i) * .13s); }
+.letra .foco { animation: foco .75s steps(1) both; animation-delay: inherit; }
+@keyframes prender { 0% { filter: brightness(.3) saturate(.5); } 18% { filter: brightness(1.15); } 30% { filter: brightness(.35) saturate(.6); } 52% { filter: brightness(1.2); } 64% { filter: brightness(.6); } 78%, 100% { filter: none; } }
+@keyframes foco { 0% { opacity: .12; } 18% { opacity: 1; } 30% { opacity: .12; } 52% { opacity: 1; } 64% { opacity: .4; } 78%, 100% { opacity: 1; } }
+[data-luz="no"] .letra { animation: none; filter: brightness(.32) saturate(.5); }
+[data-luz="no"] .letra .foco { animation: none; opacity: .14; filter: none; }
+/* La letra danada de la 404 */
+.letrero .letra.danada { animation: danada 5.2s steps(1) infinite; }
+.letrero .letra.danada .foco { animation: none; }
+@keyframes danada { 0%, 46%, 49%, 53%, 88%, 91% { filter: brightness(.3) saturate(.5); } 44%, 48%, 51%, 86%, 90%, 93% { filter: none; } }
+
+/* El edificio que sostiene el letrero; en su fachada va el texto */
+.fachada { position: relative; background: #14122b; }
+.fachada::before { content: ""; position: absolute; inset: 0 0 auto; height: 10px; transform: translateY(-4px); background: #3b3566; box-shadow: 0 10px 0 #0e0c20; }
+@media (min-width: 1200px) { .fachada { width: 74rem; margin-inline: auto; } .fachada::before { left: -10px; right: -10px; } }
+
+/* La calle, con el carro que avanza al bajar por la pagina */
+.calle { position: relative; height: clamp(6rem, 13vh, 8rem); background: linear-gradient(#4a4460 0 9px, #2f2b48 9px 15px, #23233a 15px); }
+.calle::after { content: ""; position: absolute; left: 0; right: 0; bottom: 26%; height: 5px; background: repeating-linear-gradient(90deg, #d9a63a 0 42px, transparent 42px 92px); }
+.carro { position: absolute; z-index: 1; left: 0; bottom: 30%; width: clamp(9rem, 17vw, 13rem); transform: translateX(calc(6vw + var(--avance, 0) * 92vw)); will-change: transform; }
+.carro svg { display: block; width: 100%; height: auto; overflow: visible; }
+.carro .rueda { transform-box: fill-box; transform-origin: center; transform: rotate(calc(var(--avance, 0) * 1700deg)); }
+
+/* ---------- Nueva Palermo: escoger que hacer cambia la foto ---------- */
+.escenario { position: relative; isolation: isolate; overflow: hidden; background: hsl(var(--noche)); }
+.escenario .fotos { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+.escenario .fotos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.05); transition: opacity .45s ease-out, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.escenario .fotos img.activa { opacity: 1; transform: none; }
+.escenario .planes button { display: flex; width: 100%; align-items: baseline; gap: .9rem; padding: .62rem 0; text-align: left; font-size: clamp(1.2rem, 1rem + .8vw, 1.6rem); font-weight: 600; line-height: 1.2; color: hsl(var(--crema) / .78); transition: color .15s; }
+.escenario .planes button::before { content: ""; flex: none; width: .72rem; height: .72rem; border-radius: 50%; background: hsl(var(--crema) / .18); box-shadow: inset 0 0 0 1.5px hsl(var(--crema) / .5); transition: background-color .15s, box-shadow .15s; }
+.escenario .planes button:hover { color: hsl(var(--crema)); }
+.escenario .planes button[aria-pressed="true"] { color: hsl(var(--bombillo)); }
+.escenario .planes button[aria-pressed="true"]::before { background: #fff3cf; box-shadow: 0 0 6px 2px hsl(var(--bombillo)), 0 0 20px 5px hsl(var(--bombillo) / .6); }
+@media (min-width: 1024px) {
+  .escenario { min-height: min(100svh, 62rem); display: grid; align-items: center; }
+  .escenario .fotos { position: absolute; inset: 0 0 0 26%; aspect-ratio: auto; z-index: -1; }
+  .escenario .fotos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, hsl(var(--noche)) 0%, hsl(var(--noche) / .82) 16%, hsl(var(--noche) / .3) 36%, transparent 54%), linear-gradient(to top, hsl(var(--noche)), transparent 16%); }
+}
+
+/* ---------- Amanece: el plato de Bocado sale como el sol ---------- */
+.amanecer { position: relative; overflow: hidden; height: clamp(26rem, 62vw, 46rem); background: linear-gradient(hsl(var(--noche)) 0%, #3a3364 24%, #8a5587 48%, #e58a83 68%, #ffc978 88%, #ffe2ab 100%); }
+.amanecer .plato { position: absolute; left: 50%; bottom: 0; width: clamp(17rem, 40vw, 31rem); transform: translate(-50%, calc(58% - var(--sale, 1) * 42%)); }
+.amanecer .plato::before { content: ""; position: absolute; inset: -55%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 226 160 / .75), rgb(255 201 120 / .28) 55%, transparent); }
+.amanecer .plato svg { position: relative; display: block; width: 100%; height: auto; }
+.amanecer { margin-bottom: -2px; }
+.amanecer .cerro { position: absolute; left: 0; bottom: 0; width: 100%; height: 34%; }
+
+/* ---------- Bocado: el plato que se escanea ---------- */
+.escaner { position: relative; display: block; width: min(100%, 31rem); margin-inline: auto; padding: 9%; background: none; border: 0; cursor: pointer; }
+.escaner svg { display: block; width: 100%; height: auto; }
+.escaner .marco { position: absolute; inset: 0; transition: inset .5s cubic-bezier(.2,.8,.2,1); }
+.escaner .marco i { position: absolute; width: 15%; aspect-ratio: 1; border: 5px solid hsl(var(--bocado-masa)); }
+.escaner .marco i:nth-child(1) { left: 0; top: 0; border-width: 5px 0 0 5px; border-radius: 22px 0 0 0; }
+.escaner .marco i:nth-child(2) { right: 0; top: 0; border-width: 5px 5px 0 0; border-radius: 0 22px 0 0; }
+.escaner .marco i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 5px 5px; border-radius: 0 0 0 22px; }
+.escaner .marco i:nth-child(4) { right: 0; bottom: 0; border-width: 0 5px 5px 0; border-radius: 0 0 22px 0; }
+.escaner:hover .marco { inset: 1.5%; }
+.escaner .barrido { position: absolute; left: 4%; right: 4%; top: 6%; height: 16%; opacity: 0; background: linear-gradient(to top, hsl(var(--bocado-masa) / .75), hsl(var(--bocado-masa) / 0)); border-bottom: 3px solid hsl(var(--bocado-miga)); }
+.escaneando .barrido { animation: barrido 1.5s cubic-bezier(.45,0,.55,1) both; }
+.escaneando .marco { inset: 4%; }
+@keyframes barrido { 0% { opacity: 0; top: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; top: 80%; } }
+.resultado { transition: opacity .35s, transform .45s cubic-bezier(.2,.8,.2,1); }
+.escaneando .resultado { opacity: 0; transform: translateY(12px); transition-duration: .12s; }
+.barra-macros { display: flex; gap: 5px; height: 12px; }
+.barra-macros i { display: block; border-radius: 6px; transform-origin: 0 50%; transition: transform .7s cubic-bezier(.2,.8,.2,1) .1s; }
+.escaneando .barra-macros i { transform: scaleX(.02); transition-duration: .1s; }
+
+/* Fila de celulares que se desliza de lado */
+.fila { display: flex; gap: clamp(1rem, 2.4vw, 2rem); overflow-x: auto; scroll-snap-type: x proximity; padding-inline: max(1rem, (100vw - 1120px) / 2 + 1rem); padding-block: .75rem 2.5rem; scrollbar-width: thin; scrollbar-color: hsl(var(--primary) / .5) transparent; }
+.fila > * { flex: none; scroll-snap-align: center; }
+
+/* ---------- Encabezado de las paginas de leer: un atardecer corto con los cerros del color de la pagina ---------- */
+.cabecera { position: relative; isolation: isolate; padding-bottom: 5.5rem; background: linear-gradient(hsl(var(--noche)), #3a3466 50%, #75508a 82%, #b06f92); }
+.bocado-claro .cabecera { background: linear-gradient(hsl(var(--bocado)), hsl(188 62% 33%)); }
+.cabecera::after { content: ""; position: absolute; inset: auto 0 -2px; /* tapa el borde: si no, se ve una raya fina */ height: 4.5rem; z-index: -1; background: hsl(var(--fondo-pagina));
+  clip-path: polygon(0 34%, 7% 14%, 13% 40%, 21% 62%, 28% 48%, 36% 78%, 47% 88%, 58% 80%, 66% 56%, 73% 66%, 82% 30%, 89% 44%, 95% 10%, 100% 26%, 100% 100%, 0 100%); }
+:root { --fondo-pagina: 212 80% 97%; }
+.bocado-claro { --fondo-pagina: 41 100% 97%; }
+
+/* Fotos del juego que se funden con el fondo de su seccion */
+.funde-arriba { -webkit-mask-image: linear-gradient(transparent, #000 38%); mask-image: linear-gradient(transparent, #000 38%); }
+.funde-abajo { -webkit-mask-image: linear-gradient(to top, transparent, #000 34%); mask-image: linear-gradient(to top, transparent, #000 34%); }
+
+/* Lluvia de la portada de Nueva Palermo */
+.lluvia { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Afiche: la foto se funde con la noche y el titulo ocupa todo el ancho, con canto de letrero */
+.afiche { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: min(100svh, 66rem); overflow: hidden; }
+.afiche-foto { position: absolute; inset: 0 0 24% 0; z-index: -1; }
+.afiche-foto > img { width: 100%; height: 100%; object-fit: cover; object-position: 56% 72%; }
+.afiche-foto::after { content: ""; position: absolute; inset: 0 0 -1px; background: linear-gradient(to top, hsl(var(--noche)) 2%, hsl(var(--noche) / .55) 22%, transparent 46%), linear-gradient(hsl(var(--noche) / .6), transparent 22%); }
+.afiche-titulo { font-size: clamp(3.6rem, 21vw, 8.8rem); line-height: .84; letter-spacing: -.02em; color: hsl(var(--crema)); text-shadow: .018em .02em 0 #e8559f, .036em .04em 0 #c8327f, .054em .06em 0 #7d1f5c, .072em .08em 0 #4d1240; }
+@media (min-width: 640px) { .afiche-titulo { font-size: min(12.2vw, 8.8rem); white-space: nowrap; } }
+
+/* Foto que ocupa el lado derecho de una seccion oscura; en el celular va debajo del texto */
+.foto-lado { position: relative; }
+.foto-lado img { display: block; width: 100%; height: 24rem; object-fit: cover; object-position: 54% 60%; }
+.foto-lado::after { content: ""; position: absolute; inset: 0; background: linear-gradient(hsl(var(--noche)), transparent 30%), linear-gradient(to top, hsl(var(--noche)), transparent 26%); }
+@media (min-width: 640px) { .foto-lado img { height: 32rem; } }
+@media (min-width: 1024px) {
+  .foto-lado { position: absolute; inset: 0 0 0 24%; z-index: -1; }
+  .foto-lado img { height: 100%; object-position: 50% 70%; }
+  .foto-lado::after { background: linear-gradient(90deg, hsl(var(--noche)) 0%, hsl(var(--noche) / .75) 14%, transparent 40%), linear-gradient(hsl(var(--noche)), transparent 24%), linear-gradient(to top, hsl(var(--noche)), transparent 26%); }
+}
+
+/* Solo los cerros (pagina del fundador): mas oscuro a la izquierda, donde va el texto */
+.solo-cerros::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, hsl(var(--noche) / .8), hsl(var(--noche) / .45) 45%, transparent 75%); }
+.solo-cerros { background: linear-gradient(#141230, #2c2556 34%, #6d4a80 60%, #b06f92 76%, #221d42 92%); }
+
+/* 404: el mismo letrero, mas pequeno */
+.portada-404 { min-height: max(86svh, 38rem); }
+.portada-404 .letrero { width: min(27rem, 100% - 3rem); cursor: default; }
+@media (min-width: 700px) { .portada-404 .fachada { width: 40rem; margin-inline: auto; } }
