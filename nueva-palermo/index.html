@@ -68,8 +68,8 @@
         </div>
         <!-- Video del juego: sin sonido, anda solo cuando se ve en pantalla -->
         <div class="video-juego mt-10 sm:mt-14">
-          <video muted loop playsinline controls preload="none" poster="../assets/img/video-nueva-palermo.jpg" width="1280" height="720" aria-labelledby="video-texto"><source src="../assets/video/nueva-palermo.mp4?v=0ad16a0c" type="video/mp4"></video>
-          <p id="video-texto" class="sr-only"><span lang="es">Video del juego, con música y sonido: un descapotable rojo llega de noche a Nueva Palermo, la ciudad de día con su tren elevado, la policía persigue un carro bajo la lluvia, una carrera en el autódromo, motos que saltan en la pista, un caza que vuela al atardecer, un camión monstruo que salta y aplasta carros y un submarino amarillo que pasa por el arrecife.</span><span lang="en">Game video with music and sound: a red convertible reaches Nueva Palermo at night, the city by day with its elevated train, police chase a car in the rain, a race at the circuit, dirt bikes jump on the track, a fighter jet flies at sunset, a monster truck jumps and crushes cars, and a yellow submarine passes over the reef.</span></p>
+          <video muted loop playsinline controls preload="none" poster="../assets/img/video-nueva-palermo.jpg" width="1280" height="720" aria-labelledby="video-texto"><source src="../assets/video/nueva-palermo.mp4?v=0c3f8205" type="video/mp4"></video>
+          <p id="video-texto" class="sr-only"><span lang="es">Video del juego, con música y sonido: un descapotable rojo llega de noche a Nueva Palermo, la ciudad de día con su tren elevado, la policía persigue un carro bajo la lluvia, una carrera en el autódromo, motos que saltan en la pista, un caza que vuela al atardecer, un camión monstruo que salta y aplasta carros y un submarino amarillo que pasa por el arrecife. Al final, dentro del letrero de Nueva Palermo se prenden los logos de las tiendas: muy pronto en App Store y Google Play.</span><span lang="en">Game video with music and sound: a red convertible reaches Nueva Palermo at night, the city by day with its elevated train, police chase a car in the rain, a race at the circuit, dirt bikes jump on the track, a fighter jet flies at sunset, a monster truck jumps and crushes cars, and a yellow submarine passes over the reef. At the end, the store logos light up inside the Nueva Palermo sign: coming soon to the App Store and Google Play.</span></p>
           <button type="button" class="video-sonido" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.2v5.6h3.8l5.2 4.4V4.8L7.3 9.2z"/><path class="onda" d="M15.6 8.6a4.8 4.8 0 0 1 0 6.8M18.2 6a8.5 8.5 0 0 1 0 12"/><path class="tacha" d="m16 9.6 4.8 4.8M20.8 9.6 16 14.4"/></svg>
             <span class="video-oir"><span lang="es">Ponerle sonido</span><span lang="en">Turn sound on</span></span><span class="video-callar"><span lang="es">Quitar el sonido</span><span lang="en">Turn sound off</span></span>
@@ -80,7 +80,17 @@
           </button>
         </div>
         <p class="video-credito"><span lang="es">Música: <a href="https://www.silvermansound.com/free-music/sports-fm" target="_blank" rel="noopener">«Sports FM»</a>, de Shane Ivers, fragmento mezclado con los sonidos del juego. Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener" class="junto">CC BY 4.0</a>.</span><span lang="en">Music: <a href="https://www.silvermansound.com/free-music/sports-fm" target="_blank" rel="noopener">“Sports FM”</a> by Shane Ivers, excerpt mixed with the game’s sounds. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" class="junto">CC BY 4.0</a>.</span></p>
-        <tp-gallery class="mt-12 grid gap-x-6 gap-y-12 sm:mt-16 sm:grid-cols-2 lg:gap-x-8 lg:gap-y-16">
+      </div>
+    </section>
+
+    <!-- Fotos: todas en una sola galería, del mismo tamaño y cada una con su explicación -->
+    <section id="fotos" class="scroll-mt-24 pb-20 sm:pb-28">
+      <div class="container">
+        <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 pb-8">
+          <h2 class="titulo-l"><span lang="es">Así se ve</span><span lang="en">Take a look</span></h2>
+          <p class="text-muted-foreground"><span lang="es">Toca una foto para verla en grande</span><span lang="en">Tap a picture to see it bigger</span></p>
+        </div>
+        <tp-gallery class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:gap-x-8 lg:gap-y-16">
           <figure>
             <img decoding="async" loading="lazy" src="../assets/img/futbol-barrio.webp" srcset="../assets/img/futbol-barrio-800.webp 800w, ../assets/img/futbol-barrio.webp 1600w" sizes="(min-width: 640px) 50vw, 100vw" width="1600" height="900" alt="Partido de fútbol en la cancha del barrio, con carros y gente en la calle / Neighborhood football match with cars and people on the street" class="aspect-video w-full cursor-zoom-in rounded-lg object-cover">
             <figcaption class="mt-4"><h3 class="titulo-m"><span lang="es">Una ciudad viva</span><span lang="en">A living city</span></h3><p class="mt-1.5 max-w-md leading-relaxed text-muted-foreground"><span lang="es">Tráfico, peatones, tren elevado, día y noche, lluvia y nieve.</span><span lang="en">Traffic, pedestrians, an elevated train, day and night, rain and snow.</span></p></figcaption>
@@ -94,6 +104,10 @@
             <figcaption class="mt-4"><h3 class="titulo-m"><span lang="es">Negocios y cuadras</span><span lang="en">Businesses & blocks</span></h3><p class="mt-1.5 max-w-md leading-relaxed text-muted-foreground"><span lang="es">Cobra a los negocios, defiende tus cuadras y haz crecer tu imperio.</span><span lang="en">Collect from businesses, defend your blocks and grow your empire.</span></p></figcaption>
           </figure>
           <figure>
+            <img decoding="async" loading="lazy" src="../assets/img/persecucion-lluvia.webp" srcset="../assets/img/persecucion-lluvia-800.webp 800w, ../assets/img/persecucion-lluvia.webp 1600w" sizes="(min-width: 640px) 50vw, 100vw" width="1600" height="900" alt="Persecución policial bajo la lluvia, con helicóptero / Police chase in the rain with a helicopter" class="aspect-video w-full cursor-zoom-in rounded-lg object-cover">
+            <figcaption class="mt-4"><h3 class="titulo-m"><span lang="es">Persecuciones</span><span lang="en">Police chases</span></h3><p class="mt-1.5 max-w-md leading-relaxed text-muted-foreground"><span lang="es">La policía te sigue hasta con helicóptero, así esté lloviendo.</span><span lang="en">The police come after you, helicopter and all, even in the rain.</span></p></figcaption>
+          </figure>
+          <figure>
             <img decoding="async" loading="lazy" src="../assets/img/portaaviones-minigun.webp" srcset="../assets/img/portaaviones-minigun-800.webp 800w, ../assets/img/portaaviones-minigun.webp 1600w" sizes="(min-width: 640px) 50vw, 100vw" width="1600" height="900" alt="Tiroteo con minigun en el portaaviones / Minigun firefight on the aircraft carrier" class="aspect-video w-full cursor-zoom-in rounded-lg object-cover">
             <figcaption class="mt-4"><h3 class="titulo-m"><span lang="es">Misiones con historia</span><span lang="en">Story missions</span></h3><p class="mt-1.5 max-w-md leading-relaxed text-muted-foreground"><span lang="es">Rescates en el desierto, trenes con dinero y mucho más.</span><span lang="en">Desert rescues, money trains and much more.</span></p></figcaption>
           </figure>
@@ -102,25 +116,23 @@
             <figcaption class="mt-4"><h3 class="titulo-m"><span lang="es">Una isla por descubrir</span><span lang="en">An island to explore</span></h3><p class="mt-1.5 max-w-md leading-relaxed text-muted-foreground"><span lang="es">Cruza el puente hacia la Isla del Norte, su pueblo y su aeródromo.</span><span lang="en">Cross the bridge to the North Island, its town and its airfield.</span></p></figcaption>
           </figure>
           <figure>
+            <img decoding="async" loading="lazy" src="../assets/img/motocross-salto.webp" srcset="../assets/img/motocross-salto-800.webp 800w, ../assets/img/motocross-salto.webp 1600w" sizes="(min-width: 640px) 50vw, 100vw" width="1600" height="900" alt="Motocross: un piloto hace el Superman en el aire sobre el salto grande / Motocross: a rider pulls a Superman over the big jump" class="aspect-video w-full cursor-zoom-in rounded-lg object-cover">
+            <figcaption class="mt-4"><h3 class="titulo-m"><span lang="es">Motocross</span><span lang="en">Motocross</span></h3><p class="mt-1.5 max-w-md leading-relaxed text-muted-foreground"><span lang="es">Saltos grandes y trucos en el aire.</span><span lang="en">Big jumps and tricks in mid-air.</span></p></figcaption>
+          </figure>
+          <figure>
+            <img decoding="async" loading="lazy" src="../assets/img/derby-monstruo-noche.webp" srcset="../assets/img/derby-monstruo-noche-800.webp 800w, ../assets/img/derby-monstruo-noche.webp 1600w" sizes="(min-width: 640px) 50vw, 100vw" width="1600" height="900" alt="Un camión monstruo salta sobre un carro que explota en el derby de noche, con la gradería llena / A monster truck jumps over an exploding car at the night derby, with packed stands" class="aspect-video w-full cursor-zoom-in rounded-lg object-cover">
+            <figcaption class="mt-4"><h3 class="titulo-m"><span lang="es">Camiones monstruo</span><span lang="en">Monster trucks</span></h3><p class="mt-1.5 max-w-md leading-relaxed text-muted-foreground"><span lang="es">Salta y aplasta carros en el derby, con la gradería llena.</span><span lang="en">Jump over cars and crush them at the derby, with the stands packed.</span></p></figcaption>
+          </figure>
+          <figure>
             <img decoding="async" loading="lazy" src="../assets/img/noche-bienvenida.webp" srcset="../assets/img/noche-bienvenida-800.webp 800w, ../assets/img/noche-bienvenida.webp 1600w" sizes="(min-width: 640px) 50vw, 100vw" width="1600" height="900" alt="Ricardini y Carmela con sus trajes morados y sombreros frente al letrero de la ciudad / Ricardini and Carmela in their purple suits and hats in front of the city sign" class="aspect-video w-full cursor-zoom-in rounded-lg object-cover">
             <figcaption class="mt-4"><h3 class="titulo-m"><span lang="es">Estilo de los 70</span><span lang="en">1970s style</span></h3><p class="mt-1.5 max-w-md leading-relaxed text-muted-foreground"><span lang="es">Ropa, sombreros y trajes para que tu personaje se vea como un capo.</span><span lang="en">Clothes, hats and suits so your character looks like a true boss.</span></p></figcaption>
           </figure>
+          <figure>
+            <img decoding="async" loading="lazy" src="../assets/img/submarino-arrecife.webp" srcset="../assets/img/submarino-arrecife-800.webp 800w, ../assets/img/submarino-arrecife.webp 1600w" sizes="(min-width: 640px) 50vw, 100vw" width="1600" height="900" alt="El submarino amarillo explorando un arrecife de coral con peces / The yellow submarine exploring a coral reef with fish" class="aspect-video w-full cursor-zoom-in rounded-lg object-cover">
+            <figcaption class="mt-4"><h3 class="titulo-m"><span lang="es">Bajo el mar</span><span lang="en">Under the sea</span></h3><p class="mt-1.5 max-w-md leading-relaxed text-muted-foreground"><span lang="es">Un submarino amarillo para recorrer el arrecife.</span><span lang="en">A yellow submarine to explore the reef.</span></p></figcaption>
+          </figure>
         </tp-gallery>
       </div>
-    </section>
-
-    <!-- Fotos: de borde a borde -->
-    <section id="fotos" class="scroll-mt-24">
-      <div class="container flex flex-wrap items-end justify-between gap-x-8 gap-y-2 pb-8">
-        <h2 class="titulo-l"><span lang="es">Así se ve</span><span lang="en">Take a look</span></h2>
-        <p class="text-muted-foreground"><span lang="es">Toca una foto para verla en grande</span><span lang="en">Tap a picture to see it bigger</span></p>
-      </div>
-      <tp-gallery class="grid gap-1.5 sm:grid-cols-2">
-          <img decoding="async" loading="lazy" src="../assets/img/submarino-arrecife.webp" srcset="../assets/img/submarino-arrecife-800.webp 800w, ../assets/img/submarino-arrecife.webp 1600w" sizes="(min-width: 640px) 50vw, 100vw" width="1600" height="900" alt="El submarino amarillo explorando un arrecife de coral con peces / The yellow submarine exploring a coral reef with fish" class="aspect-video h-full w-full cursor-zoom-in object-cover">
-          <img decoding="async" loading="lazy" src="../assets/img/derby-monstruo-noche.webp" srcset="../assets/img/derby-monstruo-noche-800.webp 800w, ../assets/img/derby-monstruo-noche.webp 1600w" sizes="(min-width: 640px) 50vw, 100vw" width="1600" height="900" alt="Un camión monstruo salta sobre un carro que explota en el derby de noche, con la gradería llena / A monster truck jumps over an exploding car at the night derby, with packed stands" class="aspect-video h-full w-full cursor-zoom-in object-cover">
-          <img decoding="async" loading="lazy" src="../assets/img/motocross-salto.webp" srcset="../assets/img/motocross-salto-800.webp 800w, ../assets/img/motocross-salto.webp 1600w" sizes="(min-width: 640px) 50vw, 100vw" width="1600" height="900" alt="Motocross: un piloto hace el Superman en el aire sobre el salto grande / Motocross: a rider pulls a Superman over the big jump" class="aspect-video h-full w-full cursor-zoom-in object-cover">
-          <img decoding="async" loading="lazy" src="../assets/img/persecucion-lluvia.webp" srcset="../assets/img/persecucion-lluvia-800.webp 800w, ../assets/img/persecucion-lluvia.webp 1600w" sizes="(min-width: 640px) 50vw, 100vw" width="1600" height="900" alt="Persecución policial bajo la lluvia, con helicóptero / Police chase in the rain with a helicopter" class="aspect-video h-full w-full cursor-zoom-in object-cover">
-      </tp-gallery>
     </section>
 
     <!-- Cierre: precio, plataformas e idiomas -->
