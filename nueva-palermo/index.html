@@ -36,10 +36,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Shrikhand&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site.css?v=e69ff1b1">
+  <link rel="stylesheet" href="../assets/css/site.css?v=1789d318">
   <script>try{var l=/bot|crawl|spider|slurp|mediapartners|lighthouse/i.test(navigator.userAgent)?"es":(localStorage.getItem("tripleee_lang")||((navigator.language||"es").toLowerCase().indexOf("es")===0?"es":"en"));document.documentElement.setAttribute("data-lang",l);document.documentElement.lang=l}catch(e){}</script>
   <script src="../assets/js/components.js?v=793bd061" defer></script>
-  <script src="../assets/js/escenas.js?v=08b7b4e8" defer></script>
+  <script src="../assets/js/escenas.js?v=a4d024ec" defer></script>
 </head>
 <body class="bg-night">
   <tp-header class="sticky top-0 z-40 block" base="../" nav="game"></tp-header>
@@ -48,8 +48,7 @@
     <!-- Afiche de pelicula: la persecucion arriba y el titulo gigante abajo -->
     <section class="afiche bajo-menu">
       <div class="afiche-foto">
-        <img decoding="async" fetchpriority="high" src="../assets/img/persecucion-lluvia.webp" srcset="../assets/img/persecucion-lluvia-800.webp 800w, ../assets/img/persecucion-lluvia.webp 1600w" sizes="100vw" width="1600" height="900" alt="Persecución policial bajo la lluvia, con helicóptero, en Nueva Palermo">
-        <canvas class="lluvia" aria-hidden="true"></canvas>
+        <img decoding="async" fetchpriority="high" src="../assets/img/cartel-noche.webp" srcset="../assets/img/cartel-noche-800.webp 800w, ../assets/img/cartel-noche.webp 1600w" sizes="(min-width: 640px) 100vw, 220vw" width="1600" height="900" alt="El letrero de bienvenida a Nueva Palermo, alumbrado al anochecer">
       </div>
       <div class="container relative pb-10 sm:pb-12">
         <h1 class="afiche-titulo">Nueva Palermo</h1>
@@ -111,11 +110,12 @@
     </section>
 
     <!-- Cierre: precio, plataformas e idiomas -->
-    <section class="relative isolate overflow-hidden">
-      <div class="container relative z-10 pb-8 pt-16 sm:pt-24 lg:flex lg:min-h-[46rem] lg:items-center lg:py-24">
-        <div class="max-w-[27rem]">
+    <section class="cierre cielo-noche">
+      <tp-ciudad suelo=".93"></tp-ciudad>
+      <div class="container relative pb-[19rem] pt-28 sm:pt-32 lg:pb-[17rem]">
+        <div class="max-w-2xl">
           <h2 class="titulo-l"><span lang="es">Gratis, y sin anuncios que te interrumpan.</span><span lang="en">Free, with no ads interrupting you.</span></h2>
-          <p class="entrada mt-5"><span lang="es">Para iPhone y Android, en español e inglés. Las compras son opcionales y los videos con premio solo salen si tú los pides.</span><span lang="en">For iPhone and Android, in Spanish and English. Purchases are optional, and reward videos only play when you ask for them.</span></p>
+          <p class="entrada mt-5 max-w-lg"><span lang="es">Para iPhone y Android, en español e inglés. Las compras son opcionales y los videos con premio solo salen si tú los pides.</span><span lang="en">For iPhone and Android, in Spanish and English. Purchases are optional, and reward videos only play when you ask for them.</span></p>
           <div class="mt-8"><tp-store-badges></tp-store-badges></div>
           <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2">
             <li><a href="soporte.html" class="link"><span lang="es">Soporte</span><span lang="en">Support</span></a></li>
@@ -124,7 +124,6 @@
           </ul>
         </div>
       </div>
-      <div class="foto-lado"><img decoding="async" loading="lazy" src="../assets/img/cartel-noche.webp" srcset="../assets/img/cartel-noche-800.webp 800w, ../assets/img/cartel-noche.webp 1600w" sizes="100vw" width="1600" height="900" alt="El letrero de Nueva Palermo alumbrado al anochecer" class=""></div>
     </section>
   </main>
 

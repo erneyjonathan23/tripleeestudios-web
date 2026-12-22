@@ -1,5 +1,5 @@
 /* TRIPLEEÉ Studios — las escenas: la ciudad de noche, el letrero, el carro, las fotos del juego que se escogen,
-   el plato de Bocado que amanece y se escanea, y la lluvia. Sin este archivo todo el contenido se lee igual.
+   el plato de Bocado que amanece y se escanea. Sin este archivo todo el contenido se lee igual.
 
    <tp-ciudad>: Medellín de noche, dibujada con triángulos como el juego.
    Cerros con las luces de los barrios, el metrocable subiendo y edificios al frente. Va detrás del contenido.
@@ -286,28 +286,5 @@
     };
     zona.querySelector(".escaner").addEventListener("click", escanear);
     if (!quieto) escanear();
-  });
-
-  // Lluvia sobre la persecución
-  todos("canvas.lluvia", function (l) {
-    if (quieto) { l.remove(); return; }
-    var c = l.getContext("2d"), gotas = [], w, h, ve = false, anda = false;
-    function medidas() {
-      w = l.width = l.clientWidth; h = l.height = l.clientHeight; gotas = [];
-      for (var i = 0, n = Math.min(170, w / 7); i < n; i++) gotas.push([Math.random() * w * 1.1, Math.random() * h, .4 + Math.random() * .6]);
-    }
-    function paso() {
-      if (!ve) { anda = false; return; }
-      c.clearRect(0, 0, w, h); c.lineWidth = 1.2;
-      gotas.forEach(function (g) {
-        g[1] += 15 * g[2] + 5; g[0] -= 1.6 * g[2];
-        if (g[1] > h) { g[1] = -40; g[0] = Math.random() * w * 1.1; }
-        c.strokeStyle = "rgba(214,222,255," + g[2] * .38 + ")";
-        c.beginPath(); c.moveTo(g[0], g[1]); c.lineTo(g[0] - 2.6 * g[2], g[1] + 26 * g[2]); c.stroke();
-      });
-      requestAnimationFrame(paso);
-    }
-    new ResizeObserver(medidas).observe(l);
-    new IntersectionObserver(function (e) { ve = e[0].isIntersecting; if (ve && !anda) { anda = true; requestAnimationFrame(paso); } }).observe(l);
   });
 })();
