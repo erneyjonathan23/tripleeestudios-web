@@ -11,6 +11,7 @@ Sitio estático (HTML + Tailwind CSS + Web Components). Se publica tal cual en G
 | `nueva-palermo/privacidad.html` | Política de privacidad (la piden las tiendas) |
 | `nueva-palermo/soporte.html` | Soporte y preguntas frecuentes (la pide Apple) |
 | `nueva-palermo/terminos.html` | Términos de uso |
+| `nueva-palermo/borrar-cuenta.html` | Cómo borrar la cuenta y la partida de la nube (Google Play pide este enlace) |
 | `bocado/index.html` | Página de la app Bocado (escáner y planes con IA) |
 | `bocado/privacidad.html` | Política de privacidad de Bocado (datos de salud, IA, suscripciones) |
 | `bocado/soporte.html` | Soporte y preguntas frecuentes de Bocado. Se generó con un script: las preguntas están también en el JSON-LD `FAQPage`, hay que cambiar las dos |
@@ -61,6 +62,7 @@ La web es un día completo: la portada empieza de noche en la ciudad, amanece co
    - Sitio web del desarrollador / marketing: `https://tripleeestudios.com`
    - Política de privacidad: `https://tripleeestudios.com/nueva-palermo/privacidad.html`
    - Soporte: `https://tripleeestudios.com/nueva-palermo/soporte.html`
+   - Borrar la cuenta (Google Play → Seguridad de los datos): `https://tripleeestudios.com/nueva-palermo/borrar-cuenta.html`
 6. Para **Bocado**, lo mismo con sus páginas:
    - Política de privacidad: `https://tripleeestudios.com/bocado/privacidad.html`
    - Soporte: `https://tripleeestudios.com/bocado/soporte.html`
